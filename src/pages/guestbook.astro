@@ -1,43 +1,70 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
+
+// 把下面的 envId 换成你在腾讯云开发里创建的环境 ID
+const TWIKOO_ENV_ID = 'your-env-id'
 ---
 
-<Layout title="Guestbook" description="Leave a message on the guestbook.">
+<Layout title="Guestbook" description="Leave a message — no login required.">
   <div class="relative z-[1] py-8 pb-10">
     <div class="px-6 sm:px-8">
-      <PageTitle title="Guestbook" introduce="Leave a message, suggestion, or just say hi." />
+      <PageTitle title="Guestbook" introduce="Leave a message, suggestion, or just say hi. No login required." />
     </div>
 
     <div class="px-6 sm:px-8 mt-10">
-      <div class="utterances-container">
-        <script
-          is:inline
-          src="https://utteranc.es/client.js"
-          repo="s1240/yzdy-blog"
-          issue-term="guestbook"
-          label="guestbook"
-          theme="preferred-color-scheme"
-          crossorigin="anonymous"
-          async
-        ></script>
-      </div>
+      <div id="tcomment" class="twikoo-container"></div>
 
-      <p class="mt-6 text-xs text-muted-foreground">
-        Comments are powered by <a href="https://utteranc.es" target="_blank" rel="noopener" class="underline">Utterances</a> (GitHub Issues). You need a GitHub account to leave a message.
-      </p>
+      {
+        TWIKOO_ENV_ID === 'your-env-id' && (
+          <p class="mt-4 text-sm text-amber-600 dark:text-amber-400">
+            Twikoo 尚未配置：请先完成腾讯云开发环境创建，并把 envId 填进 guestbook.astro。
+          </p>
+        )
+      }
     </div>
   </div>
 </Layout>
 
+<script is:inline define:vars={{ envId: TWIKOO_ENV_ID }}>
+  function initTwikoo() {
+    if (!envId || envId === 'your-env-id') return
+    if (typeof twikoo === 'undefined') return
+
+    twikoo.init({
+      envId: envId,
+      el: '#tcomment',
+      lang: 'zh-CN',
+      path: 'guestbook',
+    })
+  }
+
+  function loadTwikoo() {
+    if (document.getElementById('twikoo-script')) {
+      initTwikoo()
+      return
+    }
+    const script = document.createElement('script')
+    script.id = 'twikoo-script'
+    script.src = 'https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js'
+    script.onload = initTwikoo
+    document.body.appendChild(script)
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadTwikoo)
+  } else {
+    loadTwikoo()
+  }
+
+  document.addEventListener('astro:page-load', loadTwikoo)
+</script>
+
 <style is:global>
-  .utterances-container {
-    min-height: 200px;
+  .twikoo-container {
+    min-height: 120px;
   }
-  .utterances {
-    max-width: 100% !important;
-  }
-  .utterances-frame {
-    max-width: 100% !important;
+  .tk-comments-title {
+    font-size: 1.1rem !important;
   }
 </style>
