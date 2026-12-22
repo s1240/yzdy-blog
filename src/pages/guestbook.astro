@@ -1,17 +1,75 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
-import Comment from '~/components/posts/base/Comment.astro'
 ---
 
-<Layout title="留言板" description="留下你的足迹，随便说点什么～">
+<Layout title="Guestbook" description="Leave a message — no login required.">
   <div class="relative z-[1] py-8 pb-10">
     <div class="px-6 sm:px-8">
-      <PageTitle title="留言板" introduce="欢迎留下你的想法、建议或者随便打个招呼～" />
+      <PageTitle title="Guestbook" introduce="Leave a message, suggestion, or just say hi. No login required." />
     </div>
 
-    <div class="px-6 sm:px-8 mt-10">
-      <Comment id="guestbook" title="留言板 / Guestbook" />
+    <div class="px-6 sm:px-8 mt-10 max-w-xl">
+      <form
+        action="https://formsubmit.co/13879286@qq.com"
+        method="POST"
+        class="space-y-5"
+      >
+        <!-- FormSubmit 配置 -->
+        <input type="hidden" name="_subject" value="[Wild Blog] 新留言" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" />
+
+        <div>
+          <label for="name" class="block text-sm font-medium text-muted-foreground mb-1.5">Name / 昵称</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            maxlength="50"
+            placeholder="怎么称呼你"
+            class="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-muted-foreground mb-1.5">Email（可选）</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            maxlength="100"
+            placeholder="方便回复的话可以填"
+            class="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-muted-foreground mb-1.5">Message / 留言</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows="5"
+            maxlength="1000"
+            placeholder="写点什么吧…"
+            class="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-y min-h-[120px]"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+        >
+          发送留言 / Send
+        </button>
+      </form>
+
+      <p class="mt-6 text-xs text-muted-foreground">
+        留言会发送到站长邮箱，无需登录。首次使用可能需要站长在邮箱里确认一次 FormSubmit。
+      </p>
     </div>
   </div>
 </Layout>
