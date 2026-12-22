@@ -17,7 +17,7 @@ export const SITE: Site = {
   title: 'YaBlog',
   description:
     'Stay curious. Stay wild. 保持好奇，保持自由。',
-  website: 'https://github.com/quentin2001',
+  website: 'https://www.186023.xyz',
   lang: 'en',
   base: '/',
   author: 'renke',
