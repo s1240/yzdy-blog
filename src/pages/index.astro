@@ -7,6 +7,7 @@ import GithubContributions from '~/components/base/GithubContributions.tsx'
 import SocialLink from '~/components/base/SocialLink.astro'
 import List from '~/components/posts/card/List.astro'
 import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
+import XmasEffect from '~/components/base/XmasEffect.astro'
 import { getNumPosts, getPinnedPosts } from '~/lib/data'
 
 const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
@@ -24,6 +25,7 @@ if (hasPinnedPosts) {
 ---
 
 <Layout title="space" description={SITE.description}>
+  <XmasEffect />
   <div class="relative z-[1]">
     <!-- 使用 grid 做真正的左右布局，彻底解决覆盖问题 -->
     <div class="relative py-8 pb-10 px-6 sm:px-8 grid grid-cols-1 md:grid-cols-[1fr_175px] gap-8 items-start">
