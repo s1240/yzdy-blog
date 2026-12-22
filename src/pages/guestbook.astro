@@ -1,0 +1,17 @@
+---
+import Layout from '~/layouts/Layout.astro'
+import PageTitle from '~/components/base/PageTitle.astro'
+import Comment from '~/components/posts/base/Comment.astro'
+---
+
+<Layout title="留言板" description="留下你的足迹，随便说点什么～">
+  <div class="relative z-[1] py-8 pb-10">
+    <div class="px-6 sm:px-8">
+      <PageTitle title="留言板" introduce="欢迎留下你的想法、建议或者随便打个招呼～" />
+    </div>
+
+    <div class="px-6 sm:px-8 mt-10">
+      <Comment id="guestbook" title="留言板 / Guestbook" />
+    </div>
+  </div>
+</Layout>
