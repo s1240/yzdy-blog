@@ -7,4 +7,6 @@ author: renke
 draft: false
 ---
 
+![我的第一篇文章配图](./IMG_9799.png)
+
 这里写正文。测试
