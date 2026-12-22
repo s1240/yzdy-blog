@@ -16,11 +16,11 @@ import type {
 export const SITE: Site = {
   title: 'YaBlog',
   description:
-    'YZDY is a modern blogging theme built on Astro.js, designed for developers. It supports multiple post layouts, photo displays, project displays, and more, providing an elegant user experience and powerful customization capabilities.',
+    'Stay curious. Stay wild. 保持好奇，保持自由。',
   website: 'https://github.com/quentin2001',
   lang: 'en',
   base: '/',
-  author: '卓',
+  author: 'renke',
   ogImage: '/og-image.webp',
   transition: false,
   themeAnimation: true,
@@ -72,19 +72,8 @@ export const FOOTER_LINKS: Link[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'github',
-    url: 'https://github.com/yourname',
+    url: 'https://github.com/s1240',
     icon: 'icon-[ri--github-fill]',
-    count: 11,
-  },
-  {
-    name: 'twitter',
-    url: 'https://x.com/yourname',
-    icon: 'icon-[ri--twitter-x-fill]',
-  },
-  {
-    name: 'bilibili',
-    url: 'https://space.bilibili.com/yourSpaceId',
-    icon: 'icon-[ri--bilibili-fill]',
   },
 ]
 
@@ -199,16 +188,16 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
 
 export const GITHUB_CONFIG: GithubConfig = {
   ENABLED: true,
-  GITHUB_USERNAME: 'quentin2001',
+  GITHUB_USERNAME: 's1240',
   TOOLTIP_ENABLED: true,
 }
 
 //--- Posts Page Config ---
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
-  description: 'Posts by Quentin',
+  description: 'Posts by renke',
   introduce: 'Thoughts, technical notes, and ongoing explorations in AI.',
-  author: 'Quentin',
+  author: 'renke',
   homePageConfig: {
     size: 5,
     type: 'time-line',
@@ -243,8 +232,8 @@ export const COMMENT_CONFIG: CommentConfig = {
     clientID: import.meta.env.PUBLIC_GITHUB_CLIENT_ID,
     clientSecret: import.meta.env.PUBLIC_GITHUB_CLIENT_SECRET,
     repo: 'yzdy-blog',
-    owner: 'quentin2001',
-    admin: ['quentin2001'],
+    owner: 's1240',
+    admin: ['s1240'],
     language: 'zh-CN',
     perPage: 5,
     pagerDirection: 'last',
