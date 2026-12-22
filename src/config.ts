@@ -43,6 +43,10 @@ export const HEADER_LINKS: Link[] = [
     name: 'Photos',
     url: '/photos',
   },
+  {
+    name: '留言板',
+    url: '/guestbook',
+  },
 ]
 
 export const FOOTER_LINKS: Link[] = [
@@ -65,6 +69,10 @@ export const FOOTER_LINKS: Link[] = [
   {
     name: 'Photos',
     url: '/photos',
+  },
+  {
+    name: '留言板',
+    url: '/guestbook',
   },
 ]
 
