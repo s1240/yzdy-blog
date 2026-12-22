@@ -1,4 +1,4 @@
-# YZDY Blog
+# Wild Blog
 
 一个基于 Astro.js 的现代化个人博客主题，支持 MDX、React 组件、Tailwind CSS、全文搜索、RSS/Atom 等。你可以将其作为个人知识库与作品集，具备优雅的阅读体验与强大的可定制能力。
 
