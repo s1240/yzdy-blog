@@ -267,6 +267,7 @@ export const PHOTOS_CONFIG: PhotosConfig = {
   title: 'Photos',
   description: 'Here I will record some photos taken in daily life.',
   introduce: 'Capturing everyday moments, life reflections, and visual snaps.',
+  pageSize: 4, // 每页显示几个相册
 }
 
 export const ANALYTICS_CONFIG: AnalyticsConfig = {

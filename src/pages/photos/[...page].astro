@@ -1,10 +1,20 @@
 ---
+import type { GetStaticPaths, Page } from 'astro'
+import type { PhotoData } from '~/types'
 import { PHOTOS_CONFIG } from '~/config'
+import Pagination from '~/components/base/Pagination.astro'
 import Layout from '~/layouts/Layout.astro'
 import PhotoTimeline from '~/components/photos/PhotoTimeline.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 import { PhotosList } from '~/lib/photos'
 
+export const getStaticPaths: GetStaticPaths = ({ paginate }) => paginate(PhotosList, { pageSize: PHOTOS_CONFIG.pageSize })
+
+interface Props {
+  page: Page<PhotoData>
+}
+
+const { page } = Astro.props
 const { title, description, introduce } = PHOTOS_CONFIG
 ---
 
@@ -13,8 +23,8 @@ const { title, description, introduce } = PHOTOS_CONFIG
     <PageTitle {title} {introduce} />
     <div class="mt-12">
       {
-        PhotosList.length > 0 ? (
-          <PhotoTimeline photoData={PhotosList} />
+        page.data.length > 0 ? (
+          <PhotoTimeline photoData={page.data} />
         ) : (
           <div class="text-muted-foreground mb-4">
             <p class="text-sm">No photos yet, wait for me to return, OvO</p>
@@ -22,5 +32,6 @@ const { title, description, introduce } = PHOTOS_CONFIG
         )
       }
     </div>
+    {page.lastPage > 1 && <Pagination {page} baseUrl="/photos" />}
   </div>
 </Layout>

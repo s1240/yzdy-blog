@@ -223,6 +223,7 @@ export interface Photo {
  * @property {string} introduce - 页面介绍 / Page introduction
  */
 export interface PhotosConfig {
+  pageSize: number
   title: string
   description: string
   introduce: string
