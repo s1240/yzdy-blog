@@ -14,7 +14,7 @@ import type {
 
 //--- Readme Page Config ---
 export const SITE: Site = {
-  title: 'Wild Blog',
+  title: 'INA Blog',
   description:
     'Stay curious. Stay wild. 保持好奇，保持自由。',
   website: 'https://www.186023.xyz',
