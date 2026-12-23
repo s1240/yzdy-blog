@@ -69,16 +69,18 @@ function generateErrorContributions(): Response {
   }
 }
 
-// 生成默认占位数据
-function generatePlaceholderContributions(): Response {
-  const contributions = Array.from(
-    { length: 371 },
-    (_, index): Contribution => ({
-      date: new Date(Date.now() - (371 - index) * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      count: 0,
-      level: 0,
-    })
-  )
+// Spotlight 固定显示的日期范围（起始日是周日，保证每列为一周）
+const RANGE_START = '2026-12-20'
+const RANGE_END = '2027-12-31'
+
+// 按固定范围生成数据，没有记录的日期（包括未来）记为 0
+function buildRange(source: Contribution[] = []): Response {
+  const byDate = new Map(source.map((item) => [item.date, item]))
+  const contributions: Contribution[] = []
+  for (let time = Date.parse(RANGE_START); time <= Date.parse(RANGE_END); time += 24 * 60 * 60 * 1000) {
+    const date = new Date(time).toISOString().slice(0, 10)
+    contributions.push(byDate.get(date) ?? { date, count: 0, level: 0 })
+  }
 
   return {
     contributions,
@@ -89,7 +91,7 @@ function generatePlaceholderContributions(): Response {
 }
 
 async function fetchContributions(username: string): Promise<Response> {
-  const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`)
+  const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=all`)
   const data: Response | ErrorData = await response.json()
 
   if (!response.ok) {
@@ -101,21 +103,23 @@ async function fetchContributions(username: string): Promise<Response> {
 
 export default function GithubContributions({ username, tooltipEnabled }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [data, setData] = useState<Response | null>(generatePlaceholderContributions())
+  const [data, setData] = useState<Response | null>(() => buildRange())
   const [errorVisible, setErrorVisible] = useState(true)
 
-  const scrollToRight = useCallback(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollLeft = containerRef.current.scrollWidth
-    }
+  // 窄屏时横向滚动到今天所在的那一周
+  const scrollToToday = useCallback(() => {
+    const container = containerRef.current
+    if (!container) return
+    const week = Math.floor((Date.now() - Date.parse(RANGE_START)) / (7 * 24 * 60 * 60 * 1000))
+    container.scrollLeft = Math.max(0, (week + 2) * 12 - container.clientWidth)
   }, [])
 
   const fetchData = useCallback(() => {
     fetchContributions(username)
-      .then(setData)
-      .then(scrollToRight)
-      .then(() => {
+      .then((result) => {
+        setData(buildRange(result.contributions))
         setErrorVisible(false)
+        scrollToToday()
       })
       .catch(() => {
         setData(generateErrorContributions())
