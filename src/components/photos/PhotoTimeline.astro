@@ -23,11 +23,22 @@ const { photoData, class: className } = Astro.props
             </div>
           </div>
           <div class="grow pt-0.5 pb-8 relative">
-            <p class="text-xs block mt-1 sm:absolute sm:mt-0 sm:top-1.5 right-0 text-muted-foreground">{timeline.date}</p>
             <h2 class="mt-0.5 sm:mt-0 font-sans text-md font-normal!">
               <span class="font-semibold">{timeline.title}</span>
             </h2>
-            <p class="mt-0.5 sm:mt-1 text-sm text-muted-foreground">
+            <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
+              {timeline.date && (
+                <time datetime={timeline.date} class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1">
+                  <span class="icon-[ph--calendar-blank] size-3.5" />
+                  {timeline.date.replaceAll('-', '.')}
+                </time>
+              )}
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1">
+                <span class="icon-[ph--image] size-3.5" />
+                {timeline.photos.length} 张
+              </span>
+            </div>
+            <p class="mt-2 text-sm text-muted-foreground">
               {timeline.description && (
                 <span>
                   {timeline.description}
