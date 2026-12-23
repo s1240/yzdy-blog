@@ -3,159 +3,56 @@ import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 ---
 
-<Layout title="Guestbook" description="Leave a message — no login required.">
+<Layout title="Guestbook" description="欢迎留言，无需登录。">
   <div class="relative z-[1] py-8 pb-10">
     <div class="px-6 sm:px-8">
-      <PageTitle title="Guestbook" introduce="Leave a message, suggestion, or just say hi. No login required." />
+      <PageTitle title="Guestbook" introduce="欢迎留言、提建议，或者只是打个招呼。无需登录。" />
     </div>
 
-    <div class="px-6 sm:px-8 mt-10 max-w-2xl space-y-10">
-      <!-- 留言表单 -->
-      <form id="guestbook-form" class="space-y-4">
-        <div>
-          <label for="gb-name" class="block text-sm font-medium text-muted-foreground mb-1.5">Name</label>
-          <input
-            id="gb-name"
-            name="name"
-            type="text"
-            required
-            maxlength="40"
-            placeholder="Your name"
-            class="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
-          />
-        </div>
-
-        <!-- honeypot，对用户隐藏 -->
-        <input type="text" name="website" id="gb-website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-        <div>
-          <label for="gb-message" class="block text-sm font-medium text-muted-foreground mb-1.5">Message</label>
-          <textarea
-            id="gb-message"
-            name="message"
-            required
-            maxlength="500"
-            rows="4"
-            placeholder="Write something…"
-            class="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition resize-y min-h-[100px]"
-          ></textarea>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button
-            type="submit"
-            id="gb-submit"
-            class="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition disabled:opacity-50"
-          >
-            Send
-          </button>
-          <span id="gb-status" class="text-sm text-muted-foreground"></span>
-        </div>
-      </form>
-
-      <!-- 留言列表 -->
-      <div>
-        <h2 class="text-lg font-semibold mb-4">Messages</h2>
-        <div id="gb-list" class="space-y-4">
-          <p class="text-sm text-muted-foreground">Loading…</p>
-        </div>
+    <div class="px-6 sm:px-8 mt-10">
+      <div id="tcomment">
+        <p class="text-sm text-muted-foreground">留言加载中…</p>
       </div>
     </div>
   </div>
 </Layout>
 
-<script is:inline>
-  const form = document.getElementById('guestbook-form')
-  const listEl = document.getElementById('gb-list')
-  const statusEl = document.getElementById('gb-status')
-  const submitBtn = document.getElementById('gb-submit')
+<script>
+  // Twikoo 评论系统（后端代码见 twikoo-worker/）
+  const ENV_ID = 'https://twikoo.186023.xyz'
+  const SCRIPT_SRC = 'https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js'
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-  }
-
-  function formatTime(iso) {
-    try {
-      const d = new Date(iso)
-      return d.toLocaleString()
-    } catch {
-      return iso
-    }
-  }
-
-  function renderList(items) {
-    if (!listEl) return
-    if (!Array.isArray(items) || items.length === 0) {
-      listEl.innerHTML = '<p class="text-sm text-muted-foreground">No messages yet. Be the first!</p>'
-      return
-    }
-    listEl.innerHTML = items
-      .map(
-        (item) => `
-      <div class="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
-        <div class="flex items-baseline justify-between gap-3 mb-1.5">
-          <span class="font-medium text-sm">${escapeHtml(item.name)}</span>
-          <time class="text-xs text-muted-foreground shrink-0">${escapeHtml(formatTime(item.createdAt))}</time>
-        </div>
-        <p class="text-sm text-foreground/90 whitespace-pre-wrap break-words">${escapeHtml(item.message)}</p>
-      </div>`
-      )
-      .join('')
-  }
-
-  async function loadMessages() {
-    try {
-      const res = await fetch('/api/guestbook')
-      const data = await res.json()
-      if (!res.ok) {
-        listEl.innerHTML = `<p class="text-sm text-amber-600 dark:text-amber-400">${escapeHtml(data.error || 'Failed to load. Is KV bound?')}</p>`
-        return
+  function loadTwikoo() {
+    if ((window as any).twikoo) return Promise.resolve()
+    return new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = SCRIPT_SRC
+      script.onload = () => resolve()
+      script.onerror = () => {
+        script.remove()
+        reject(new Error('load failed'))
       }
-      renderList(data)
-    } catch (e) {
-      if (listEl) listEl.innerHTML = '<p class="text-sm text-muted-foreground">Failed to load messages.</p>'
-    }
+      document.head.appendChild(script)
+    })
   }
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault()
-    const name = document.getElementById('gb-name')?.value?.trim() || ''
-    const message = document.getElementById('gb-message')?.value?.trim() || ''
-    const website = document.getElementById('gb-website')?.value || ''
-
-    if (!name || !message) return
-
-    submitBtn.disabled = true
-    statusEl.textContent = 'Sending…'
-
+  async function initGuestbook() {
+    if (!document.getElementById('tcomment')) return
     try {
-      const res = await fetch('/api/guestbook', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message, website }),
+      await loadTwikoo()
+      if (!document.getElementById('tcomment')) return
+      ;(window as any).twikoo.init({
+        envId: ENV_ID,
+        el: '#tcomment',
+        path: '/guestbook',
+        lang: 'zh-CN',
       })
-      const data = await res.json()
-      if (!res.ok) {
-        statusEl.textContent = data.error || 'Failed'
-        submitBtn.disabled = false
-        return
-      }
-      statusEl.textContent = 'Sent!'
-      form.reset()
-      await loadMessages()
-      setTimeout(() => {
-        statusEl.textContent = ''
-      }, 2000)
-    } catch (err) {
-      statusEl.textContent = 'Network error'
+    } catch {
+      const el = document.getElementById('tcomment')
+      if (el) el.textContent = '留言加载失败，请刷新页面重试。'
     }
-    submitBtn.disabled = false
-  })
+  }
 
-  loadMessages()
-  document.addEventListener('astro:page-load', loadMessages)
+  // 站点使用 ClientRouter，每次切换到本页都要重新初始化
+  document.addEventListener('astro:page-load', initGuestbook)
 </script>
