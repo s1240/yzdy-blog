@@ -7,6 +7,7 @@ import HeaderLink from '~/components/base/HeaderLink.astro'
 import SearchSwitch from '~/components/base/SearchSwitch.astro'
 import { Image } from 'astro:assets'
 import logo from '~/assets/logo.png'
+import logoDark from '~/assets/logo-dark.png'
 ---
 
 <HeaderGradient />
@@ -19,7 +20,16 @@ import logo from '~/assets/logo.png'
           width={64}
           height={64}
           alt="Logo"
-          class="w-8 h-8 dark:invert"
+          class="w-8 h-8 dark:hidden"
+          densities={[1, 2]}
+          loading="eager"
+        />
+        <Image
+          src={logoDark}
+          width={64}
+          height={64}
+          alt="Logo"
+          class="w-8 h-8 hidden dark:block"
           densities={[1, 2]}
           loading="eager"
         />
