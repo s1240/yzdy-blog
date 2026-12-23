@@ -1,0 +1,34 @@
+# Pages CMS 后台配置（https://app.pagescms.org）
+media:
+  input: src/assets/uploads
+  # 相对于 src/content/posts/<文章>/index.md 的路径
+  output: ../../../assets/uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: random
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: '{year}{month}{day}-{hour}{minute}{second}/index.md'
+    view:
+      fields: [title, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: description, label: 一句话简介, type: string, required: true }
+      - { name: pubDate, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 标签, type: string, list: true }
+      - { name: cover, label: 封面图, type: image }
+      - { name: draft, label: 草稿（打开则不发布）, type: boolean }
+      - { name: body, label: 正文, type: rich-text }

@@ -4,6 +4,9 @@ import { z } from 'astro/zod'
 import { POSTS_CONFIG } from '~/config'
 import type { CoverLayout, PostType } from '~/types'
 
+// 后台（Pages CMS）留空的字段可能写成空字符串或 null
+const blankToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value)
+
 const posts = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
@@ -13,12 +16,12 @@ const posts = defineCollection({
     z
       .object({
         title: z.string(),
-        description: z.string(),
-        pubDate: z.date(),
-        tags: z.array(z.string()).optional(),
+        description: z.string().default(''),
+        pubDate: z.coerce.date(),
+        tags: z.preprocess(blankToUndefined, z.array(z.string()).optional()),
         updatedDate: z.date().optional(),
         author: z.string().default(POSTS_CONFIG.author),
-        cover: image().optional(),
+        cover: z.preprocess(blankToUndefined, image().optional()),
         ogImage: image().optional(),
         recommend: z.boolean().default(false),
         postType: z.custom<PostType>().optional(),
