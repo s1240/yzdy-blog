@@ -1,12 +1,9 @@
 ---
-import { FOOTER_LINKS, SITE } from '~/config'
+import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
 import FooterLink from '~/components/base/FooterLink.astro'
 
-const START_YEAR = 2025
-const currentYear = new Date().getFullYear()
-const yearDisplay = currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` : `${START_YEAR}`
 ---
 
 <SectionDivider className="border-t-border dark:border-t-border/50" />
@@ -20,7 +17,7 @@ const yearDisplay = currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` 
       </div>
       <div class="text-sm text-muted-foreground px-6 sm:px-8 py-4">
         <div class="items-center flex flex-wrap gap-4 font-medium">
-          <div>© {yearDisplay} All rights reserved by {SITE.author}.</div>
+          <div>© 2026 - 2027 All rights reserved by INA Blog.</div>
           <div class="grow"></div>
           <div class="flex gap-2 items-center" transition:persist="footer-theme-toggle">
             <a
