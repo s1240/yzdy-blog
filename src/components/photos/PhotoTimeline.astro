@@ -37,15 +37,8 @@ const { photoData, class: className } = Astro.props
                 <span class="icon-[ph--image] size-3.5" />
                 {timeline.photos.length} 张
               </span>
+              {timeline.description && <span class="text-sm">{timeline.description}</span>}
             </div>
-            <p class="mt-2 text-sm text-muted-foreground">
-              {timeline.description && (
-                <span>
-                  {timeline.description}
-                  <br />
-                </span>
-              )}
-            </p>
             <div class="mt-4 py-2 sm:py-4">
               <PolaroidStack photos={timeline.photos} title={timeline.title} description={timeline.description} client:visible />
             </div>
