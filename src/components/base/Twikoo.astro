@@ -20,7 +20,14 @@ const { path } = Astro.props
     return new Promise<void>((resolve, reject) => {
       const script = document.createElement('script')
       script.src = SCRIPT_SRC
-      script.onload = () => resolve()
+      const before = new Set(document.head.querySelectorAll('style'))
+      script.onload = () => {
+        // Twikoo 加载时会插入自己的样式，做上标记
+        document.head.querySelectorAll('style').forEach((style) => {
+          if (!before.has(style)) style.dataset.twikoo = ''
+        })
+        resolve()
+      }
       script.onerror = () => {
         script.remove()
         reject(new Error('load failed'))
@@ -46,6 +53,14 @@ const { path } = Astro.props
       target.textContent = '评论加载失败，请刷新页面重试。'
     }
   }
+
+  // 切换页面时 ClientRouter 会替换 <head>，需要把 Twikoo 的样式带到新页面，
+  // 否则图标和头像会失去尺寸限制，变得很大
+  document.addEventListener('astro:before-swap', (event) => {
+    document.head.querySelectorAll('style[data-twikoo]').forEach((style) => {
+      event.newDocument.head.appendChild(style.cloneNode(true))
+    })
+  })
 
   // 站点使用 ClientRouter，每次切换页面都要重新初始化
   document.addEventListener('astro:page-load', initTwikoo)
