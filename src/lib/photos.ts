@@ -32,6 +32,14 @@ function getPhotos(dir: string, alt: string, variants: PolaroidVariant[]): Photo
 
 export const PhotosList: PhotoData[] = [
   {
+    title: '漫游华岩寺',
+    icon: { type: 'emoji', value: '🛕' },
+    description: '心爱之人，心诚则灵',
+    date: '2026-12-02',
+    travel: '',
+    photos: getPhotos('huayan', '漫游华岩寺', ['9x16']),
+  },
+  {
     title: '半山崖线徒步',
     icon: { type: 'emoji', value: '🍁' },
     description: '浪漫之秋，尽在你身边',
