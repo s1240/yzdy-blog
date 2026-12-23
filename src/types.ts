@@ -277,6 +277,6 @@ export interface AnalyticsConfig {
 
 export interface CommentConfig {
   enabled: boolean
-  system: 'gitalk' | 'artalk' | 'waline' | 'none'
+  system: 'twikoo' | 'gitalk' | 'artalk' | 'waline' | 'none'
   gitalk?: GitalkConfig
 }

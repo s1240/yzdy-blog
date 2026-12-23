@@ -412,6 +412,10 @@ export default {
           break
         case 'GET_CONFIG':
           res = await getConfig({ config, VERSION, isAdmin: isAdmin() })
+          // 默认输入框提示语；后台填写 COMMENT_PLACEHOLDER 后以后台为准
+          if (res.config && !res.config.COMMENT_PLACEHOLDER) {
+            res.config.COMMENT_PLACEHOLDER = '说点什么吧～'
+          }
           break
         case 'GET_CONFIG_FOR_ADMIN':
           res = await getConfigForAdmin({ config, isAdmin: isAdmin() })

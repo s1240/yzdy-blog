@@ -1,0 +1,52 @@
+---
+// Twikoo 评论框（后端代码见 twikoo-worker/）。同一页面只放一个。
+interface Props {
+  path: string
+}
+
+const { path } = Astro.props
+---
+
+<div id="tcomment" data-path={path}>
+  <p class="text-sm text-muted-foreground">评论加载中…</p>
+</div>
+
+<script>
+  const ENV_ID = 'https://twikoo.186023.xyz'
+  const SCRIPT_SRC = 'https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js'
+
+  function loadTwikoo() {
+    if ((window as any).twikoo) return Promise.resolve()
+    return new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = SCRIPT_SRC
+      script.onload = () => resolve()
+      script.onerror = () => {
+        script.remove()
+        reject(new Error('load failed'))
+      }
+      document.head.appendChild(script)
+    })
+  }
+
+  async function initTwikoo() {
+    const target = document.getElementById('tcomment')
+    if (!target) return
+    try {
+      await loadTwikoo()
+      // 加载期间用户可能已经切换页面
+      if (!target.isConnected) return
+      ;(window as any).twikoo.init({
+        envId: ENV_ID,
+        el: '#tcomment',
+        path: target.dataset.path,
+        lang: 'zh-CN',
+      })
+    } catch {
+      target.textContent = '评论加载失败，请刷新页面重试。'
+    }
+  }
+
+  // 站点使用 ClientRouter，每次切换页面都要重新初始化
+  document.addEventListener('astro:page-load', initTwikoo)
+</script>
