@@ -14,9 +14,9 @@ import type {
 
 //--- Readme Page Config ---
 export const SITE: Site = {
-  title: 'INA Blog',
+  title: 'INA 隐雅',
   description:
-    'Stay curious. Stay wild. 保持好奇，保持自由。',
+    '大隐隐于市，至雅雅于心。',
   website: 'https://www.186023.xyz',
   lang: 'en',
   base: '/',
