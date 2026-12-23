@@ -26,7 +26,7 @@ if (hasPinnedPosts) {
 <Layout title="space" description={SITE.description}>
   <div class="relative z-[1]">
     <!-- 使用 grid 做真正的左右布局，彻底解决覆盖问题 -->
-    <div class="relative py-8 pb-10 px-6 sm:px-8 grid grid-cols-1 md:grid-cols-[1fr_175px] gap-8 items-start">
+    <div class="relative py-8 pb-10 px-6 sm:px-8 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_38%] gap-8 items-center">
       <!-- 左侧文本区 -->
       <div class="max-w-2xl">
         <h1 class="flex flex-col gap-2">
@@ -42,11 +42,11 @@ if (hasPinnedPosts) {
       </div>
 
       <!-- 右侧照片（漂浮 / 动效保持不变） -->
-      <div class="w-full max-w-xs mx-auto md:max-w-none">
+      <div class="w-full max-w-xs mx-auto sm:max-w-none">
         <img
           src="/me.webp"
           alt="INA 隐雅：大隐隐于市，至雅雅于心"
-          class="w-full h-auto rounded-3xl shadow-2xl opacity-100 md:opacity-90 backdrop-blur-sm transition-all duration-500 hover:opacity-100 hover:scale-[1.02]"
+          class="w-full h-auto rounded-3xl shadow-2xl opacity-100 sm:opacity-90 backdrop-blur-sm transition-all duration-500 hover:opacity-100 hover:scale-[1.02]"
         />
       </div>
     </div>
