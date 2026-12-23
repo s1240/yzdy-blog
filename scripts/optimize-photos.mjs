@@ -42,7 +42,7 @@ async function optimize() {
     if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) continue
 
     const rel = relative(SOURCE, srcPath)
-    const outPath = join(TARGET, rel.replace(ext, '.webp'))
+    const outPath = join(TARGET, rel.slice(0, -extname(rel).length) + '.webp')
 
     if (existsSync(outPath)) {
       // Skip already-optimized files (check if source is newer)
@@ -60,6 +60,7 @@ async function optimize() {
 
     try {
       await sharp(srcPath)
+        .rotate() // 按手机拍摄方向摆正
         .resize({ width: MAX_WIDTH, withoutEnlargement: true })
         .webp({ quality: QUALITY })
         .toFile(outPath)

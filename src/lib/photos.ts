@@ -1,58 +1,49 @@
 import type { ImageMetadata } from 'astro'
 import type { Photo, PhotoData, PolaroidVariant } from '~/types'
+import data from '~/data/albums.json'
 
-// Auto-import optimized WebP images from the pre-compressed directory.
-// Run `node scripts/optimize-photos.mjs` to regenerate after adding new photos.
+// 相册内容在 src/data/albums.json，可以在 Pages CMS 后台编辑。
+// 原图放在 src/assets/photos/，构建前由 scripts/optimize-photos.mjs 压缩。
 const photoModules = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/photos-optimized/**/*.webp',
   { eager: true },
 )
 
-/**
- * Get a sorted list of photos by directory name.
- * @param dir - Directory name, for example 'cats'
- * @param alt - Image alt text
- * @param variants - Variant for each image, mapped by index
- */
-function getPhotos(dir: string, alt: string, variants: PolaroidVariant[]): Photo[] {
-  return Object.entries(photoModules)
-    .filter(([path]) => path.includes(`/${dir}/`))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, mod], index) => {
-      const img = mod.default
-      return {
-        src: img,
-        alt,
-        width: img.width,
-        height: img.height,
-        variant: variants[index] || '4x3',
-      }
-    })
+interface Album {
+  title?: string | null
+  icon?: string | null
+  date?: string | null
+  description?: string | null
+  photos?: string[] | string | null
 }
 
-export const PhotosList: PhotoData[] = [
-  {
-    title: '漫游华岩寺',
-    icon: { type: 'emoji', value: '🛕' },
-    description: '心爱之人，心诚则灵',
-    date: '2026-12-02',
-    travel: '',
-    photos: getPhotos('huayan', '漫游华岩寺', ['9x16']),
-  },
-  {
-    title: '半山崖线徒步',
-    icon: { type: 'emoji', value: '🍁' },
-    description: '浪漫之秋，尽在你身边',
-    date: '2026-11-24',
-    travel: '',
-    photos: getPhotos('banshan', '半山崖线徒步', ['4x3', '9x16', '9x16', '9x16', '4x3', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4']),
-  },
-  {
-    title: '平顶山公园徒步',
-    icon: { type: 'emoji', value: '🥾' },
-    description: '初秋一路风光',
-    date: '2026-11-16',
-    travel: '',
-    photos: getPhotos('pingdingshan', '平顶山公园徒步', ['4x3', '9x16', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4']),
-  },
-]
+/** 按图片比例选择拍立得版式 */
+function getVariant({ width, height }: ImageMetadata): PolaroidVariant {
+  const ratio = width / height
+  if (ratio > 1) return '4x3'
+  return ratio < 0.62 ? '9x16' : '3x4'
+}
+
+/** 把 "/album-photos/xx/01.jpg" 对应到压缩后的图片 */
+function toPhoto(path: string, alt: string): Photo[] {
+  const file = path.replace(/^.*?album-photos\//, '').replace(/\.[^./]+$/, '.webp')
+  const img = photoModules[`../assets/photos-optimized/${file}`]?.default
+  if (!img) return []
+  return [{ src: img, alt, width: img.width, height: img.height, variant: getVariant(img) }]
+}
+
+export const PhotosList: PhotoData[] = ((data.albums ?? []) as Album[])
+  .map((album) => {
+    const title = album.title ?? ''
+    return {
+      title,
+      icon: { type: 'emoji' as const, value: album.icon || '📷' },
+      description: album.description ?? '',
+      date: album.date ?? '',
+      travel: '',
+      photos: [album.photos ?? []].flat().flatMap((path) => toPhoto(path, title)),
+    }
+  })
+  .filter((album) => album.photos.length > 0)
+  // 新日期排在前面
+  .sort((a, b) => b.date.localeCompare(a.date))

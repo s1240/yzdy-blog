@@ -1,0 +1,51 @@
+{
+  "albums": [
+    {
+      "title": "漫游华岩寺",
+      "icon": "🛕",
+      "date": "2026-12-02",
+      "description": "心爱之人，心诚则灵",
+      "photos": [
+        "/album-photos/huayan/01.jpg"
+      ]
+    },
+    {
+      "title": "半山崖线徒步",
+      "icon": "🍁",
+      "date": "2026-11-24",
+      "description": "浪漫之秋，尽在你身边",
+      "photos": [
+        "/album-photos/banshan/01.jpg",
+        "/album-photos/banshan/02.jpg",
+        "/album-photos/banshan/03.jpg",
+        "/album-photos/banshan/04.jpg",
+        "/album-photos/banshan/05.jpg",
+        "/album-photos/banshan/06.jpg",
+        "/album-photos/banshan/07.jpg",
+        "/album-photos/banshan/08.jpg",
+        "/album-photos/banshan/09.jpg",
+        "/album-photos/banshan/10.jpg",
+        "/album-photos/banshan/11.jpg",
+        "/album-photos/banshan/12.jpg",
+        "/album-photos/banshan/13.jpg",
+        "/album-photos/banshan/14.jpg"
+      ]
+    },
+    {
+      "title": "平顶山公园徒步",
+      "icon": "🥾",
+      "date": "2026-11-16",
+      "description": "初秋一路风光",
+      "photos": [
+        "/album-photos/pingdingshan/01.jpg",
+        "/album-photos/pingdingshan/02.jpg",
+        "/album-photos/pingdingshan/03.jpg",
+        "/album-photos/pingdingshan/04.jpg",
+        "/album-photos/pingdingshan/05.jpg",
+        "/album-photos/pingdingshan/06.jpg",
+        "/album-photos/pingdingshan/07.jpg",
+        "/album-photos/pingdingshan/08.jpg"
+      ]
+    }
+  ]
+}

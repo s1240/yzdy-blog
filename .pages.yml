@@ -1,10 +1,18 @@
 # Pages CMS 后台配置（https://app.pagescms.org）
 media:
-  input: src/assets/uploads
-  # 相对于 src/content/posts/<文章>/index.md 的路径
-  output: ../../../assets/uploads
-  extensions: [jpg, jpeg, png, webp, gif]
-  rename: random
+  - name: images
+    label: 文章图片
+    input: src/assets/uploads
+    # 相对于 src/content/posts/<文章>/index.md 的路径
+    output: ../../../assets/uploads
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: random
+  - name: photos
+    label: 相册照片
+    input: src/assets/photos
+    output: /album-photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: random
 
 settings:
   content:
@@ -32,3 +40,25 @@ content:
       - { name: cover, label: 封面图, type: image }
       - { name: draft, label: 草稿（打开则不发布）, type: boolean }
       - { name: body, label: 正文, type: rich-text }
+
+  - name: albums
+    label: 相册
+    type: file
+    path: src/data/albums.json
+    format: json
+    fields:
+      - name: albums
+        label: 相册列表
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 相册名, type: string, required: true }
+          - { name: icon, label: 图标（一个表情）, type: string }
+          - { name: date, label: 日期, type: date, required: true }
+          - { name: description, label: 副标题, type: string }
+          - name: photos
+            label: 照片
+            type: image
+            options:
+              media: photos
+              multiple: true
