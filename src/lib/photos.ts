@@ -34,7 +34,7 @@ export const PhotosList: PhotoData[] = [
   {
     title: '半山崖线徒步',
     icon: { type: 'emoji', value: '🍁' },
-    description: '浪漫之秋就在你的尽在身边',
+    description: '浪漫之秋，尽在你身边',
     date: '2026-11-24',
     travel: '',
     photos: getPhotos('banshan', '半山崖线徒步', ['4x3', '9x16', '9x16', '9x16', '4x3', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4', '3x4']),
