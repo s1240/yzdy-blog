@@ -69,8 +69,8 @@ function generateErrorContributions(): Response {
   }
 }
 
-// Spotlight 固定显示的日期范围（起始日是周日，保证每列为一周）
-const RANGE_START = '2026-12-20'
+// Spotlight 固定显示的日期范围（每列 7 天）
+const RANGE_START = '2026-12-19'
 const RANGE_END = '2027-12-31'
 
 // 按固定范围生成数据，没有记录的日期（包括未来）记为 0
