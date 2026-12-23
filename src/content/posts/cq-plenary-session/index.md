@@ -14,6 +14,5 @@ draft: false
 
 ## 来源
 - [搜狐：市委六届十次全会召开](https://www.sohu.com/a/1103895191_121433834)
-- [科技日报：重庆通过实施意见](https://www.stdaily.com/web/gdxw/2026-11/27/content_620657.html)
 
 > 本文由 AI 根据公开报道整理，请以原始来源为准。
