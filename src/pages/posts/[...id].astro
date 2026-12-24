@@ -12,6 +12,7 @@ import { getAllPosts } from '~/lib/data'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import Comment from '~/components/posts/base/Comment.astro'
 import License from '~/components/posts/base/License.astro'
+import ShareButton from '~/components/posts/base/ShareButton.astro'
 
 export async function getStaticPaths() {
   const sortedPosts = await getAllPosts()
@@ -54,6 +55,7 @@ const PostLayout = layoutMap[layoutKey]
     <TocMobile {post} {posts} headings={filterHeadings} />
     <PostLayout {frontmatter} minutesRead={remarkPluginFrontmatter.minutesRead} wordCount={remarkPluginFrontmatter.wordCount}>
       <Content />
+      <ShareButton title={frontmatter.title} />
       {
         frontmatter.license && (
           <>

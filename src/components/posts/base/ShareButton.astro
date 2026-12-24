@@ -1,0 +1,62 @@
+---
+import { SITE } from '~/config'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+const url = new URL(Astro.url.pathname, SITE.website).href
+---
+
+<div class="not-prose mt-8 flex justify-center">
+  <button
+    type="button"
+    data-share
+    data-title={title}
+    data-url={url}
+    class="rounded-full border px-5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+    aria-live="polite"
+  >
+    分享
+  </button>
+</div>
+
+<script>
+  // 事件挂在 document 上，切换页面后依然有效
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch {
+      const area = document.createElement('textarea')
+      area.value = text
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
+      const ok = document.execCommand('copy')
+      area.remove()
+      return ok
+    }
+  }
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-share]')
+    if (!button) return
+    const { title = '', url = '' } = button.dataset
+
+    // 手机上用系统分享菜单；电脑上直接复制
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title, url })
+        return
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return // 用户自己取消
+      }
+    }
+
+    button.textContent = (await copy(`${title}\n${url}`)) ? '已复制，去粘贴吧' : '复制失败，请长按地址栏复制'
+    setTimeout(() => (button.textContent = '分享'), 2500)
+  })
+</script>
