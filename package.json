@@ -20,7 +20,6 @@
     "@nanostores/react": "^0.8.4",
     "astro": "^6.1.4",
     "clsx": "^2.1.1",
-    "gitalk": "^1.8.0",
     "medium-zoom": "^1.1.0",
     "motion": "^12.38.0",
     "nanostores": "^0.11.4",

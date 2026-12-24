@@ -244,19 +244,6 @@ export interface PhotoData {
   travel?: string
 }
 
-export interface GitalkConfig {
-  clientID: string
-  clientSecret: string
-  repo: string
-  owner: string
-  admin: string[]
-  language?: string
-  perPage?: number
-  pagerDirection?: 'last' | 'first'
-  createIssueManually?: boolean
-  distractionFreeMode?: boolean
-  enableHotKey?: boolean
-}
 
 export interface AnalyticsConfig {
   busuanzi?: {
@@ -278,6 +265,5 @@ export interface AnalyticsConfig {
 
 export interface CommentConfig {
   enabled: boolean
-  system: 'twikoo' | 'gitalk' | 'artalk' | 'waline' | 'none'
-  gitalk?: GitalkConfig
+  system: 'twikoo' | 'artalk' | 'waline' | 'none'
 }

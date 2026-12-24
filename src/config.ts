@@ -17,8 +17,8 @@ export const SITE: Site = {
   title: 'INA 隐雅博客',
   description:
     '大隐隐于市 至雅雅于心',
-  website: 'https://www.186023.xyz',
-  lang: 'en',
+  website: 'https://blog.186023.xyz',
+  lang: 'zh-CN',
   base: '/',
   author: 'renke',
   ogImage: '/og-image.webp',
@@ -204,7 +204,7 @@ export const GITHUB_CONFIG: GithubConfig = {
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
   description: 'Posts by renke',
-  introduce: 'Thoughts, technical notes, and ongoing explorations in AI.',
+  introduce: '国内外热点、开源 AI、苹果科技与重庆旅行。',
   author: 'renke',
   homePageConfig: {
     size: 5,
@@ -236,19 +236,6 @@ export const POSTS_CONFIG: PostConfig = {
 export const COMMENT_CONFIG: CommentConfig = {
   enabled: true,
   system: 'twikoo',
-  gitalk: {
-    clientID: import.meta.env.PUBLIC_GITHUB_CLIENT_ID,
-    clientSecret: import.meta.env.PUBLIC_GITHUB_CLIENT_SECRET,
-    repo: 'yzdy-blog',
-    owner: 's1240',
-    admin: ['s1240'],
-    language: 'zh-CN',
-    perPage: 5,
-    pagerDirection: 'last',
-    createIssueManually: false,
-    distractionFreeMode: false,
-    enableHotKey: true,
-  },
 }
 
 export const TAGS_CONFIG: TagsConfig = {

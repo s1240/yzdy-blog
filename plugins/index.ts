@@ -1,6 +1,7 @@
 import { visit } from 'unist-util-visit'
 import remarkSmartypants from 'remark-smartypants'
 import remarkDirective from 'remark-directive'
+import remarkKeepTimes from './remark-keep-times'
 import remarkDirectiveSugar from 'remark-directive-sugar'
 import remarkImgAttr from 'remark-imgattr'
 import remarkMath from 'remark-math'
@@ -22,6 +23,7 @@ import { type CreateProperties } from 'rehype-external-links'
 export const remarkPlugins = [
   remarkSmartypants,
   remarkDirective,
+  remarkKeepTimes,
   [
     remarkDirectiveSugar,
     {

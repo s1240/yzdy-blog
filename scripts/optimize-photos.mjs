@@ -8,7 +8,7 @@
 
 import { mkdir, readdir, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { join, dirname, extname, relative, basename } from 'node:path'
+import { join, dirname, extname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 

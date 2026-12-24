@@ -7,7 +7,7 @@ interface SlidePlayerProps {
 export default function SlidePlayer({ title }: SlidePlayerProps) {
   const [slides, setSlides] = useState<string[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [direction, setDirection] = useState<'next' | 'prev' | 'none'>('none');
+  const [, setDirection] = useState<'next' | 'prev' | 'none'>('none');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isOverview, setIsOverview] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
