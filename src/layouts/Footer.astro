@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets'
-import banner from '~/assets/banner.jpg'
 import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
@@ -12,16 +10,6 @@ import FooterLink from '~/components/base/FooterLink.astro'
 <footer>
   <div class="py-4 flex-none border-x border-border/50 global-layout-width mx-auto">
     <div class="pb-8">
-      <div class="px-6 sm:px-8 pt-2 pb-5">
-        <Image
-          src={banner}
-          alt="INA隐雅博客：大隐隐于市，至雅存于心"
-          widths={[480, 800, 1344]}
-          sizes="(min-width: 768px) 700px, 100vw"
-          class="w-full h-auto rounded-xl dark:opacity-85"
-          loading="lazy"
-        />
-      </div>
       <div
         class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-border/50"
       >

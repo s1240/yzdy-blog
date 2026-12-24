@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+import banner from '~/assets/banner.jpg'
 import { SITE, SKILLSSHOWCASE_CONFIG, SOCIAL_LINKS } from '~/config.ts'
 import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
@@ -25,9 +27,17 @@ if (hasPinnedPosts) {
 
 <Layout title="space" description={SITE.description}>
   <div class="relative z-[1]">
-    <!-- 使用 grid 做真正的左右布局，彻底解决覆盖问题 -->
-    <div class="relative py-8 pb-10 px-6 sm:px-8 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_38%] gap-8 items-center">
-      <!-- 左侧文本区 -->
+    <!-- 上下布局：横幅在上，文字在下 -->
+    <div class="relative py-8 pb-10 px-6 sm:px-8 flex flex-col gap-8">
+      <Image
+        src={banner}
+        alt="INA隐雅博客：大隐隐于市，至雅存于心"
+        widths={[480, 800, 1344]}
+        sizes="(min-width: 768px) 700px, 100vw"
+        class="w-full h-auto rounded-xl shadow-lg dark:opacity-90"
+        loading="eager"
+      />
+      <!-- 文本区 -->
       <div class="max-w-2xl">
         <h1 class="flex flex-col gap-2">
           <span class="text-4xl sm:text-5xl tracking-tight">INA 隐雅博客</span>
@@ -41,14 +51,6 @@ if (hasPinnedPosts) {
         </div>
       </div>
 
-      <!-- 右侧照片（漂浮 / 动效保持不变） -->
-      <div class="w-full max-w-xs mx-auto sm:max-w-none">
-        <img
-          src="/me.webp"
-          alt="INA 隐雅：大隐隐于市，至雅雅于心"
-          class="w-full h-auto rounded-3xl shadow-2xl opacity-100 sm:opacity-90 backdrop-blur-sm transition-all duration-500 hover:opacity-100 hover:scale-[1.02]"
-        />
-      </div>
     </div>
     {
       ENABLED && (
