@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+import avatar from '~/assets/avatar.jpg'
 import Banner from '~/components/base/Banner.astro'
 import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
@@ -27,10 +29,17 @@ const showBanner = Astro.url.pathname !== '/'
       </div>
       <div class="text-sm text-muted-foreground px-6 sm:px-8 py-4">
         <div class="items-center flex flex-wrap gap-4 font-medium">
-          <div>© 2026 - 2027 All rights reserved by INA Blog.</div>
-          <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer nofollow" class="hover:text-foreground">
-            后台
-          </a>
+          <div class="leading-relaxed">
+            <p>
+              本站原创文章、图片及视觉作品版权归博主
+              <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer nofollow" class="whitespace-nowrap hover:text-foreground">
+                <Image src={avatar} alt="" width={48} height={48} class="inline-block size-[1.25em] rounded-full align-[-0.25em]" />
+                DingYin
+              </a>
+              所有，未经许可，禁止转载及商用。
+            </p>
+            <p>© 2026 INA.隐雅博客 All Rights Reserved.</p>
+          </div>
           <div class="grow"></div>
           <div class="flex gap-2 items-center" transition:persist="footer-theme-toggle">
             <a

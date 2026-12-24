@@ -14,7 +14,7 @@ import type {
 
 //--- Readme Page Config ---
 export const SITE: Site = {
-  title: 'INA 隐雅博客',
+  title: 'INA.隐雅博客',
   description:
     '大隐隐于市 至雅雅于心',
   website: 'https://blog.186023.xyz',
