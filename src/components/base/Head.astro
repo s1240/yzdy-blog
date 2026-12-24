@@ -10,6 +10,9 @@ type Props = {
 
 const { title, description, image }: Props = Astro.props
 
+// 分享卡片里链接上方的摘要：带上博客名（放前面，避免被截断）
+const shareText = `INA.隐雅博客｜${description}`
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(image || SITE.ogImage, Astro.url)
 ---
@@ -28,7 +31,7 @@ const ogImage = new URL(image || SITE.ogImage, Astro.url)
 
 <title>{title}</title>
 <meta name="title" content={title} />
-<meta name="description" content={description} />
+<meta name="description" content={shareText} />
 <meta name="author" content={SITE.author} />
 
 <!-- color -->
@@ -65,14 +68,14 @@ const ogImage = new URL(image || SITE.ogImage, Astro.url)
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:site_name" content={SITE.title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={shareText} />
 <meta property="og:image" content={ogImage} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
+<meta property="twitter:description" content={shareText} />
 <meta property="twitter:image" content={ogImage} />
 
 

@@ -156,6 +156,9 @@
 
   body {
     @apply min-h-screen bg-background text-foreground;
+    /* 不让微信等内置浏览器放大网页文字，保持与普通浏览器一致 */
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
   }
 
   /* 标题样式 */
