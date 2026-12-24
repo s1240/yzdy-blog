@@ -1,15 +1,25 @@
 ---
+import Banner from '~/components/base/Banner.astro'
 import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
 import FooterLink from '~/components/base/FooterLink.astro'
 
+// 首页顶部已经有横幅，底部不再重复
+const showBanner = Astro.url.pathname !== '/'
 ---
 
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 <footer>
   <div class="py-4 flex-none border-x border-border/50 global-layout-width mx-auto">
     <div class="pb-8">
+      {
+        showBanner && (
+          <div class="px-6 sm:px-8 pt-2 pb-5">
+            <Banner loading="lazy" />
+          </div>
+        )
+      }
       <div
         class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-border/50"
       >
