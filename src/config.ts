@@ -204,7 +204,7 @@ export const GITHUB_CONFIG: GithubConfig = {
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
   description: 'Posts by renke',
-  introduce: '国内外热点、开源 AI、苹果科技与重庆旅行。',
+  introduce: '山野漫步、重庆日常、数码折腾与生活随笔。',
   author: 'renke',
   homePageConfig: {
     size: 5,
