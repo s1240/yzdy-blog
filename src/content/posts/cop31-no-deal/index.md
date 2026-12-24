@@ -5,7 +5,6 @@ pubDate: 2026-11-22
 tags:
   - "国际热点"
   - "气候变化"
-  - "联合国"
 cover: ../../../assets/uploads/cover-cop31-no-deal.jpg
 draft: false
 ---

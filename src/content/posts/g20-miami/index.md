@@ -5,7 +5,6 @@ pubDate: 2026-12-15
 tags:
   - "国际热点"
   - "G20"
-  - "外交"
 cover: ../../../assets/uploads/cover-g20-miami.jpg
 draft: false
 ---

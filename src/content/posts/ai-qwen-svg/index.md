@@ -5,7 +5,6 @@ pubDate: 2026-12-09
 tags:
   - "GitHub AI"
   - "Qwen"
-  - "多模态"
 cover: ../../../assets/uploads/cover-ai-qwen-svg.jpg
 draft: false
 ---

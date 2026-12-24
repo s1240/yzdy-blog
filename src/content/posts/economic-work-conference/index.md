@@ -5,7 +5,6 @@ pubDate: 2026-12-10
 tags:
   - "国内热点"
   - "经济"
-  - "政策"
 cover: ../../../assets/uploads/cover-economic-work-conference.jpg
 draft: false
 ---
