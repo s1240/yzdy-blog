@@ -4,9 +4,9 @@ description: "货物贸易和免签入境增长明显。"
 pubDate: 2026-12-18
 tags:
   - "国内热点"
-  - "海南自贸港"
 cover: ../../../assets/uploads/cover-hainan-ftp-anniversary.jpg
 draft: false
+recommend: true
 ---
 
 2026 年 12 月 18 日，海南自由贸易港全岛封关运作满一年。

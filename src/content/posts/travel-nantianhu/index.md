@@ -4,10 +4,9 @@ description: "“一湖冰雪·满城甜蜜”，重庆冰雪运动季同步开�
 pubDate: 2026-12-23
 tags:
   - "重庆旅游"
-  - "丰都"
-  - "玩雪"
 cover: ../../../assets/uploads/cover-travel-nantianhu.jpg
 draft: false
+recommend: true
 ---
 
 第七届重庆丰都南天湖冰雪旅游季定于 12 月 26 日启动，地点在南天湖冰雪乐园，主题为“一湖冰雪·满城甜蜜”。

@@ -4,9 +4,9 @@ description: "用 NVMe SSD 扩展大模型推理的 KV 缓存。"
 pubDate: 2026-12-08
 tags:
   - "GitHub AI"
-  - "MiniMax"
 cover: ../../../assets/uploads/cover-ai-minimax-mflashkv.jpg
 draft: false
+recommend: true
 ---
 
 MiniMax 开源了 [MFlashKV](https://github.com/MiniMax-AI/MFlashKV)，让 GPU 直接读写 NVMe SSD，用来存放大模型推理中的 KV 缓存。

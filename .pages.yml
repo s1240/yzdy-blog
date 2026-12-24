@@ -38,6 +38,7 @@ content:
       - { name: pubDate, label: 发布日期, type: date, required: true }
       - { name: tags, label: 标签, type: string, list: true }
       - { name: cover, label: 封面图, type: image }
+      - { name: recommend, label: 推荐（显示 REC 标记）, type: boolean }
       - { name: draft, label: 草稿（打开则不发布）, type: boolean }
       - { name: body, label: 正文, type: rich-text }
 

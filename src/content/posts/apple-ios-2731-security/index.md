@@ -4,10 +4,9 @@ description: "修复的漏洞中有一项可能已被利用。"
 pubDate: 2026-12-21
 tags:
   - "苹果科技"
-  - "iOS"
-  - "安全"
 cover: ../../../assets/uploads/cover-apple-ios-2731-security.jpg
 draft: false
+recommend: true
 ---
 
 12 月 21 日，苹果推送 iOS 27.3.1、iPadOS 27.3.1 和 macOS 27.3.1。

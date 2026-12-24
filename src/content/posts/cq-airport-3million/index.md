@@ -4,9 +4,9 @@ description: "同比增长 31%，为近 6 年最高。"
 pubDate: 2026-12-09
 tags:
   - "重庆热点"
-  - "机场"
 cover: ../../../assets/uploads/cover-cq-airport-3million.jpg
 draft: false
+recommend: true
 ---
 
 截至 12 月 6 日，重庆江北国际机场口岸出入境人员突破 300 万人次，同比增长 31%。

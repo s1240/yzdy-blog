@@ -4,10 +4,9 @@ description: "全长约 71 公里，初期零费率通行。"
 pubDate: 2026-12-20
 tags:
   - "重庆热点"
-  - "交通"
-  - "云阳"
 cover: ../../../assets/uploads/cover-cq-jianglong-expressway.jpg
 draft: false
+recommend: true
 ---
 
 12 月 20 日，江口至龙缸高速公路建成，当晚 24 时起向社会车辆开放。

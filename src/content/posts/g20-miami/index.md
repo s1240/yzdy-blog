@@ -4,9 +4,9 @@ description: "峰会聚焦科技、贸易与能源安全，分歧依然明显。
 pubDate: 2026-12-15
 tags:
   - "国际热点"
-  - "G20"
 cover: ../../../assets/uploads/cover-g20-miami.jpg
 draft: false
+recommend: true
 ---
 
 12 月 14 日至 15 日，二十国集团领导人峰会在美国迈阿密多拉尔举行。

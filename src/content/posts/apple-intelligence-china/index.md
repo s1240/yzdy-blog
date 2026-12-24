@@ -4,10 +4,9 @@ description: "国行版接入阿里通义千问模型。"
 pubDate: 2026-12-14
 tags:
   - "苹果科技"
-  - "iOS"
-  - "Apple 智能"
 cover: ../../../assets/uploads/cover-apple-intelligence-china.jpg
 draft: false
+recommend: true
 ---
 
 12 月 14 日，苹果发布 iOS 27.3、iPadOS 27.3 和 macOS 27.3，Apple 智能首次在中国大陆推出，Siri、写作工具和视觉智能使用阿里的通义千问模型。

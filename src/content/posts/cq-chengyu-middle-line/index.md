@@ -4,10 +4,9 @@ description: "引入枢纽的关键施工节点完成。"
 pubDate: 2026-12-08
 tags:
   - "重庆热点"
-  - "高铁"
-  - "成渝"
 cover: ../../../assets/uploads/cover-cq-chengyu-middle-line.jpg
 draft: false
+recommend: true
 ---
 
 12 月 8 日，成渝中线高铁顺利接入重庆北站枢纽。

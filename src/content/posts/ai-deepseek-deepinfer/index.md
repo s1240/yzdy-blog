@@ -4,10 +4,9 @@ description: "让 DeepSeek V4.1 Flash 跑在华为昇腾上。"
 pubDate: 2026-12-01
 tags:
   - "GitHub AI"
-  - "DeepSeek"
-  - "开源"
 cover: ../../../assets/uploads/cover-ai-deepseek-deepinfer.jpg
 draft: false
+recommend: true
 ---
 
 12 月 1 日，DeepSeek 宣布开源面向华为昇腾平台优化的 DeepInfer 推理代码，并已在 GitHub 公开。

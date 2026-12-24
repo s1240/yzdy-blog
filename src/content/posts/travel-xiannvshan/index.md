@@ -4,10 +4,9 @@ description: "积雪约 3 厘米，林间雾凇成景。"
 pubDate: 2026-12-17
 tags:
   - "重庆旅游"
-  - "武隆"
-  - "赏雪"
 cover: ../../../assets/uploads/cover-travel-xiannvshan.jpg
 draft: false
+recommend: true
 ---
 
 12 月 14 日夜间起，武隆仙女山降雪，积雪最深约 3 厘米，是截至当时今冬最大的一场雪，松林和灌木挂满雾凇。

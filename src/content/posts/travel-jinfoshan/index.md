@@ -4,10 +4,9 @@ description: "第 28 届冰雪季在南川启幕，金佛天梯首次雪季开�
 pubDate: 2026-12-09
 tags:
   - "重庆旅游"
-  - "南川"
-  - "滑雪"
 cover: ../../../assets/uploads/cover-travel-jinfoshan.jpg
 draft: false
+recommend: true
 ---
 
 第 28 届金佛山冰雪季 12 月 9 日在南川启幕，今年借助高温造雪设备，雪季约持续 4 个月。

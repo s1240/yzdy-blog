@@ -4,9 +4,9 @@ description: "化石燃料措辞成为最大分歧，焦点转向下一届大会
 pubDate: 2026-11-22
 tags:
   - "国际热点"
-  - "气候变化"
 cover: ../../../assets/uploads/cover-cop31-no-deal.jpg
 draft: false
+recommend: true
 ---
 
 在土耳其安塔利亚举行的联合国气候变化大会 COP31，经过两周谈判和两天加时后，仍未能通过协议。

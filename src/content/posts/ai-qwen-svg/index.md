@@ -4,9 +4,9 @@ description: "把图像、动画与音频装进一个 SVG 文件。"
 pubDate: 2026-12-09
 tags:
   - "GitHub AI"
-  - "Qwen"
 cover: ../../../assets/uploads/cover-ai-qwen-svg.jpg
 draft: false
+recommend: true
 ---
 
 Qwen 团队 12 月 9 日发布 Qwen-SVG，尝试用同一种代码表示生成图像、动画、文字和音频，由浏览器直接渲染播放。

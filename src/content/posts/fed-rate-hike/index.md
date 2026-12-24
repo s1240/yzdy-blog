@@ -4,10 +4,9 @@ description: "12 票全票通过，点阵图暗示 2027 年还将加息。"
 pubDate: 2026-12-09
 tags:
   - "国际热点"
-  - "美联储"
-  - "财经"
 cover: ../../../assets/uploads/cover-fed-rate-hike.jpg
 draft: false
+recommend: true
 ---
 
 12 月 9 日，美联储宣布加息 25 个基点，联邦基金利率目标区间升至 4.00%–4.25%，表决结果为 12 比 0。

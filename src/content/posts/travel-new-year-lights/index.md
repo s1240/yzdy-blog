@@ -4,10 +4,9 @@ description: "朝天门、江北嘴、南滨路是主要观赏区域。"
 pubDate: 2026-12-24
 tags:
   - "重庆旅游"
-  - "跨年"
-  - "夜景"
 cover: ../../../assets/uploads/cover-travel-new-year-lights.jpg
 draft: false
+recommend: true
 ---
 
 今年跨年，重庆灯光展演预计于 12 月 31 日 23：45 开始，主要在两江四岸核心区域。

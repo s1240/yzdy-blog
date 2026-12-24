@@ -4,9 +4,9 @@ description: "扩内需、稳就业、促增收、发展新质生产力是重点
 pubDate: 2026-12-10
 tags:
   - "国内热点"
-  - "经济"
 cover: ../../../assets/uploads/cover-economic-work-conference.jpg
 draft: false
+recommend: true
 ---
 
 中央经济工作会议 12 月 9 日至 10 日在北京召开，总结 2026 年经济工作，部署 2027 年经济工作。

@@ -6,6 +6,7 @@ tags:
   - "重庆热点"
 cover: ../../../assets/uploads/cover-cq-plenary-session.jpg
 draft: false
+recommend: true
 ---
 
 11 月 26 日，中国共产党重庆市第六届委员会第十次全体会议召开。
