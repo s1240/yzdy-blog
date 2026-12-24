@@ -7,6 +7,7 @@ tags:
   - "DeepSeek"
   - "开源"
   - "昇腾"
+cover: ../../../assets/uploads/cover-ai-deepseek-deepinfer.jpg
 draft: false
 ---
 

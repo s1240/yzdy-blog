@@ -6,6 +6,7 @@ tags:
   - "GitHub AI"
   - "MiniMax"
   - "推理优化"
+cover: ../../../assets/uploads/cover-ai-minimax-mflashkv.jpg
 draft: false
 ---
 

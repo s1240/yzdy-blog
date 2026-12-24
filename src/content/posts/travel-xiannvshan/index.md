@@ -6,6 +6,7 @@ tags:
   - "重庆旅游"
   - "武隆"
   - "赏雪"
+cover: ../../../assets/uploads/cover-travel-xiannvshan.jpg
 draft: false
 ---
 

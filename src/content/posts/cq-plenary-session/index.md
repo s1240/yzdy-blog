@@ -5,6 +5,7 @@ pubDate: 2026-11-26
 tags:
   - "重庆热点"
   - "时政"
+cover: ../../../assets/uploads/cover-cq-plenary-session.jpg
 draft: false
 ---
 

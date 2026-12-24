@@ -6,6 +6,7 @@ tags:
   - "国内热点"
   - "铁路"
   - "出行"
+cover: ../../../assets/uploads/cover-railway-new-timetable.jpg
 draft: false
 ---
 

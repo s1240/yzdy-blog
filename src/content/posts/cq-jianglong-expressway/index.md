@@ -6,6 +6,7 @@ tags:
   - "重庆热点"
   - "交通"
   - "云阳"
+cover: ../../../assets/uploads/cover-cq-jianglong-expressway.jpg
 draft: false
 ---
 

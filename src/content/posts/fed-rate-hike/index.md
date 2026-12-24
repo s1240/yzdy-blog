@@ -6,6 +6,7 @@ tags:
   - "国际热点"
   - "美联储"
   - "财经"
+cover: ../../../assets/uploads/cover-fed-rate-hike.jpg
 draft: false
 ---
 

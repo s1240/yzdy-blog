@@ -6,6 +6,7 @@ tags:
   - "重庆旅游"
   - "南川"
   - "滑雪"
+cover: ../../../assets/uploads/cover-travel-jinfoshan.jpg
 draft: false
 ---
 

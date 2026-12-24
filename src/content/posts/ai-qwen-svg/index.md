@@ -6,6 +6,7 @@ tags:
   - "GitHub AI"
   - "Qwen"
   - "多模态"
+cover: ../../../assets/uploads/cover-ai-qwen-svg.jpg
 draft: false
 ---
 

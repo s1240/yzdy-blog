@@ -6,6 +6,7 @@ tags:
   - "重庆旅游"
   - "丰都"
   - "玩雪"
+cover: ../../../assets/uploads/cover-travel-nantianhu.jpg
 draft: false
 ---
 

@@ -6,6 +6,7 @@ tags:
   - "重庆热点"
   - "高铁"
   - "成渝"
+cover: ../../../assets/uploads/cover-cq-chengyu-middle-line.jpg
 draft: false
 ---
 

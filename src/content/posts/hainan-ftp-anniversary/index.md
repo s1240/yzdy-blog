@@ -6,6 +6,7 @@ tags:
   - "国内热点"
   - "海南自贸港"
   - "开放"
+cover: ../../../assets/uploads/cover-hainan-ftp-anniversary.jpg
 draft: false
 ---
 

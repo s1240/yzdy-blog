@@ -6,6 +6,7 @@ tags:
   - "苹果科技"
   - "iOS"
   - "安全"
+cover: ../../../assets/uploads/cover-apple-ios-2731-security.jpg
 draft: false
 ---
 

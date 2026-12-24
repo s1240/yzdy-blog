@@ -6,6 +6,7 @@ tags:
   - "苹果科技"
   - "iOS"
   - "Apple 智能"
+cover: ../../../assets/uploads/cover-apple-intelligence-china.jpg
 draft: false
 ---
 
