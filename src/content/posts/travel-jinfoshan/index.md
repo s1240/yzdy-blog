@@ -4,6 +4,7 @@ description: "第 28 届冰雪季在南川启幕，金佛天梯首次雪季开�
 pubDate: 2026-12-09
 tags:
   - "重庆旅游"
+  - "冰雪"
 cover: ../../../assets/uploads/cover-travel-jinfoshan.jpg
 draft: false
 recommend: true

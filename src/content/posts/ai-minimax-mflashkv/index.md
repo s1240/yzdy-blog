@@ -4,6 +4,7 @@ description: "用 NVMe SSD 扩展大模型推理的 KV 缓存。"
 pubDate: 2026-12-08
 tags:
   - "GitHub AI"
+  - "开源"
 cover: ../../../assets/uploads/cover-ai-minimax-mflashkv.jpg
 draft: false
 recommend: true

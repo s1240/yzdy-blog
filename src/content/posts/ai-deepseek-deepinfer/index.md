@@ -4,6 +4,7 @@ description: "让 DeepSeek V4.1 Flash 跑在华为昇腾上。"
 pubDate: 2026-12-01
 tags:
   - "GitHub AI"
+  - "开源"
 cover: ../../../assets/uploads/cover-ai-deepseek-deepinfer.jpg
 draft: false
 recommend: true

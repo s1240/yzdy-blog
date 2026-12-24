@@ -4,6 +4,8 @@ description: "扩内需、稳就业、促增收、发展新质生产力是重点
 pubDate: 2026-12-10
 tags:
   - "国内热点"
+  - "经济"
+  - "政策"
 cover: ../../../assets/uploads/cover-economic-work-conference.jpg
 draft: false
 recommend: true

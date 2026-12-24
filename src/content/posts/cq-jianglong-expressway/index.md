@@ -4,6 +4,7 @@ description: "全长约 71 公里，初期零费率通行。"
 pubDate: 2026-12-20
 tags:
   - "重庆热点"
+  - "交通"
 cover: ../../../assets/uploads/cover-cq-jianglong-expressway.jpg
 draft: false
 recommend: true

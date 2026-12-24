@@ -4,6 +4,7 @@ description: "12 票全票通过，点阵图暗示 2027 年还将加息。"
 pubDate: 2026-12-09
 tags:
   - "国际热点"
+  - "经济"
 cover: ../../../assets/uploads/cover-fed-rate-hike.jpg
 draft: false
 recommend: true

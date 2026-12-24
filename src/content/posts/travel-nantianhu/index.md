@@ -4,6 +4,7 @@ description: "“一湖冰雪·满城甜蜜”，重庆冰雪运动季同步开�
 pubDate: 2026-12-23
 tags:
   - "重庆旅游"
+  - "冰雪"
 cover: ../../../assets/uploads/cover-travel-nantianhu.jpg
 draft: false
 recommend: true

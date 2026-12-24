@@ -4,6 +4,7 @@ description: "积雪约 3 厘米，林间雾凇成景。"
 pubDate: 2026-12-17
 tags:
   - "重庆旅游"
+  - "冰雪"
 cover: ../../../assets/uploads/cover-travel-xiannvshan.jpg
 draft: false
 recommend: true

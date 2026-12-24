@@ -4,6 +4,7 @@ description: "修复的漏洞中有一项可能已被利用。"
 pubDate: 2026-12-21
 tags:
   - "苹果科技"
+  - "iOS"
 cover: ../../../assets/uploads/cover-apple-ios-2731-security.jpg
 draft: false
 recommend: true

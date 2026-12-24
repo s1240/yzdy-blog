@@ -4,6 +4,7 @@ description: "全会围绕全面从严治党与市域党建作出部署。"
 pubDate: 2026-11-26
 tags:
   - "重庆热点"
+  - "政策"
 cover: ../../../assets/uploads/cover-cq-plenary-session.jpg
 draft: false
 recommend: true

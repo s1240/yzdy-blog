@@ -4,6 +4,7 @@ description: "比现行运行图增加 219 列，京沪等线路增开复兴号�
 pubDate: 2026-12-09
 tags:
   - "国内热点"
+  - "交通"
 cover: ../../../assets/uploads/cover-railway-new-timetable.jpg
 draft: false
 recommend: true

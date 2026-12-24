@@ -4,6 +4,7 @@ description: "国行版接入阿里通义千问模型。"
 pubDate: 2026-12-14
 tags:
   - "苹果科技"
+  - "iOS"
 cover: ../../../assets/uploads/cover-apple-intelligence-china.jpg
 draft: false
 recommend: true
