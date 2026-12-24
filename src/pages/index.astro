@@ -28,18 +28,27 @@ if (hasPinnedPosts) {
     <!-- 上下布局：横幅在上，文字在下 -->
     <div class="relative py-8 pb-10 px-6 sm:px-8 flex flex-col gap-8">
       <Banner />
-      <!-- 文本区 -->
-      <div class="max-w-2xl">
-        <h1 class="flex flex-col gap-2">
-          <span class="text-4xl sm:text-5xl tracking-tight">INA.隐雅博客</span>
-        </h1>
-        <div class="pro text-muted-foreground text-pretty mt-4">
-          <p>欢迎来到 INA.隐雅博客 👋</p>
-          <p>大隐隐于市　至雅雅于心</p>
-          <p>
-            任何建议问题请留言：<a href="/guestbook" class="no-underline">Guestbook</a>
-          </p>
+      <!-- 简介 -->
+      <div class="text-center text-balance py-4 sm:py-8">
+        <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground">大隐隐于市，至雅存于心。</h1>
+        <p lang="en" class="mt-3 text-sm sm:text-lg tracking-wide text-muted-foreground/80">Hidden in the World, Grace Within.</p>
+
+        <div class="mx-auto my-8 sm:my-10 h-px w-10 bg-border"></div>
+
+        <p class="text-lg sm:text-2xl font-semibold text-foreground">欢迎来到 INA · 隐雅博客</p>
+        <div class="mt-5 space-y-2 text-[15px] sm:text-[17px] leading-relaxed text-muted-foreground">
+          <p>记录生活，收藏时光，沉淀思想。</p>
+          <p>留下足迹，回望经历，安放内心。</p>
+          <p>每一次相遇都成为值得珍藏的回响。</p>
         </div>
+
+        <a
+          href="/guestbook"
+          class="mt-8 inline-flex items-center gap-1.5 rounded-full bg-foreground px-7 py-3 text-sm font-medium tracking-widest text-background no-underline transition-opacity hover:opacity-80"
+        >
+          GUESTBOOK
+          <span aria-hidden="true">›</span>
+        </a>
       </div>
 
     </div>
