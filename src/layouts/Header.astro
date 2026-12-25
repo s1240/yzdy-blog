@@ -47,25 +47,32 @@ import logoDark from '~/assets/logo-dark.png'
     </div>
     <div class="shrink-0" transition:persist="header-menu">
       <SearchSwitch />
-      <details id="header-menu" class="relative">
-        <summary class="flex size-8 cursor-pointer list-none items-center justify-center hover:text-primary" aria-label="更多">
+      <!-- 竖屏收进下拉菜单，横屏直接排在导航栏里 -->
+      <div id="header-menu" class="relative">
+        <button
+          type="button"
+          data-menu="toggle"
+          class="flex size-8 cursor-pointer items-center justify-center hover:text-primary landscape:hidden"
+          aria-label="更多"
+          aria-expanded="false"
+        >
           <span class="icon-[material-symbols--more-vert] size-6"></span>
-        </summary>
-        <div class="absolute right-0 top-10 w-32 rounded-lg border border-border bg-background py-1 text-sm shadow-lg">
-          <button type="button" data-menu="search" class="menu-row">
+        </button>
+        <div class="menu-panel">
+          <button type="button" data-menu="search" class="menu-row" title="搜索">
             <span class="icon-[material-symbols--manage-search] size-5"></span>
-            搜索
+            <span class="menu-label">搜索</span>
           </button>
-          <a href="/atom.xml" target="_blank" class="menu-row">
+          <a href="/atom.xml" target="_blank" class="menu-row" title="订阅">
             <span class="icon-[material-symbols--rss-feed] size-5"></span>
-            订阅
+            <span class="menu-label">订阅</span>
           </a>
-          <div data-menu="theme" class="menu-row">
+          <div data-menu="theme" class="menu-row" title="切换主题">
             <ThemeToggle client:load />
-            主题
+            <span class="menu-label">主题</span>
           </div>
         </div>
-      </details>
+      </div>
     </div>
   </div>
   <div class="relative global-layout-width mx-auto pointer-events-none">
@@ -79,16 +86,24 @@ import logoDark from '~/assets/logo-dark.png'
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 
 <script>
-  // 折叠菜单：点菜单项执行对应操作，点别处或换页后收起
-  const menu = () => document.querySelector<HTMLDetailsElement>('#header-menu')
+  // 折叠菜单：点按钮展开，点菜单项执行对应操作，点别处或换页后收起
+  function setMenu(open: boolean) {
+    const menu = document.querySelector<HTMLElement>('#header-menu')
+    menu?.toggleAttribute('data-open', open)
+    menu?.querySelector('[data-menu="toggle"]')?.setAttribute('aria-expanded', String(open))
+  }
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement
-    const current = menu()
-    if (!current) return
+    const menu = document.querySelector<HTMLElement>('#header-menu')
+    if (!menu) return
 
+    if (target.closest('[data-menu="toggle"]')) {
+      setMenu(!menu.hasAttribute('data-open'))
+      return
+    }
     if (target.closest('[data-menu="search"]')) {
-      current.open = false
+      setMenu(false)
       document.getElementById('search-switch')?.click()
       return
     }
@@ -96,18 +111,28 @@ import logoDark from '~/assets/logo-dark.png'
     const themeRow = target.closest('[data-menu="theme"]')
     if (themeRow && !target.closest('button')) themeRow.querySelector('button')?.click()
 
-    if (!current.contains(target)) current.open = false
+    if (!menu.contains(target)) setMenu(false)
   })
 
-  document.addEventListener('astro:after-swap', () => {
-    const current = menu()
-    if (current) current.open = false
-  })
+  document.addEventListener('astro:after-swap', () => setMenu(false))
 </script>
 
 <style>
-  summary::-webkit-details-marker {
+  .menu-panel {
     display: none;
+    position: absolute;
+    right: 0;
+    top: 2.5rem;
+    width: 8rem;
+    padding-block: 0.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: hsl(var(--background));
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    font-size: 0.875rem;
+  }
+  #header-menu[data-open] .menu-panel {
+    display: block;
   }
   .menu-row {
     display: flex;
@@ -119,5 +144,30 @@ import logoDark from '~/assets/logo-dark.png'
   }
   .menu-row:hover {
     color: hsl(var(--primary));
+  }
+
+  @media (orientation: landscape) {
+    .menu-panel {
+      display: flex;
+      position: static;
+      width: auto;
+      padding: 0;
+      gap: 0.5rem;
+      align-items: center;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    #header-menu[data-open] .menu-panel {
+      display: flex;
+    }
+    .menu-row {
+      width: auto;
+      gap: 0;
+      padding: 0.25rem;
+    }
+    .menu-label {
+      display: none;
+    }
   }
 </style>
