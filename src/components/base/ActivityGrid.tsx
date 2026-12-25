@@ -45,13 +45,14 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
                   <div
                     className={cn(
                       'size-2 relative transition-colors duration-500 rounded-[1px]',
+                      // 颜色写成旧版浏览器也认识的格式（不用 oklch / color-mix）
                       count === 0
-                        ? 'bg-zinc-200/70 dark:bg-zinc-700'
+                        ? 'bg-[#e4e4e7] dark:bg-[#3f3f46]'
                         : count < 5
-                          ? 'bg-gold/45'
+                          ? 'bg-[hsl(var(--gold)/0.45)]'
                           : count < 10
-                            ? 'bg-gold/70'
-                            : 'bg-gold'
+                            ? 'bg-[hsl(var(--gold)/0.7)]'
+                            : 'bg-[hsl(var(--gold))]'
                     )}
                   />
                 </Tooltip>
