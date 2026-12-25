@@ -109,6 +109,7 @@ export interface Skill {
   icon: string
   name: string
   url?: string
+  highlight?: boolean
 }
 
 export interface SkillData {

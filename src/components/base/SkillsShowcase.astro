@@ -29,7 +29,7 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
               const Tag = skill.url ? 'a' : 'div'
               const props = skill.url ? { href: skill.url, target: '_blank', rel: 'noopener noreferrer' } : {}
               return (
-                <div class="skill-card mx-2">
+                <div class={cn('skill-card mx-2', skill.highlight && 'is-lit')}>
                   <Tag
                     class="skill-inner group flex items-center gap-2 px-3 py-1.5 text-foreground whitespace-nowrap transition-all duration-200"
                     {...props}
@@ -98,5 +98,15 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
 
   .skill-inner:hover {
     background: hsl(var(--tag-bg-hover));
+  }
+
+  /* 点亮的爱好：金色底、金色边框和文字 */
+  .skill-card.is-lit {
+    background-color: hsl(var(--gold) / 0.55);
+  }
+
+  .skill-card.is-lit .skill-inner {
+    background: linear-gradient(hsl(var(--gold) / 0.16), hsl(var(--gold) / 0.16)), hsl(var(--background));
+    color: hsl(var(--primary));
   }
 </style>

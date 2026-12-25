@@ -95,16 +95,16 @@ export const SOCIAL_LINKS: SocialLink[] = [
  * @property {string} SKILLS_DATA.skills.name - 技能名称 / Skills name
  * get icon https://icon-sets.iconify.design/
  */
-// 首页“生活爱好”滚动标签：icon 填一个表情即可
+// 首页“生活爱好”滚动标签：icon 填一个表情即可，highlight 为 true 时用金色点亮
 export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
   SKILLS_ENABLED: true,
   SKILLS_DATA: [
     {
       direction: 'left',
       skills: [
-        { name: '徒步', icon: '🥾' },
+        { name: '徒步', icon: '🥾', highlight: true },
         { name: '爬山', icon: '⛰️' },
-        { name: '摄影', icon: '📷' },
+        { name: '摄影', icon: '📷', highlight: true },
         { name: '访寺', icon: '🛕' },
         { name: '看雾', icon: '🌫️' },
       ],
@@ -114,7 +114,8 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
       skills: [
         { name: '喝茶', icon: '🍵' },
         { name: '小面', icon: '🍜' },
-        { name: '养花', icon: '🌹' },
+        { name: '养花', icon: '🌹', highlight: true },
+        { name: '绿植', icon: '🪴', highlight: true },
         { name: '爬坡上坎', icon: '🪜' },
         { name: '闲逛', icon: '🚶' },
       ],
@@ -122,11 +123,11 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
     {
       direction: 'left',
       skills: [
-        { name: '写作', icon: '✍️' },
+        { name: '写作', icon: '✍️', highlight: true },
         { name: '读书', icon: '📖' },
         { name: '抄经', icon: '📿' },
-        { name: '数码', icon: '💻' },
-        { name: '博客', icon: '🌐' },
+        { name: '数码', icon: '💻', highlight: true },
+        { name: '博客', icon: '🌐', highlight: true },
       ],
     },
   ],
