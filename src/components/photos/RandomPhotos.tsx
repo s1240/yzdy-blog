@@ -21,6 +21,7 @@ const RandomPhotos: React.FC<{ pool: Photo[] }> = ({ pool }) => {
   const [rotations] = useState(() => picked.map(() => Math.random() * 20 - 10))
   const [portrait, setPortrait] = useState(() => window.matchMedia(PORTRAIT).matches)
   const [scale, setScale] = useState(1)
+  const [height, setHeight] = useState<number>()
   const [selected, setSelected] = useState<number | null>(null)
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -35,18 +36,23 @@ const RandomPhotos: React.FC<{ pool: Photo[] }> = ({ pool }) => {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  // 一行放不下时整体按比例缩小
+  // 整排按比例缩放，让宽度正好铺满
   useLayoutEffect(() => {
     const box = boxRef.current
     const row = rowRef.current
     if (!box || !row) return
-    const fit = () => setScale(Math.min(1, box.clientWidth / (row.offsetWidth + 16)))
+    const fit = () => {
+      // 两边各留一点空间给倾斜的边角
+      const next = (box.clientWidth - 12) / row.offsetWidth
+      setScale(next)
+      setHeight(row.offsetHeight * next + 24)
+    }
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(box)
     observer.observe(row)
     return () => observer.disconnect()
-  }, [])
+  }, [portrait])
 
   const openPhoto = (index: number) => {
     setSelected(index)
@@ -60,7 +66,7 @@ const RandomPhotos: React.FC<{ pool: Photo[] }> = ({ pool }) => {
 
   return (
     <>
-      <div ref={boxRef} className="flex min-h-32 items-center justify-center">
+      <div ref={boxRef} className="flex min-h-32 items-center justify-center" style={{ height }}>
         <div ref={rowRef} className="flex w-max shrink-0 items-center pl-6 pt-3 sm:pl-4" style={{ transform: `scale(${scale})` }}>
           {photos.map((photo, index) => (
             <div key={index} className="shrink-0" onClick={() => openPhoto(index)}>

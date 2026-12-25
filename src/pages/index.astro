@@ -85,14 +85,11 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
               <p class="text-muted-foreground mb-6 mt-1">Not just skills, but a way of living.</p>
             </div>
             <SkillsShowcase skillsData={SKILLS_DATA} />
+            <PhotoHighlights />
           </div>
         </>
       )
     }
-    <SectionDivider />
-    <div class="py-8 pb-10 px-6 sm:px-8">
-      <PhotoHighlights />
-    </div>
     <SectionDivider />
 
     <div class="py-8 pb-10 px-6 sm:px-8">

@@ -1,5 +1,5 @@
 ---
-// 首页相册精选：样式与相册页一致，每次打开随机换一批
+// 首页的一排相片：样式与相册页一致，每次打开随机换一批，宽度与上面的爱好标签对齐
 import RandomPhotos from '~/components/photos/RandomPhotos'
 import { PhotosList } from '~/lib/photos'
 
@@ -8,17 +8,8 @@ const pool = PhotosList.flatMap((album) => album.photos)
 
 {
   pool.length > 0 && (
-    <>
-      <h2 class="text-2xl sm:text-3xl tracking-tight">Moments</h2>
-      <p class="text-muted-foreground mb-6 mt-1">Glimpses of days worth keeping.</p>
-      <div class="min-h-32">
-        <RandomPhotos pool={pool} client:only="react" />
-      </div>
-      <p class="mt-4 text-right text-sm">
-        <a href="/photos" class="text-muted-foreground no-underline transition-colors hover:text-primary">
-          All photos ›
-        </a>
-      </p>
-    </>
+    <div class="mt-4 min-h-32 px-2 max-md:px-0">
+      <RandomPhotos pool={pool} client:only="react" />
+    </div>
   )
 }
