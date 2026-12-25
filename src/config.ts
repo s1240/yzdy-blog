@@ -95,92 +95,38 @@ export const SOCIAL_LINKS: SocialLink[] = [
  * @property {string} SKILLS_DATA.skills.name - 技能名称 / Skills name
  * get icon https://icon-sets.iconify.design/
  */
+// 首页“生活爱好”滚动标签：icon 填一个表情即可
 export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
   SKILLS_ENABLED: true,
   SKILLS_DATA: [
     {
       direction: 'left',
       skills: [
-        {
-          name: 'JavaScript',
-          icon: 'icon-[skill-icons--javascript]',
-          url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-        },
-        {
-          name: 'CSS',
-          icon: 'icon-[skill-icons--css]',
-          url: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
-        },
-        {
-          name: 'HTML',
-          icon: 'icon-[skill-icons--html]',
-          url: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
-        },
-        {
-          name: 'TypeScript',
-          icon: 'icon-[skill-icons--typescript]',
-          url: 'https://www.typescriptlang.org/',
-        },
+        { name: '徒步', icon: '🥾' },
+        { name: '爬山', icon: '⛰️' },
+        { name: '摄影', icon: '📷' },
+        { name: '访寺', icon: '🛕' },
+        { name: '看雾', icon: '🌫️' },
       ],
     },
     {
       direction: 'right',
       skills: [
-        {
-          name: 'Astro',
-          icon: 'icon-[skill-icons--astro]',
-          url: 'https://astro.build/',
-        },
-        {
-          name: 'Node.js',
-          icon: 'icon-[skill-icons--nodejs-dark]',
-          url: 'https://nodejs.org/',
-        },
-        {
-          name: 'React',
-          icon: 'icon-[skill-icons--react-dark]',
-          url: 'https://react.dev/',
-        },
-        {
-          name: 'Next.js',
-          icon: 'icon-[skill-icons--nextjs-dark]',
-          url: 'https://nextjs.org/',
-        },
-        {
-          name: 'Tailwind CSS',
-          icon: 'icon-[skill-icons--tailwindcss-dark]',
-          url: 'https://tailwindcss.com/',
-        },
-        {
-          name: 'Iconify',
-          icon: 'icon-[line-md--iconify2-static]',
-          url: 'https://iconify.design/',
-        },
+        { name: '喝茶', icon: '🍵' },
+        { name: '小面', icon: '🍜' },
+        { name: '养花', icon: '🌹' },
+        { name: '爬坡上坎', icon: '🪜' },
+        { name: '闲逛', icon: '🚶' },
       ],
     },
     {
       direction: 'left',
       skills: [
-        {
-          name: 'Ubuntu',
-          icon: 'icon-[skill-icons--ubuntu-dark]',
-          url: 'https://ubuntu.com/',
-        },
-        {
-          name: 'Git',
-          icon: 'icon-[skill-icons--git]',
-          url: 'https://git-scm.com/',
-        },
-        {
-          name: 'MongoDB',
-          icon: 'icon-[skill-icons--mongodb]',
-          url: 'https://www.mongodb.com/',
-        },
-        {
-          name: 'Vercel',
-          icon: 'icon-[skill-icons--vercel-dark]',
-          url: 'https://vercel.com/',
-        },
+        { name: '写作', icon: '✍️' },
+        { name: '读书', icon: '📖' },
+        { name: '抄经', icon: '📿' },
+        { name: '数码', icon: '💻' },
+        { name: '博客', icon: '🌐' },
       ],
     },
   ],
