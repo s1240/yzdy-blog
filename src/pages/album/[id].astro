@@ -1,0 +1,36 @@
+---
+// 单个相册的独立页面：分享出去时能带上本相册的预览图、标题和说明
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import type { PhotoData } from '~/types'
+import Layout from '~/layouts/Layout.astro'
+import PhotoTimeline from '~/components/photos/PhotoTimeline.astro'
+import { PhotosList } from '~/lib/photos'
+
+export const getStaticPaths = () => PhotosList.map((album) => ({ params: { id: album.id }, props: { album } }))
+
+interface Props {
+  album: PhotoData
+}
+
+const { album } = Astro.props
+
+// 预览图取相册第一张照片，转成各平台都认得的 JPG
+const preview = await getImage({
+  src: album.photos[0].src as ImageMetadata,
+  width: 800,
+  height: 800,
+  fit: 'cover',
+  format: 'jpg',
+})
+const description = album.description || `${album.title}，共 ${album.photos.length} 张照片`
+---
+
+<Layout title={album.title} {description} image={preview.src} disableViewTransition>
+  <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
+    <PhotoTimeline photoData={[album]} />
+    <p class="text-center text-sm">
+      <a href="/photos" class="text-muted-foreground transition-colors hover:text-primary">查看全部相册 →</a>
+    </p>
+  </div>
+</Layout>

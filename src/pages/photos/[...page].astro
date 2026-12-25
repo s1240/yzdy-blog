@@ -17,7 +17,7 @@ interface Props {
 const { page } = Astro.props
 const { title, description, introduce } = PHOTOS_CONFIG
 
-// 分享链接统一指向 /photos#相册；相册翻到后面几页时，按这张表跳过去
+// 兼容早先分享出去的 /photos#相册 链接：相册翻到后面几页时，按这张表跳过去
 const pageOfAlbum = Object.fromEntries(
   PhotosList.map((album, index) => [album.id, Math.floor(index / PHOTOS_CONFIG.pageSize) + 1]),
 )

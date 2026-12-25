@@ -38,7 +38,7 @@ const { photoData, class: className } = Astro.props
                 <span class="icon-[ph--image] size-3.5" />
                 {timeline.photos.length} 张
               </span>
-              <ShareButton compact title={timeline.title} path={`/photos#${timeline.id}`} />
+              <ShareButton compact title={timeline.title} path={`/album/${timeline.id}/`} />
               {timeline.description && <span class="text-sm">{timeline.description}</span>}
             </div>
             <div class="mt-4 py-2 sm:py-4">
