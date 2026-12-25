@@ -22,6 +22,8 @@ const hasPinnedPosts = pinnedPosts.length > 0
 // 置顶文章排在最前，剩下的位置按时间补最新文章
 const recentPosts = (await getNumPosts(size + pinnedPosts.length)).filter((post) => !post.data.pinned)
 showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts.length))
+// 首页简介短句
+const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹', '回望经历', '安放内心', '静观山水', '闲品清茶']
 ---
 
 <Layout title="space" description={SITE.description}>
@@ -29,42 +31,32 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
     <!-- 上下布局：横幅在上，文字在下 -->
     <div class="relative py-8 pb-10 px-6 sm:px-8 flex flex-col gap-8">
       <Banner />
-      <!-- 简介：竖屏时两组短句左右并列、逐行往下读；横屏时排成两行 -->
-      <div class="text-center py-6 sm:py-10">
-        <h1 class="text-2xl sm:text-3xl font-semibold tracking-wide text-foreground">
-          欢迎来到 <span class="text-gold whitespace-nowrap">INA.隐雅博客</span>
-        </h1>
-
-        <div class="mx-auto my-6 h-px w-10 bg-gold/70"></div>
-
-        <div
-          class="mx-auto flex w-fit justify-center gap-10 text-base sm:text-lg leading-loose tracking-[0.15em] text-muted-foreground landscape:flex-col landscape:gap-1"
-        >
-          {
-            [
-              ['记录生活', '收藏时光', '沉淀思想'],
-              ['留下足迹', '回望经历', '安放内心'],
-            ].map((group) => (
-              <div class="flex flex-col gap-1 whitespace-nowrap landscape:flex-row landscape:gap-8">
-                {group.map((phrase) => (
-                  <span>{phrase}</span>
-                ))}
-              </div>
-            ))
-          }
-        </div>
-
-        <p class="mt-6 text-base sm:text-lg leading-loose text-foreground">
-          <span class="block landscape:inline">每一次相遇</span><span class="block landscape:inline">都成为值得珍藏的回响</span>
-        </p>
-
-        <a
-          href="/guestbook"
-          class="mt-8 inline-flex items-center gap-1.5 rounded-full bg-foreground px-7 py-3 text-sm font-medium tracking-widest text-background no-underline transition-colors hover:bg-primary hover:text-primary-foreground"
-        >
-          GUESTBOOK
-          <span aria-hidden="true">›</span>
-        </a>
+      <!-- 简介：文字与横幅同宽；竖屏每行两句，横屏每行四句，字号随宽度缩放 -->
+      <div class="intro-lines py-8 sm:py-10">
+        <h1 class="sr-only">INA.隐雅博客</h1>
+        {
+          [
+            { size: 2, visible: 'intro-tall' },
+            { size: 4, visible: 'intro-wide' },
+          ].map(({ size, visible }) => (
+            <div class={visible}>
+              {Array.from({ length: phrases.length / size }, (_, row) => (
+                <p class="intro-row">
+                  {phrases.slice(row * size, (row + 1) * size).map((phrase, i) => (
+                    <>
+                      {i > 0 && (
+                        <span class="text-gold" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                      <span>{phrase}</span>
+                    </>
+                  ))}
+                </p>
+              ))}
+            </div>
+          ))
+        }
       </div>
 
     </div>
@@ -116,3 +108,38 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
     </div>
   </div>
 </Layout>
+
+<style>
+  .intro-lines {
+    container-type: inline-size;
+  }
+  .intro-row {
+    display: flex;
+    justify-content: space-between;
+    white-space: nowrap;
+    line-height: 2.2;
+    color: hsl(var(--foreground) / 0.85);
+    font-weight: 500;
+  }
+  .intro-wide {
+    display: none;
+  }
+  .intro-tall .intro-row {
+    font-size: 1.25rem;
+    font-size: min(8.2cqw, 2.25rem);
+    letter-spacing: 0.04em;
+  }
+  .intro-wide .intro-row {
+    font-size: 1.25rem;
+    font-size: 4.3cqw;
+    letter-spacing: 0.04em;
+  }
+  @media (orientation: landscape) {
+    .intro-tall {
+      display: none;
+    }
+    .intro-wide {
+      display: block;
+    }
+  }
+</style>
