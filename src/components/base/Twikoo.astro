@@ -36,6 +36,41 @@ const { path } = Astro.props
     })
   }
 
+  // 访客没有自己的头像时，换成可爱的卡通头像（图片在 public/avatars/）。
+  // 同一个邮箱或昵称总是分到同一个卡通形象。
+  const CARTOONS = ['cat', 'panda', 'bunny', 'bear', 'dog', 'fox', 'frog', 'penguin', 'chick', 'pig', 'koala', 'tiger']
+
+  function cartoonFor(key: string) {
+    let hash = 0
+    for (const char of key) hash = (hash * 31 + char.codePointAt(0)!) >>> 0
+    return `/avatars/${CARTOONS[hash % CARTOONS.length]}.svg`
+  }
+
+  // Twikoo 默认给无头像的人生成“首字母色块”（网址里带 d=initials）
+  function useCartoonAvatar(img: HTMLImageElement) {
+    const src = img.getAttribute('src') || ''
+    if (!src.includes('d=initials')) return
+    // 先问头像服务有没有本人头像：有就显示本人的，返回 404 就用卡通头像
+    const real = src.replace(/d=initials.*$/, 'd=404')
+    const probe = new Image()
+    const apply = (url: string) => {
+      if (img.getAttribute('src') === src) img.src = url
+    }
+    probe.onload = () => apply(real)
+    probe.onerror = () => apply(cartoonFor(src))
+    probe.src = real
+  }
+
+  let avatarObserver: MutationObserver | undefined
+
+  function watchAvatars(root: HTMLElement) {
+    const scan = () => root.querySelectorAll<HTMLImageElement>('img.tk-avatar-img, .tk-avatar img').forEach(useCartoonAvatar)
+    avatarObserver?.disconnect()
+    avatarObserver = new MutationObserver(scan)
+    avatarObserver.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] })
+    scan()
+  }
+
   async function initTwikoo() {
     const target = document.getElementById('tcomment')
     if (!target) return
@@ -43,6 +78,8 @@ const { path } = Astro.props
       await loadTwikoo()
       // 加载期间用户可能已经切换页面
       if (!target.isConnected) return
+      // Twikoo 会替换掉 #tcomment 本身，所以监听它的父元素
+      watchAvatars(target.parentElement!)
       ;(window as any).twikoo.init({
         envId: ENV_ID,
         el: '#tcomment',

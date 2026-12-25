@@ -484,7 +484,7 @@ input[type='search']::-moz-search-cancel-button {
   border-color: #fff !important;
   color: #000 !important;
 }
-/* 刷新、后台、点赞、回复、表情、Markdown（访客头像保持原色） */
+/* 刷新、后台、点赞、回复、表情、Markdown */
 .twikoo .tk-icon,
 .twikoo .tk-action-link,
 .twikoo .tk-action-icon,
@@ -514,4 +514,9 @@ input[type='search']::-moz-search-cancel-button {
 .twikoo .el-input__inner:focus,
 .twikoo .el-textarea__inner:focus {
   border-color: hsl(var(--gold)) !important;
+}
+
+/* 首字母色块在换成卡通头像前先隐藏，避免一闪而过 */
+.twikoo .tk-avatar img[src*='d=initials'] {
+  visibility: hidden;
 }
