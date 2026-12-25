@@ -470,13 +470,19 @@ input[type='search']::-moz-search-cancel-button {
 }
 
 /* ===== 留言板（Twikoo）默认是蓝色，按钮与图标统一为博客原本的墨色 ===== */
-.twikoo .el-button--primary {
-  background-color: hsl(var(--foreground)) !important;
-  border-color: hsl(var(--foreground)) !important;
-  color: hsl(var(--background)) !important;
-}
+/* 发送按钮：浅色主题纯黑底白字，深色主题纯白底黑字（未填写时也保持同色） */
+.twikoo .el-button--primary,
 .twikoo .el-button--primary.is-disabled {
-  opacity: 0.5;
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+  opacity: 1;
+}
+.dark .twikoo .el-button--primary,
+.dark .twikoo .el-button--primary.is-disabled {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: #000 !important;
 }
 /* 刷新、后台、点赞、回复、表情、Markdown（访客头像保持原色） */
 .twikoo .tk-icon,
