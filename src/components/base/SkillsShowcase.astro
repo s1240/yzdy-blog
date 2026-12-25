@@ -35,8 +35,10 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
                     {...props}
                   >
                     {
-                      // icon 可以是图标类名，也可以直接是一个表情
-                      skill.icon.startsWith('icon-') ? (
+                      // icon 可以是图标类名、图片路径，也可以直接是一个表情
+                      skill.icon.startsWith('/') ? (
+                        <img src={skill.icon} alt="" class="w-5 h-5" width="20" height="20" />
+                      ) : skill.icon.startsWith('icon-') ? (
                         <span class={cn('flex items-center justify-center w-5 h-5', skill.icon)} />
                       ) : (
                         <span class="flex items-center justify-center w-5 h-5 text-base leading-none" aria-hidden="true">

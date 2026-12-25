@@ -1,31 +1,18 @@
 ---
-// 首页相册精选：最新 4 个相册各取第一张照片
-import type { ImageMetadata } from 'astro'
-import { Image } from 'astro:assets'
+// 首页相册精选：样式与相册页一致，每次打开随机换一批
+import RandomPhotos from '~/components/photos/RandomPhotos'
 import { PhotosList } from '~/lib/photos'
 
-const albums = PhotosList.slice(0, 4)
+const pool = PhotosList.flatMap((album) => album.photos)
 ---
 
 {
-  albums.length > 0 && (
+  pool.length > 0 && (
     <>
       <h2 class="text-2xl sm:text-3xl tracking-tight">Moments</h2>
       <p class="text-muted-foreground mb-6 mt-1">Glimpses of days worth keeping.</p>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {albums.map((album) => (
-          <a href={`/album/${album.id}/`} class="group block no-underline">
-            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-muted">
-              <Image
-                src={album.photos[0].src as ImageMetadata}
-                alt={album.title}
-                width={480}
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <p class="mt-2 truncate text-sm text-muted-foreground transition-colors group-hover:text-primary">{album.title}</p>
-          </a>
-        ))}
+      <div class="min-h-32">
+        <RandomPhotos pool={pool} client:only="react" />
       </div>
       <p class="mt-4 text-right text-sm">
         <a href="/photos" class="text-muted-foreground no-underline transition-colors hover:text-primary">
