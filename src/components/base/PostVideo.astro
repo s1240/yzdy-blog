@@ -24,7 +24,8 @@ const src = file && !poster && !autoplay ? `${file}#t=0.1` : file
         muted={autoplay}
         loop={autoplay}
         preload="metadata"
-        style="display:block;max-width:100%;max-height:75vh;margin-inline:auto;border-radius:16px"
+        class="post-video"
+        onloadedmetadata="this.videoHeight && this.style.setProperty('--ratio', this.videoWidth / this.videoHeight)"
       />
       {autoplay && <figcaption>静音自动播放，点喇叭图标打开声音</figcaption>}
     </figure>
@@ -40,3 +41,23 @@ const src = file && !poster && !autoplay ? `${file}#t=0.1` : file
     />
   )
 }
+
+<style>
+  /* 按视频比例缩放：宽不超过正文，高不超过屏幕的 75%，旋转屏幕时自动重算 */
+  .post-video {
+    --ratio: 1.7778;
+    display: block;
+    width: min(100%, calc(75vh * var(--ratio)));
+    width: min(100%, calc(75svh * var(--ratio)));
+    height: auto;
+    aspect-ratio: var(--ratio);
+    margin-inline: auto;
+    border-radius: 16px;
+    background: #000;
+  }
+  .post-video:fullscreen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+</style>

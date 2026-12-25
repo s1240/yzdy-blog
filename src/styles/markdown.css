@@ -783,9 +783,12 @@ image-figure-polaroid {
 .rds-video {
   z-index: 150;
   position: relative;
-  inline-size: 100%;
+  /* 横屏时限制高度，避免播放器超出屏幕 */
+  inline-size: min(100%, calc(75vh * 16 / 9));
+  inline-size: min(100%, calc(75svh * 16 / 9));
   aspect-ratio: 16 / 9;
   margin-block: var(--space-xl);
+  margin-inline: auto;
   transform: scale(1, 1) !important;
 }
 
