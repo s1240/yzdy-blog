@@ -37,7 +37,7 @@ const PolaroidCard: React.FC<Props> = ({ photo, index, totalPhotos, rotation, va
       className={cn(
         'inline-block relative bg-white border border-gray-200 shadow-lg cursor-pointer',
         'p-1 sm:p-1.5 transition-shadow duration-300 hover:shadow-xl',
-        polaroidVariants[variant],
+        polaroidVariants['3x4'], // 所有照片统一大小
         '-ml-6 sm:-ml-4 -mt-3'
       )}
       style={{
