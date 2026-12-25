@@ -29,6 +29,20 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
     }
   }, [isOpen])
 
+  // 旋转手机或改变窗口大小后，重新量宽度和高度
+  useEffect(() => {
+    if (!isOpen || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => {
+      if (containerRef.current) setContainerWidth(containerRef.current.offsetWidth)
+      const el = imageRefs.current[currentIndex]
+      if (el && el.offsetHeight > 0) setCurrentHeight(el.offsetHeight)
+    })
+    if (containerRef.current) observer.observe(containerRef.current)
+    const el = imageRefs.current[currentIndex]
+    if (el) observer.observe(el)
+    return () => observer.disconnect()
+  }, [isOpen, currentIndex])
+
   // 切换图片时，平滑动画到目标位置
   useEffect(() => {
     if (!isOpen) return
@@ -120,7 +134,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
       {isOpen && (
         <motion.div
           key="modal-backdrop"
-          className="fixed inset-0 z-99999 flex items-center justify-center p-4"
+          className="fixed inset-0 z-99999 flex items-center justify-center p-4 phone-landscape:p-0"
           onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -139,7 +153,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
           {/* 弹窗卡片 */}
           <motion.div
             key="modal-content"
-            className="relative bg-background shadow-2xl max-w-lg w-full mx-4 p-6"
+            className="relative bg-background shadow-2xl max-w-lg w-full mx-4 p-6 phone-landscape:mx-0 phone-landscape:h-dvh phone-landscape:max-w-none phone-landscape:px-3 phone-landscape:py-1"
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, y: 60, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -147,11 +161,11 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
             transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94], opacity: { duration: 0.25 } }}
           >
             {/* 头部标题区域 */}
-            <div className="border-gray-100 mb-6">
+            <div className="border-gray-100 mb-6 phone-landscape:mb-1">
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-foreground">{title}</h3>
-                  {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
+                  <h3 className="text-lg font-semibold text-foreground phone-landscape:text-sm">{title}</h3>
+                  {description && <p className="text-sm text-muted-foreground mt-1 phone-landscape:hidden">{description}</p>}
                 </div>
                 <div className="w-5 h-7 flex items-center justify-center" onClick={onClose}>
                   <span className="w-5 h-5 icon-[mdi--close] text-muted-foreground hover:text-primary cursor-pointer transition-colors"></span>
@@ -192,7 +206,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                           draggable={false}
                           src={imgSrc}
                           alt={photo.alt}
-                          className="max-w-full max-h-[70vh] object-contain select-none pointer-events-none"
+                          className="max-w-full max-h-[70vh] phone-landscape:max-h-[calc(100dvh-3.5rem)] object-contain select-none pointer-events-none"
                           onLoad={() => {
                             if (index === currentIndex && imageRefs.current[index]) {
                               setCurrentHeight(imageRefs.current[index]!.offsetHeight)
@@ -211,7 +225,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                   <button
                     onClick={goPrev}
                     disabled={currentIndex === 0}
-                    className={`absolute w-8 h-8 -left-10 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
+                    className={`absolute w-8 h-8 -left-10 phone-landscape:left-0 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
                       currentIndex === 0
                         ? 'bg-muted text-muted-foreground cursor-not-allowed'
                         : 'bg-background hover:bg-accent text-foreground hover:text-primary'
@@ -223,7 +237,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                   <button
                     onClick={goNext}
                     disabled={currentIndex === photos.length - 1}
-                    className={`absolute w-8 h-8 -right-10 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
+                    className={`absolute w-8 h-8 -right-10 phone-landscape:right-0 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
                       currentIndex === photos.length - 1
                         ? 'bg-muted text-muted-foreground cursor-not-allowed'
                         : 'bg-background hover:bg-accent text-foreground hover:text-primary'
@@ -237,7 +251,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
             </div>
 
             {/* 计数器 */}
-            <div className="mt-4 text-center text-sm text-muted-foreground font-medium">
+            <div className="mt-4 text-center text-sm text-muted-foreground font-medium phone-landscape:mt-0 phone-landscape:text-xs">
               {currentIndex + 1} / {photos.length}
             </div>
           </motion.div>
