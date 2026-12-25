@@ -49,6 +49,21 @@
         "/album-photos/pingdingshan/07.jpg",
         "/album-photos/pingdingshan/02.jpg"
       ]
+    },
+    {
+      "title": "有一个爱好到老",
+      "icon": "🌸",
+      "date": "2026-12-25",
+      "description": "鲜花，绿植 生活里的热爱",
+      "photos": [
+        "/album-photos/df35e0b59ecc7ea2f9fdc6bf.jpeg",
+        "/album-photos/f850fce69c1555270e35c3f5.jpeg",
+        "/album-photos/3d8a0f32f21faeaf18c4c4ed.jpeg",
+        "/album-photos/875928be7bf70c573bb98502.jpeg",
+        "/album-photos/150015db77b636f4cca957a0.jpeg",
+        "/album-photos/65fbc72f3fc5e01f69fec960.jpeg",
+        "/album-photos/1640dc54131da35a29dae46b.jpeg"
+      ]
     }
   ]
 }
