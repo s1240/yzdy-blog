@@ -12,7 +12,6 @@ import { getNumPosts, getPinnedPosts } from '~/lib/data'
 
 const { ENABLED, TOOLTIP_ENABLED } = GITHUB_CONFIG
 const activity = await getActivity()
-const activeDays = Object.keys(activity).length
 const { size, type } = POSTS_CONFIG.homePageConfig
 const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
 
@@ -61,7 +60,7 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
           <div class="py-8 pb-10 px-6 max-md:px-6">
             <div class="px-2 max-md:px-0">
               <h2 class="text-2xl sm:text-3xl">Spotlight</h2>
-              <p class="text-muted-foreground mb-6 mt-1">写作足迹 2026.12.19 — 2027.12.31，已点亮 {activeDays} 天。</p>
+              <p class="text-muted-foreground mb-6 mt-1">写作足迹 2026.12.19 — 2027.12.31。</p>
             </div>
             <ActivityGrid
               activity={activity}
