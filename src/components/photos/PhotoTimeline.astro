@@ -3,6 +3,7 @@ import type { PhotoData } from '~/types'
 import { cn } from '~/lib/utils'
 import PolaroidStack from './PolaroidStack'
 import TimelineIcon from './TimelineIcon.astro'
+import ShareButton from '~/components/posts/base/ShareButton.astro'
 
 interface Props {
   photoData: PhotoData[]
@@ -15,7 +16,7 @@ const { photoData, class: className } = Astro.props
 <div class={cn(className)}>
   {
     photoData.map((timeline, index) => (
-      <div class="timeline-item relative group/item opacity-0 animate-slide-down" style={`animation-delay: ${index * 0.1}s`}>
+      <div id={timeline.id} class="timeline-item scroll-mt-20 relative group/item opacity-0 animate-slide-down" style={`animation-delay: ${index * 0.1}s`}>
         <div class="flex gap-x-3">
           <div class="relative last:after:hidden after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[0.5px] after:bg-zinc-200/50 dark:after:bg-zinc-700/50">
             <div class="relative z-10 size-7 flex justify-center items-center">
@@ -37,6 +38,7 @@ const { photoData, class: className } = Astro.props
                 <span class="icon-[ph--image] size-3.5" />
                 {timeline.photos.length} 张
               </span>
+              <ShareButton compact title={timeline.title} path={`/photos#${timeline.id}`} />
               {timeline.description && <span class="text-sm">{timeline.description}</span>}
             </div>
             <div class="mt-4 py-2 sm:py-4">

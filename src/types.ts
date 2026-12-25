@@ -232,6 +232,7 @@ export interface PhotosConfig {
 export type TimelineIconType = 'emoji' | 'icon' | 'color' | 'number' | 'image'
 
 export interface PhotoData {
+  id: string
   title: string
   icon: {
     type: TimelineIconType

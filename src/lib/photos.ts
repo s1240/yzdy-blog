@@ -23,6 +23,13 @@ function getVariant({ width, height }: ImageMetadata): PolaroidVariant {
   return width > height ? '4x3' : '3x4'
 }
 
+/** 相册的固定网址锚点：由日期和标题生成，新增其他相册不会改变它 */
+function albumId(date: string, title: string) {
+  let hash = 0
+  for (const char of title) hash = (hash * 31 + char.codePointAt(0)!) >>> 0
+  return `album-${date.replaceAll('-', '')}-${hash.toString(36)}`
+}
+
 /** 把 "/album-photos/xx/01.jpg" 对应到压缩后的图片 */
 function toPhoto(path: string, alt: string): Photo[] {
   const file = path.replace(/^.*?album-photos\//, '').replace(/\.[^./]+$/, '.webp')
@@ -35,6 +42,7 @@ export const PhotosList: PhotoData[] = ((data.albums ?? []) as Album[])
   .map((album) => {
     const title = album.title ?? ''
     return {
+      id: albumId(album.date ?? '', title),
       title,
       icon: { type: 'emoji' as const, value: album.icon || '📷' },
       description: album.description ?? '',

@@ -3,24 +3,44 @@ import { SITE } from '~/config'
 
 interface Props {
   title: string
+  /** 要分享的网址，默认是当前页面 */
+  path?: string
+  /** 小胶囊样式，用在相册标题旁 */
+  compact?: boolean
 }
 
-const { title } = Astro.props
-const url = new URL(Astro.url.pathname, SITE.website).href
+const { title, path = Astro.url.pathname, compact = false } = Astro.props
+const url = new URL(path, SITE.website).href
 ---
 
-<div class="not-prose mt-8 flex justify-center">
-  <button
-    type="button"
-    data-share
-    data-title={title}
-    data-url={url}
-    class="rounded-full border px-5 py-2 text-sm text-muted-foreground transition-colors hover:text-primary cursor-pointer"
-    aria-live="polite"
-  >
-    分享
-  </button>
-</div>
+{
+  compact ? (
+    <button
+      type="button"
+      data-share
+      data-title={title}
+      data-url={url}
+      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1 transition-colors hover:text-primary"
+      aria-live="polite"
+    >
+      <span class="icon-[ph--share-fat] size-3.5" />
+      <span data-share-label>分享</span>
+    </button>
+  ) : (
+    <div class="not-prose mt-8 flex justify-center">
+      <button
+        type="button"
+        data-share
+        data-title={title}
+        data-url={url}
+        class="rounded-full border px-5 py-2 text-sm text-muted-foreground transition-colors hover:text-primary cursor-pointer"
+        aria-live="polite"
+      >
+        分享
+      </button>
+    </div>
+  )
+}
 
 <script>
   // 事件挂在 document 上，切换页面后依然有效
@@ -56,7 +76,8 @@ const url = new URL(Astro.url.pathname, SITE.website).href
       }
     }
 
-    button.textContent = (await copy(`${title}\n${url}`)) ? '已复制，去粘贴吧' : '复制失败，请长按地址栏复制'
-    setTimeout(() => (button.textContent = '分享'), 2500)
+    const label = button.querySelector('[data-share-label]') ?? button
+    label.textContent = (await copy(`${title}\n${url}`)) ? '已复制，去粘贴吧' : '复制失败，请长按地址栏复制'
+    setTimeout(() => (label.textContent = '分享'), 2500)
   })
 </script>
