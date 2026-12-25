@@ -4,12 +4,15 @@ import { SITE, SKILLSSHOWCASE_CONFIG } from '~/config.ts'
 import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
-import GithubContributions from '~/components/base/GithubContributions.tsx'
+import ActivityGrid from '~/components/base/ActivityGrid.tsx'
+import { getActivity, RANGE_END, RANGE_START } from '~/lib/activity'
 import List from '~/components/posts/card/List.astro'
 import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
 import { getNumPosts, getPinnedPosts } from '~/lib/data'
 
-const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
+const { ENABLED, TOOLTIP_ENABLED } = GITHUB_CONFIG
+const activity = await getActivity()
+const activeDays = Object.keys(activity).length
 const { size, type } = POSTS_CONFIG.homePageConfig
 const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
 
@@ -58,9 +61,16 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
           <div class="py-8 pb-10 px-6 max-md:px-6">
             <div class="px-2 max-md:px-0">
               <h2 class="text-2xl sm:text-3xl">Spotlight</h2>
-              <p class="text-muted-foreground mb-6 mt-1">Contributions from 2026.12.19 to 2027.12.31.</p>
+              <p class="text-muted-foreground mb-6 mt-1">写作足迹 2026.12.19 — 2027.12.31，已点亮 {activeDays} 天。</p>
             </div>
-            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:load transition:animate="none" />
+            <ActivityGrid
+              activity={activity}
+              start={RANGE_START}
+              end={RANGE_END}
+              tooltipEnabled={TOOLTIP_ENABLED}
+              client:load
+              transition:animate="none"
+            />
           </div>
         </>
       )
