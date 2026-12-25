@@ -154,7 +154,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                   {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
                 </div>
                 <div className="w-5 h-7 flex items-center justify-center" onClick={onClose}>
-                  <span className="w-5 h-5 icon-[mdi--close] text-muted-foreground hover:text-foreground cursor-pointer transition-colors"></span>
+                  <span className="w-5 h-5 icon-[mdi--close] text-muted-foreground hover:text-primary cursor-pointer transition-colors"></span>
                 </div>
               </div>
             </div>
@@ -214,7 +214,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                     className={`absolute w-8 h-8 -left-10 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
                       currentIndex === 0
                         ? 'bg-muted text-muted-foreground cursor-not-allowed'
-                        : 'bg-background hover:bg-accent text-foreground hover:text-accent-foreground'
+                        : 'bg-background hover:bg-accent text-foreground hover:text-primary'
                     }`}
                     aria-label="上一张"
                   >
@@ -226,7 +226,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
                     className={`absolute w-8 h-8 -right-10 top-1/2 -translate-y-1/2 shadow-lg transition-all flex items-center justify-center ${
                       currentIndex === photos.length - 1
                         ? 'bg-muted text-muted-foreground cursor-not-allowed'
-                        : 'bg-background hover:bg-accent text-foreground hover:text-accent-foreground'
+                        : 'bg-background hover:bg-accent text-foreground hover:text-primary'
                     }`}
                     aria-label="下一张"
                   >

@@ -10,8 +10,8 @@
   --color-text-muted: light-dark(#6b7280, #9ca3af);
   --color-heading: light-dark(#0a0a0a, #d5d5d6);
   --color-link: light-dark(#0a0a0a, #e5e7eb);
-  --color-link-hover: light-dark(#1f2937, #f3f4f6);
-  --color-anchor: light-dark(#6366f1, #818cf8);
+  --color-link-hover: hsl(var(--primary));
+  --color-anchor: hsl(var(--primary));
 
   /* 背景颜色 */
   --color-bg-inline-code: light-dark(#f1f3f5, #1e1e20);
@@ -20,8 +20,8 @@
 
   /* 边框颜色 */
   --color-border-light: light-dark(#e9edf2, #2b2b30);
-  --color-border-medium: light-dark(#555, #555);
-  --color-border-blockquote: light-dark(#e6ebf2, #3a3a40);
+  --color-border-medium: hsl(var(--gold));
+  --color-border-blockquote: hsl(var(--gold) / 0.45);
 
   /* 阴影 */
   --shadow-polaroid: 0 5px 15px rgb(0 0 0 / 0.15);
@@ -154,6 +154,7 @@
     transition: border-color var(--transition-medium);
 
     &:hover {
+      color: var(--color-link-hover);
       border-block-end-color: var(--color-border-medium);
     }
 

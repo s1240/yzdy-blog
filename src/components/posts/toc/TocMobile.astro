@@ -67,7 +67,7 @@ const getRelativeIndentClass = (depth: number) => {
             <div class="max-h-[30vh] overflow-y-auto no-scrollbar" data-toc-scroll-area>
               <ul class="px-6 sm:px-8 py-2 space-y-2" id="mobile-table-of-contents">
                 {filteredHeadings.map((heading) => {
-                  const depthClass = heading.depth === 1 ? 'font-medium text-foreground' : 'text-foreground/60 hover:text-foreground/90'
+                  const depthClass = heading.depth === 1 ? 'font-medium text-foreground' : 'text-foreground/60 hover:text-primary'
                   return (
                     <li class={cn('flex items-start gap-2 min-w-0', depthClass, getRelativeIndentClass(heading.depth) || '')}>
                       <span

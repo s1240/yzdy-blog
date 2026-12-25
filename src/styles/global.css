@@ -16,6 +16,7 @@
   /* 颜色系统 */
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
+  --color-gold: hsl(var(--gold));
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-primary: hsl(var(--primary));
@@ -72,33 +73,36 @@
     --font-sans: 'CJKEmDash', 'Numbers', 'ShangguSansSC-VF', ui-sans-serif, system-ui, sans-serif;
     --font-geist-mono: 'GeistMono', 'Input Mono', 'Fira Code', 'ShangguSansSC-VF', monospace;
 
-    /* 基础色调 */
-    --background: 255 100% 100%;
-    --foreground: 225 15% 12%;
+    /* 单色体系：取自 logo 的金色。--gold 用于图形与大字，--primary 是较深的金，保证小字看得清 */
+    --gold: 37 55% 47%;
+
+    /* 基础色调（带一点暖意的纸白与墨色） */
+    --background: 40 100% 100%;
+    --foreground: 30 10% 12%;
 
     /* 交互状态 */
-    --accent: 220 25% 94%;
-    --accent-foreground: 225 15% 12%;
+    --accent: 40 48% 93%;
+    --accent-foreground: 35 68% 31%;
 
     /* 主要强调色 */
-    --primary: 225 15% 12%;
-    --primary-foreground: 220 30% 98%;
+    --primary: 35 66% 36%;
+    --primary-foreground: 40 60% 98%;
 
     /* 弱化元素 */
-    --muted: 220 25% 92%;
-    --muted-foreground: 225 10% 40%;
-    --border: 220 20% 90%;
-    --ring: 225 15% 12%;
+    --muted: 40 36% 93%;
+    --muted-foreground: 32 7% 40%;
+    --border: 40 28% 89%;
+    --ring: 37 55% 47%;
 
     /* 标签系统 */
-    --tag-bg: 220 25% 96%;
-    --tag-bg-hover: 220 25% 85%;
-    --tag-border: 220 25% 90%;
-    --tag-text: 225 15% 35%;
+    --tag-bg: 40 45% 95%;
+    --tag-bg-hover: 40 50% 86%;
+    --tag-border: 40 40% 88%;
+    --tag-text: 35 30% 32%;
 
     /* 滚动条 */
-    --scrollbar: 220 20% 80%;
-    --scrollbar-bg: 220 25% 95%;
+    --scrollbar: 37 45% 62%;
+    --scrollbar-bg: 40 36% 95%;
 
     /* 布局宽度变量 */
     --layout-width: 48rem;
@@ -119,22 +123,23 @@
 
   /* 暗色模式变量 */
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --border: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --tag-bg: 240 20% 13%;
-    --tag-bg-hover: 240 20% 25%;
-    --tag-border: 240 20% 20%;
-    --tag-text: 240 15% 85%;
-    --scrollbar: 240 10% 30%;
-    --scrollbar-bg: 240 10% 15%;
+    --gold: 39 62% 60%;
+    --background: 30 8% 4%;
+    --foreground: 40 20% 96%;
+    --accent: 36 22% 14%;
+    --accent-foreground: 40 70% 68%;
+    --primary: 39 64% 64%;
+    --primary-foreground: 30 30% 8%;
+    --muted: 34 12% 14%;
+    --muted-foreground: 36 7% 64%;
+    --border: 35 14% 16%;
+    --ring: 39 62% 60%;
+    --tag-bg: 36 22% 11%;
+    --tag-bg-hover: 36 30% 20%;
+    --tag-border: 36 24% 18%;
+    --tag-text: 40 30% 82%;
+    --scrollbar: 38 35% 38%;
+    --scrollbar-bg: 36 15% 12%;
   }
 }
 
@@ -174,6 +179,18 @@
   /* 链接样式 */
   a {
     @apply underline-offset-4;
+  }
+
+  /* 选中文字与输入光标 */
+  ::selection {
+    background-color: hsl(var(--gold) / 0.28);
+  }
+  input,
+  textarea {
+    caret-color: hsl(var(--gold));
+  }
+  :focus-visible {
+    outline-color: hsl(var(--gold));
   }
 
   /* 工具类 */
@@ -446,4 +463,24 @@ input[type='search']::-moz-search-cancel-button {
 
 .animate-slide-down {
   animation: slide-down 0.3s ease-out forwards;
+}
+
+/* ===== 留言板（Twikoo）默认是蓝色，统一为金色 ===== */
+.twikoo .el-button--primary {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.twikoo .el-button--primary.is-disabled {
+  opacity: 0.45;
+}
+.twikoo .el-button:not(.el-button--primary):hover,
+.twikoo .tk-action-link:hover,
+.twikoo a:hover {
+  color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--gold) / 0.6) !important;
+}
+.twikoo .el-input__inner:focus,
+.twikoo .el-textarea__inner:focus {
+  border-color: hsl(var(--gold)) !important;
 }
