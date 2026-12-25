@@ -478,18 +478,13 @@ input[type='search']::-moz-search-cancel-button {
 .twikoo .el-button--primary.is-disabled {
   opacity: 0.5;
 }
-/* 刷新、后台、点赞、回复、表情、Markdown、默认访客头像 */
+/* 刷新、后台、点赞、回复、表情、Markdown（访客头像保持原色） */
 .twikoo .tk-icon,
 .twikoo .tk-action-link,
 .twikoo .tk-action-icon,
 .twikoo .tk-submit-action-icon,
-.twikoo .tk-submit-action-icon.__markdown,
-.twikoo .tk-avatar .tk-avatar-img {
+.twikoo .tk-submit-action-icon.__markdown {
   color: hsl(var(--foreground)) !important;
-}
-/* 访客的文字头像（网络图片）调成黑白；自己上传的真实头像不受影响 */
-.twikoo .tk-avatar img[src*='initials'] {
-  filter: grayscale(1) brightness(0.85);
 }
 /* 博主昵称与“博主”标记 */
 .twikoo .tk-tag-green {
