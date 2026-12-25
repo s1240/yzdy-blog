@@ -28,6 +28,17 @@ const posts = defineCollection({
         coverLayout: z.custom<CoverLayout>().optional(),
         pinned: z.boolean().default(false),
         draft: z.boolean().default(false),
+        video: z.preprocess(
+          blankToUndefined,
+          z
+            .object({
+              file: z.string().nullish(),
+              bilibili: z.string().nullish(),
+              poster: z.string().nullish(),
+              autoplay: z.boolean().nullish(),
+            })
+            .optional(),
+        ),
         license: z.string().optional(),
       })
       .transform((data) => ({

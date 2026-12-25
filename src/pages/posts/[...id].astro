@@ -1,4 +1,5 @@
 ---
+import PostVideo from '~/components/base/PostVideo.astro'
 import Layout from '~/layouts/Layout.astro'
 import MetaOnly from '~/components/posts/layouts/MetaOnly.astro'
 import CoverSplit from '~/components/posts/layouts/CoverSplit.astro'
@@ -54,6 +55,7 @@ const PostLayout = layoutMap[layoutKey]
   <div class="relative flex flex-col justify-between h-fit z-[1]">
     <TocMobile {post} {posts} headings={filterHeadings} />
     <PostLayout {frontmatter} minutesRead={remarkPluginFrontmatter.minutesRead} wordCount={remarkPluginFrontmatter.wordCount}>
+      <PostVideo video={frontmatter.video} />
       <Content />
       <ShareButton title={frontmatter.title} />
       {

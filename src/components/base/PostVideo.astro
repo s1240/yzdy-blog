@@ -1,0 +1,42 @@
+---
+// 文章开头的视频：数据来自后台的“视频”设置
+interface Props {
+  video?: { file?: string | null; bilibili?: string | null; poster?: string | null; autoplay?: boolean | null }
+}
+const { video } = Astro.props
+const file = video?.file || undefined
+const poster = video?.poster || undefined
+const autoplay = Boolean(video?.autoplay)
+const bvid = file ? undefined : video?.bilibili?.match(/BV[0-9A-Za-z]{10}/)?.[0]
+// 没有封面时，用 #t=0.1 让手机显示第一帧
+const src = file && !poster && !autoplay ? `${file}#t=0.1` : file
+---
+
+{
+  src && (
+    <figure>
+      <video
+        src={src}
+        poster={poster}
+        controls
+        playsinline
+        autoplay={autoplay}
+        muted={autoplay}
+        loop={autoplay}
+        preload="metadata"
+        style="display:block;max-width:100%;max-height:75vh;margin-inline:auto;border-radius:16px"
+      />
+      {autoplay && <figcaption>静音自动播放，点喇叭图标打开声音</figcaption>}
+    </figure>
+  )
+}
+{
+  bvid && (
+    <iframe
+      class="rds-video"
+      src={`https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=0`}
+      title="视频播放器"
+      allowfullscreen
+    />
+  )
+}

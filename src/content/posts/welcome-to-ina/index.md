@@ -7,11 +7,11 @@ tags:
   - "随笔思考"
 cover: ../../../assets/uploads/cover-ina-promo.jpg
 draft: false
+video:
+  file: /videos/ina-promo.mp4
+  poster: /videos/ina-promo.jpg
+  autoplay: true
 ---
-
-<video src="/videos/ina-promo.mp4" poster="/videos/ina-promo.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;width:100%;max-width:480px;margin-inline:auto;border-radius:16px"></video>
-
-<p style="text-align:center;opacity:.65;font-size:.875em">视频静音自动播放，点喇叭图标可以听配乐</p>
 
 ## 大隐隐于市，至雅雅于心
 

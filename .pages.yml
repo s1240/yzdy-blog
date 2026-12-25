@@ -13,6 +13,13 @@ media:
     output: /album-photos
     extensions: [jpg, jpeg, png, webp]
     rename: random
+  - name: videos
+    label: 视频库
+    input: public/videos
+    output: /videos
+    extensions: [mp4, mov, webm, jpg, jpeg, png, webp]
+    maxsize: 20MB
+    rename: false
 
 settings:
   content:
@@ -46,6 +53,31 @@ content:
       - { name: cover, label: 封面图, type: image }
       - { name: recommend, label: 推荐（显示 REC 标记）, type: boolean }
       - { name: draft, label: 草稿（打开则不发布）, type: boolean }
+      - name: video
+        label: 视频（显示在文章开头）
+        type: object
+        fields:
+          - name: file
+            label: 上传视频
+            type: file
+            description: 推荐 MP4 格式，单个不超过 20MB。更长的视频请传 B 站，填下面的链接。
+            options:
+              media: videos
+              extensions: [mp4, mov, webm]
+          - name: bilibili
+            label: 或者：B 站链接 / BV 号
+            type: string
+            description: 上面已经上传视频时，这里会被忽略。
+          - name: poster
+            label: 视频封面（可不填）
+            type: image
+            description: 播放前显示的图片，比例最好和视频一致。只用于上传的视频。
+            options:
+              media: videos
+          - name: autoplay
+            label: 自动播放（静音、循环）
+            type: boolean
+            description: 打开后访客进入文章即静音播放；关闭则点 ▶ 播放。只用于上传的视频。
       - { name: body, label: 正文, type: rich-text }
 
   - name: albums
