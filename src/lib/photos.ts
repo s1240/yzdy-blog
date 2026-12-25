@@ -19,9 +19,8 @@ interface Album {
 
 /** 按图片比例选择拍立得版式 */
 function getVariant({ width, height }: ImageMetadata): PolaroidVariant {
-  const ratio = width / height
-  if (ratio > 1) return '4x3'
-  return ratio < 0.62 ? '9x16' : '3x4'
+  // 横图统一一种大小，竖图和方图统一另一种大小
+  return width > height ? '4x3' : '3x4'
 }
 
 /** 把 "/album-photos/xx/01.jpg" 对应到压缩后的图片 */

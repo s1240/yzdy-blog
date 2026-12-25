@@ -13,11 +13,11 @@ interface Props {
   isClicked?: boolean
 }
 
-// Polaroid variant size mapping
+// 相册实际只用两种：竖图 3x4、横图 4x3（由 src/lib/photos.ts 按照片比例自动判断）
 const polaroidVariants: Record<PolaroidVariant, string> = {
   '1x1': 'w-20 h-20',
   '4x5': 'w-20 h-24',
-  '4x3': 'w-20 h-16',
+  '4x3': 'w-24 h-[4.5rem]',
   '3x4': 'w-[4.5rem] h-24',
   '9x16': 'w-20 h-32',
 }
@@ -37,7 +37,7 @@ const PolaroidCard: React.FC<Props> = ({ photo, index, totalPhotos, rotation, va
       className={cn(
         'inline-block relative bg-white border border-gray-200 shadow-lg cursor-pointer',
         'p-1 sm:p-1.5 transition-shadow duration-300 hover:shadow-xl',
-        polaroidVariants['3x4'], // 所有照片统一大小
+        polaroidVariants[variant],
         '-ml-6 sm:-ml-4 -mt-3'
       )}
       style={{
