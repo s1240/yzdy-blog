@@ -51,6 +51,7 @@ content:
           format: "yyyy-MM-dd'T'HH:mm"
       - { name: tags, label: 标签, type: string, list: true }
       - { name: cover, label: 封面图, type: image }
+      - { name: pinned, label: 置顶, type: boolean }
       - { name: recommend, label: 推荐（显示 REC 标记）, type: boolean }
       - { name: draft, label: 草稿（打开则不发布）, type: boolean }
       - name: video
@@ -64,6 +65,13 @@ content:
             options:
               media: videos
               extensions: [mp4, mov, webm]
+          - name: fileTall
+            label: 竖屏版视频（可不填）
+            type: file
+            description: 同一视频的竖版。填了以后竖屏手机放这个，横屏放上面那个，并静音自动播放。
+            options:
+              media: videos
+              extensions: [mp4, mov, webm]
           - name: bilibili
             label: 或者：B 站链接 / BV 号
             type: string
@@ -72,6 +80,11 @@ content:
             label: 视频封面（可不填）
             type: image
             description: 播放前显示的图片，比例最好和视频一致。只用于上传的视频。
+            options:
+              media: videos
+          - name: posterTall
+            label: 竖屏版封面（可不填）
+            type: image
             options:
               media: videos
           - name: autoplay

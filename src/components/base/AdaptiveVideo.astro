@@ -1,16 +1,37 @@
 ---
-// 首页宣传片：竖屏用 4:5 版本，横屏用 16:9 版本，静音自动循环播放
+// 带横、竖两个版本的视频：竖屏放竖版，横屏放横版，静音自动循环播放
+interface Props {
+  wide: string
+  tall: string
+  poster?: string
+  posterTall?: string
+}
+const { wide, tall, poster, posterTall } = Astro.props
 ---
 
-<video class="promo-video" autoplay muted loop playsinline webkit-playsinline controls preload="auto" aria-label="INA.隐雅博客宣传片"></video>
+<video
+  class="adaptive-video"
+  data-wide={wide}
+  data-tall={tall}
+  data-poster-wide={poster}
+  data-poster-tall={posterTall}
+  autoplay
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  controls
+  preload="auto"></video>
+<p class="video-tip">静音自动播放，点喇叭图标打开声音</p>
 
 <script>
   const portrait = window.matchMedia('(orientation: portrait)')
+  const find = () => document.querySelector<HTMLVideoElement>('.adaptive-video')
 
   // 有些手机浏览器会拦掉页面打开时的播放，需要在合适的时机再试。
   // 一旦播放成功就不再干预，访客手动暂停后不会被强行重播。
   function tryPlay() {
-    const video = document.querySelector<HTMLVideoElement>('.promo-video')
+    const video = find()
     if (!video || video.dataset.started) return
     video.muted = true
     video
@@ -25,30 +46,33 @@
   document.addEventListener('touchstart', tryPlay, { passive: true })
   document.addEventListener('click', tryPlay)
 
-  function setupPromo() {
-    const video = document.querySelector<HTMLVideoElement>('.promo-video')
+  function setup() {
+    const video = find()
     if (!video) return
     const name = portrait.matches ? 'tall' : 'wide'
     if (video.dataset.name === name) return
     const time = video.currentTime
     video.dataset.name = name
-    video.style.setProperty('--ratio', portrait.matches ? '0.8' : '1.7778')
-    video.poster = `/videos/ina-home-${name}.jpg`
+    // 先按常见比例占位，读到视频尺寸后再按实际比例调整
+    video.style.setProperty('--ratio', name === 'tall' ? '0.8' : '1.7778')
+    video.onloadedmetadata = () =>
+      video.videoHeight && video.style.setProperty('--ratio', `${video.videoWidth / video.videoHeight}`)
+    video.poster = (name === 'tall' ? video.dataset.posterTall : video.dataset.posterWide) ?? ''
     // 旋转屏幕换版本时，从原来的进度接着播
-    video.src = `/videos/ina-home-${name}.mp4${time ? `#t=${time.toFixed(1)}` : ''}`
+    video.src = `${video.dataset[name]}${time ? `#t=${time.toFixed(1)}` : ''}`
     delete video.dataset.started
     onVisible.disconnect()
     onVisible.observe(video)
     tryPlay()
   }
 
-  portrait.addEventListener('change', setupPromo)
-  document.addEventListener('astro:page-load', setupPromo)
-  setupPromo()
+  portrait.addEventListener('change', setup)
+  document.addEventListener('astro:page-load', setup)
+  setup()
 </script>
 
 <style>
-  .promo-video {
+  .adaptive-video {
     --ratio: 1.7778;
     display: block;
     width: min(100%, calc(75vh * var(--ratio)));
@@ -59,10 +83,15 @@
     border-radius: 16px;
     background: #f7f2e8;
   }
-  .promo-video:fullscreen {
+  .adaptive-video:fullscreen {
     width: 100%;
     height: 100%;
     border-radius: 0;
     background: #000;
+  }
+  .video-tip {
+    text-align: center;
+    font-size: 0.875em;
+    opacity: 0.6;
   }
 </style>

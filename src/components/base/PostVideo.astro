@@ -1,17 +1,33 @@
 ---
+import AdaptiveVideo from './AdaptiveVideo.astro'
+
 // 文章开头的视频：数据来自后台的“视频”设置
 interface Props {
-  video?: { file?: string | null; bilibili?: string | null; poster?: string | null; autoplay?: boolean | null }
+  video?: {
+    file?: string | null
+    fileTall?: string | null
+    bilibili?: string | null
+    poster?: string | null
+    posterTall?: string | null
+    autoplay?: boolean | null
+  }
 }
 const { video } = Astro.props
-const file = video?.file || undefined
+// 同时上传了竖屏版时，按屏幕方向自动切换
+const adaptive = Boolean(video?.file && video?.fileTall)
+const file = adaptive ? undefined : video?.file || video?.fileTall || undefined
 const poster = video?.poster || undefined
 const autoplay = Boolean(video?.autoplay)
-const bvid = file ? undefined : video?.bilibili?.match(/BV[0-9A-Za-z]{10}/)?.[0]
+const bvid = file || adaptive ? undefined : video?.bilibili?.match(/BV[0-9A-Za-z]{10}/)?.[0]
 // 没有封面时，用 #t=0.1 让手机显示第一帧
 const src = file && !poster && !autoplay ? `${file}#t=0.1` : file
 ---
 
+{
+  adaptive && (
+    <AdaptiveVideo wide={video!.file!} tall={video!.fileTall!} poster={poster} posterTall={video?.posterTall || undefined} />
+  )
+}
 {
   src && (
     <figure>

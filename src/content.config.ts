@@ -33,6 +33,8 @@ const posts = defineCollection({
           z
             .object({
               file: z.string().nullish(),
+              fileTall: z.string().nullish(),
+              posterTall: z.string().nullish(),
               bilibili: z.string().nullish(),
               poster: z.string().nullish(),
               autoplay: z.boolean().nullish(),
