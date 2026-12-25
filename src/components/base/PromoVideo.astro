@@ -2,10 +2,28 @@
 // 首页宣传片：竖屏用 4:5 版本，横屏用 16:9 版本，静音自动循环播放
 ---
 
-<video class="promo-video" controls muted loop playsinline preload="auto" aria-label="INA.隐雅博客宣传片"></video>
+<video class="promo-video" autoplay muted loop playsinline webkit-playsinline controls preload="auto" aria-label="INA.隐雅博客宣传片"></video>
 
 <script>
   const portrait = window.matchMedia('(orientation: portrait)')
+
+  // 有些手机浏览器会拦掉页面打开时的播放，需要在合适的时机再试。
+  // 一旦播放成功就不再干预，访客手动暂停后不会被强行重播。
+  function tryPlay() {
+    const video = document.querySelector<HTMLVideoElement>('.promo-video')
+    if (!video || video.dataset.started) return
+    video.muted = true
+    video
+      .play()
+      .then(() => (video.dataset.started = 'yes'))
+      .catch(() => {})
+  }
+
+  const onVisible = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && tryPlay())
+  // 微信内置浏览器、省电限制：就绪后或第一次触摸页面时再试
+  document.addEventListener('WeixinJSBridgeReady', tryPlay)
+  document.addEventListener('touchstart', tryPlay, { passive: true })
+  document.addEventListener('click', tryPlay)
 
   function setupPromo() {
     const video = document.querySelector<HTMLVideoElement>('.promo-video')
@@ -18,8 +36,10 @@
     video.poster = `/videos/ina-home-${name}.jpg`
     // 旋转屏幕换版本时，从原来的进度接着播
     video.src = `/videos/ina-home-${name}.mp4${time ? `#t=${time.toFixed(1)}` : ''}`
-    video.muted = true
-    video.play().catch(() => {})
+    delete video.dataset.started
+    onVisible.disconnect()
+    onVisible.observe(video)
+    tryPlay()
   }
 
   portrait.addEventListener('change', setupPromo)
