@@ -72,7 +72,7 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
   .skill-card {
     position: relative;
     border-radius: 0.375rem;
-    background-color: hsl(var(--accent));
+    background-color: hsl(var(--skill-bg));
     overflow: hidden;
     /* 性能优化 */
     contain: layout style paint;
@@ -83,7 +83,7 @@ const duplicateSkills = (skills: Skill[]) => [...skills, ...skills, ...skills, .
     position: relative;
     margin: 1px;
     border-radius: calc(0.375rem - 1px);
-    background: hsl(var(--accent));
+    background: hsl(var(--skill-bg));
     z-index: 1;
   }
 

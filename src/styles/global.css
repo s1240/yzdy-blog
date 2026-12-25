@@ -76,6 +76,9 @@
     /* 单色体系：取自 logo 的金色。--gold 用于图形与大字，--primary 是较深的金，保证小字看得清 */
     --gold: 37 55% 47%;
 
+    /* Skills 色块（保持模板原色） */
+    --skill-bg: 220 25% 94%;
+
     /* 基础色调 */
     --background: 255 100% 100%;
     --foreground: 225 15% 12%;
@@ -123,6 +126,7 @@
 
   /* 暗色模式变量 */
   .dark {
+    --skill-bg: 240 3.7% 15.9%;
     --gold: 39 62% 60%;
     --background: 240 10% 4%;
     --foreground: 0 0% 98%;
@@ -465,9 +469,43 @@ input[type='search']::-moz-search-cancel-button {
   animation: slide-down 0.3s ease-out forwards;
 }
 
-/* ===== 留言板（Twikoo）悬停与输入框聚焦用金色 ===== */
+/* ===== 留言板（Twikoo）默认是蓝色，按钮与图标统一为博客原本的墨色 ===== */
+.twikoo .el-button--primary {
+  background-color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--foreground)) !important;
+  color: hsl(var(--background)) !important;
+}
+.twikoo .el-button--primary.is-disabled {
+  opacity: 0.5;
+}
+/* 刷新、后台、点赞、回复、表情、Markdown、默认访客头像 */
+.twikoo .tk-icon,
+.twikoo .tk-action-link,
+.twikoo .tk-action-icon,
+.twikoo .tk-submit-action-icon,
+.twikoo .tk-submit-action-icon.__markdown,
+.twikoo .tk-avatar .tk-avatar-img {
+  color: hsl(var(--foreground)) !important;
+}
+/* 访客的文字头像（网络图片）调成黑白；自己上传的真实头像不受影响 */
+.twikoo .tk-avatar img[src*='initials'] {
+  filter: grayscale(1) brightness(0.85);
+}
+/* 博主昵称与“博主”标记 */
+.twikoo .tk-tag-green {
+  color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--gold) / 0.12) !important;
+  border-color: hsl(var(--gold) / 0.5) !important;
+}
+.twikoo .tk-master .tk-nick,
+.twikoo .tk-nick:has(~ .tk-tag-green) {
+  color: hsl(var(--primary)) !important;
+}
+.twikoo .tk-pagination-pager.__current {
+  color: hsl(var(--background)) !important;
+  background-color: hsl(var(--foreground)) !important;
+}
 .twikoo .el-button:not(.el-button--primary):hover,
-.twikoo .tk-action-link:hover,
 .twikoo a:hover {
   color: hsl(var(--primary)) !important;
   border-color: hsl(var(--gold) / 0.6) !important;
