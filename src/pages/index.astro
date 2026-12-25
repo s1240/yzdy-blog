@@ -1,5 +1,6 @@
 ---
 import Banner from '~/components/base/Banner.astro'
+import PhotoHighlights from '~/components/base/PhotoHighlights.astro'
 import { SITE, SKILLSSHOWCASE_CONFIG } from '~/config.ts'
 import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
@@ -88,6 +89,10 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         </>
       )
     }
+    <SectionDivider />
+    <div class="py-8 pb-10 px-6 sm:px-8">
+      <PhotoHighlights />
+    </div>
     <SectionDivider />
 
     <div class="py-8 pb-10 px-6 sm:px-8">
