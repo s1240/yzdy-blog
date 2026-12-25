@@ -8,7 +8,7 @@ tags:
   - "指南"
 cover: ../../../assets/uploads/cover-hiking-checklist.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 城市周边的轻徒步门槛很低，但准备好了会舒服很多。

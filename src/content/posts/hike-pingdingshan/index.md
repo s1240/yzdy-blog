@@ -8,7 +8,7 @@ tags:
   - "摄影"
 cover: ../../../assets/uploads/cover-hike-pingdingshan.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 在重庆，想看风景不一定要出远门。平顶山公园就在城市里面，换一双舒服的鞋，就能出发。

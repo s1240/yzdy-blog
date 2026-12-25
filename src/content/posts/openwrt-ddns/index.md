@@ -7,7 +7,7 @@ tags:
   - "指南"
 cover: ../../../assets/uploads/cover-openwrt-ddns.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 家里有软路由，难免想在外面也能连回去。动手前，先看这几点。

@@ -7,7 +7,7 @@ tags:
   - "博客"
 cover: ../../../assets/uploads/cover-blog-from-template.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 这个小站，是从 GitHub 上一个开源博客模板“长”出来的。

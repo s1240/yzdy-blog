@@ -8,7 +8,7 @@ tags:
   - "摄影"
 cover: ../../../assets/uploads/cover-visit-huayan.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 华岩寺在重庆九龙坡区。走进山门，城市的声音就远了。

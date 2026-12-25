@@ -8,7 +8,7 @@ tags:
   - "指南"
 cover: ../../../assets/uploads/cover-iphone-hiking-photos.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 徒步时背相机太重，手机往往是最顺手的选择。

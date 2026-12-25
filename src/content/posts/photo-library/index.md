@@ -7,7 +7,7 @@ tags:
   - "指南"
 cover: ../../../assets/uploads/cover-photo-library.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 拍照很容易，找照片很难。年底是整理相册的好时机。

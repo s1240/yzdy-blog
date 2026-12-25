@@ -8,7 +8,7 @@ tags:
   - "指南"
 cover: ../../../assets/uploads/cover-cloudflare-free-blog.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 个人博客访问量不大，专门租服务器有些浪费。静态博客配合 Cloudflare Pages 是一个省心的组合。

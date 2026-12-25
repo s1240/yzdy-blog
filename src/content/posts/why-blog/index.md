@@ -7,7 +7,7 @@ tags:
   - "博客"
 cover: ../../../assets/uploads/cover-why-blog.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 几秒钟能刷完一条视频，一篇文章要读好几分钟。为什么还要写博客？

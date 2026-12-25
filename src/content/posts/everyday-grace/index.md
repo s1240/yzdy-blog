@@ -7,7 +7,7 @@ tags:
   - "慢生活"
 cover: ../../../assets/uploads/cover-everyday-grace.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 说到“雅”，容易想到名贵的器物、讲究的场合。其实雅离日常很近。

@@ -7,7 +7,7 @@ tags:
   - "博客"
 cover: ../../../assets/uploads/cover-ai-helper.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 过去改网页，要查教程、翻代码。现在可以直接用中文告诉 AI：“首页这三行文字要两端对齐。”

@@ -7,7 +7,7 @@ tags:
   - "慢生活"
 cover: ../../../assets/uploads/cover-winter-tea.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 重庆的冬天湿冷，手里捧一杯热茶，是很实在的幸福。

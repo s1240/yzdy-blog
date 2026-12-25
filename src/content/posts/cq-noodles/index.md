@@ -7,7 +7,7 @@ tags:
   - "慢生活"
 cover: ../../../assets/uploads/cover-cq-noodles.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 重庆的早晨，常常是从一碗小面开始的。

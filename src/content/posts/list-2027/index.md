@@ -7,7 +7,7 @@ tags:
   - "慢生活"
 cover: ../../../assets/uploads/cover-list-2027.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 年底列清单，常常列得很满，三月就忘了。今年试试写一份轻的。

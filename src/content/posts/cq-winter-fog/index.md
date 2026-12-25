@@ -7,7 +7,7 @@ tags:
   - "摄影"
 cover: ../../../assets/uploads/cover-cq-winter-fog.jpg
 draft: false
-recommend: true
+recommend: false
 ---
 
 冬天的重庆，常常一觉醒来，窗外白茫茫一片。
