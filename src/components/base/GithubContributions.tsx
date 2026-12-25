@@ -163,7 +163,7 @@ export default function GithubContributions({ username, tooltipEnabled }: Props)
                     className={cn(
                       'size-2 relative transition-colors duration-500 rounded-[1px]',
                       count === 0
-                        ? 'bg-gold/20 dark:bg-gold/20'
+                        ? 'bg-zinc-200/70 dark:bg-zinc-700'
                         : count < 5
                           ? 'bg-gold/45'
                           : count < 10
