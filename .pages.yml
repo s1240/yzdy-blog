@@ -35,7 +35,13 @@ content:
     fields:
       - { name: title, label: 标题, type: string, required: true }
       - { name: description, label: 一句话简介, type: string, required: true }
-      - { name: pubDate, label: 发布日期, type: date, required: true }
+      - name: pubDate
+        label: 发布日期和时间
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - { name: tags, label: 标签, type: string, list: true }
       - { name: cover, label: 封面图, type: image }
       - { name: recommend, label: 推荐（显示 REC 标记）, type: boolean }

@@ -1,7 +1,7 @@
 ---
 title: "用 Cloudflare Pages 放博客：省心的选择"
 description: "不买服务器，推送代码就能自动上线。"
-pubDate: 2026-12-14
+pubDate: 2026-12-14T09:00
 tags:
   - "数码折腾"
   - "博客"
