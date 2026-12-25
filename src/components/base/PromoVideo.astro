@@ -1,0 +1,48 @@
+---
+// 首页宣传片：竖屏用 4:5 版本，横屏用 16:9 版本，静音自动循环播放
+---
+
+<video class="promo-video" controls muted loop playsinline preload="auto" aria-label="INA.隐雅博客宣传片"></video>
+
+<script>
+  const portrait = window.matchMedia('(orientation: portrait)')
+
+  function setupPromo() {
+    const video = document.querySelector<HTMLVideoElement>('.promo-video')
+    if (!video) return
+    const name = portrait.matches ? 'tall' : 'wide'
+    if (video.dataset.name === name) return
+    const time = video.currentTime
+    video.dataset.name = name
+    video.style.setProperty('--ratio', portrait.matches ? '0.8' : '1.7778')
+    video.poster = `/videos/ina-home-${name}.jpg`
+    // 旋转屏幕换版本时，从原来的进度接着播
+    video.src = `/videos/ina-home-${name}.mp4${time ? `#t=${time.toFixed(1)}` : ''}`
+    video.muted = true
+    video.play().catch(() => {})
+  }
+
+  portrait.addEventListener('change', setupPromo)
+  document.addEventListener('astro:page-load', setupPromo)
+  setupPromo()
+</script>
+
+<style>
+  .promo-video {
+    --ratio: 1.7778;
+    display: block;
+    width: min(100%, calc(75vh * var(--ratio)));
+    width: min(100%, calc(75svh * var(--ratio)));
+    height: auto;
+    aspect-ratio: var(--ratio);
+    margin-inline: auto;
+    border-radius: 16px;
+    background: #f7f2e8;
+  }
+  .promo-video:fullscreen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: #000;
+  }
+</style>
