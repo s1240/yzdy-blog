@@ -36,10 +36,6 @@ export const HEADER_LINKS: Link[] = [
     url: '/about',
   },
   {
-    name: 'Tags',
-    url: '/tags',
-  },
-  {
     name: 'Photos',
     url: '/photos',
   },

@@ -29,10 +29,10 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
 <Layout title="space" description={SITE.description}>
   <div class="relative z-[1]">
     <!-- 上下布局：横幅在上，文字在下 -->
-    <div class="relative py-8 pb-10 px-6 sm:px-8 flex flex-col gap-8">
+    <div class="relative pt-5 pb-2 px-6 sm:px-8 flex flex-col gap-3">
       <Banner />
       <!-- 简介：文字与横幅同宽；竖屏每行三句，横屏一行六句，字号随宽度缩放 -->
-      <div class="intro-lines py-8 sm:py-10">
+      <div class="intro-lines">
         <h1 class="sr-only">INA.隐雅博客</h1>
         {
           [
@@ -62,7 +62,7 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
       ENABLED && (
         <>
           <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
+          <div class="pt-4 pb-10 px-6 max-md:px-6">
             <div class="px-2 max-md:px-0">
               <h2 class="text-2xl sm:text-3xl">Spotlight</h2>
               <p class="text-muted-foreground mb-6 mt-1">Writing footprints from 2026.12.19 to 2027.12.31.</p>

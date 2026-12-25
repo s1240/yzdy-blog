@@ -11,10 +11,11 @@ import logoDark from '~/assets/logo-dark.png'
 ---
 
 <HeaderGradient />
-<header>
-  <div class="mx-auto global-layout-width flex flex-wrap justify-between items-center gap-y-2 px-6 sm:px-8 py-4 lg:px-8">
-    <div class="contents sm:flex sm:gap-6 sm:items-center sm:flex-shrink-0">
-      <a href="/" class="pointer-events-auto select-none" transition:persist>
+<header class="relative z-40">
+  <div class="mx-auto global-layout-width flex items-center justify-between gap-1 px-4 py-3 sm:px-8 sm:py-4">
+    <!-- logo、导航、折叠按钮始终排在一行 -->
+    <div class="flex min-w-0 items-center gap-1 sm:gap-6">
+      <a href="/" class="pointer-events-auto select-none shrink-0" transition:persist>
         <Image
           src={logo}
           width={64}
@@ -34,28 +35,37 @@ import logoDark from '~/assets/logo-dark.png'
           loading="eager"
         />
       </a>
-      <div class="order-last w-full flex flex-wrap justify-between -mx-2 sm:order-none sm:w-auto sm:justify-start sm:gap-1 sm:mx-0 sm:flex-nowrap">
+      <nav class="flex items-center whitespace-nowrap sm:gap-1">
         {
           HEADER_LINKS.map((link) => (
-            <HeaderLink href={link.url} background>
+            <HeaderLink href={link.url} background class="px-1.5 sm:px-4 max-[374px]:px-1 max-[374px]:text-xs">
               {link.name}
             </HeaderLink>
           ))
         }
-      </div>
+      </nav>
     </div>
-    <div class="flex gap-2 items-center" transition:persist="header-theme-toggle">
+    <div class="shrink-0" transition:persist="header-menu">
       <SearchSwitch />
-      <a
-        href="/atom.xml"
-        target="_blank"
-        class="inline-flex items-center hover:scale-105 hover:text-primary size-5 origin-center"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <span class="icon-[material-symbols--rss-feed] size-5"></span>
-      </a>
-      <ThemeToggle client:load />
+      <details id="header-menu" class="relative">
+        <summary class="flex size-8 cursor-pointer list-none items-center justify-center hover:text-primary" aria-label="更多">
+          <span class="icon-[material-symbols--more-vert] size-6"></span>
+        </summary>
+        <div class="absolute right-0 top-10 w-32 rounded-lg border border-border bg-background py-1 text-sm shadow-lg">
+          <button type="button" data-menu="search" class="menu-row">
+            <span class="icon-[material-symbols--manage-search] size-5"></span>
+            搜索
+          </button>
+          <a href="/atom.xml" target="_blank" class="menu-row">
+            <span class="icon-[material-symbols--rss-feed] size-5"></span>
+            订阅
+          </a>
+          <div data-menu="theme" class="menu-row">
+            <ThemeToggle client:load />
+            主题
+          </div>
+        </div>
+      </details>
     </div>
   </div>
   <div class="relative global-layout-width mx-auto pointer-events-none">
@@ -67,3 +77,47 @@ import logoDark from '~/assets/logo-dark.png'
 </header>
 
 <SectionDivider className="border-t-border dark:border-t-border/50" />
+
+<script>
+  // 折叠菜单：点菜单项执行对应操作，点别处或换页后收起
+  const menu = () => document.querySelector<HTMLDetailsElement>('#header-menu')
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement
+    const current = menu()
+    if (!current) return
+
+    if (target.closest('[data-menu="search"]')) {
+      current.open = false
+      document.getElementById('search-switch')?.click()
+      return
+    }
+    // 点“主题”整行都能切换
+    const themeRow = target.closest('[data-menu="theme"]')
+    if (themeRow && !target.closest('button')) themeRow.querySelector('button')?.click()
+
+    if (!current.contains(target)) current.open = false
+  })
+
+  document.addEventListener('astro:after-swap', () => {
+    const current = menu()
+    if (current) current.open = false
+  })
+</script>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu-row {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+  }
+  .menu-row:hover {
+    color: hsl(var(--primary));
+  }
+</style>
