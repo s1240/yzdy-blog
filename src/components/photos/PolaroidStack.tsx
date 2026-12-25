@@ -12,21 +12,14 @@ interface Props {
   className?: string
 }
 
-// 生成随机旋转角度
-const generateRotations = (count: number) => Array.from({ length: count }, () => Math.random() * 20 - 10)
-
 const PolaroidStack: React.FC<Props> = ({ photos, title, description, className }) => {
   const ref = React.useRef(null)
-  const isInView = useInView(ref, { once: true, amount: 0.4 })
+  const isInView = useInView(ref, { once: true, amount: 0.1 })
   const [isModalOpen, setIsModalOpen] = React.useState(false)
   const [shouldRenderModal, setShouldRenderModal] = React.useState(false)
   const [selectedPhotoIndex, setSelectedPhotoIndex] = React.useState(0)
-  const [clickedPhotoIndex, setClickedPhotoIndex] = React.useState<number | null>(null)
   const openTimerRef = React.useRef<number | null>(null)
   const closeTimerRef = React.useRef<number | null>(null)
-
-  // 为每张照片生成固定的旋转角度
-  const photoRotations = React.useMemo(() => generateRotations(photos.length), [photos.length])
 
   const handlePhotoClick = (index: number) => {
     if (closeTimerRef.current) {
@@ -40,7 +33,6 @@ const PolaroidStack: React.FC<Props> = ({ photos, title, description, className 
     }
 
     setShouldRenderModal(true)
-    setClickedPhotoIndex(index)
     setSelectedPhotoIndex(index)
 
     openTimerRef.current = window.setTimeout(() => {
@@ -58,7 +50,6 @@ const PolaroidStack: React.FC<Props> = ({ photos, title, description, className 
     setIsModalOpen(false)
 
     closeTimerRef.current = window.setTimeout(() => {
-      setClickedPhotoIndex(null)
       setShouldRenderModal(false)
       closeTimerRef.current = null
     }, 200)
@@ -78,18 +69,10 @@ const PolaroidStack: React.FC<Props> = ({ photos, title, description, className 
 
   return (
     <>
-      <motion.div ref={ref} className={cn('relative perspective-1000 ml-4 flex flex-wrap items-center ', className)}>
+      <motion.div ref={ref} className={cn('grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3', className)}>
         {photos.map((photo, index) => (
           <div key={typeof photo.src === 'string' ? photo.src : photo.src.src} onClick={() => handlePhotoClick(index)}>
-            <PolaroidCard
-              photo={photo}
-              index={index}
-              totalPhotos={photos.length}
-              rotation={photoRotations[index]}
-              variant={photo.variant}
-              isVisible={isInView}
-              isClicked={clickedPhotoIndex === index}
-            />
+            <PolaroidCard photo={photo} index={index} isVisible={isInView} />
           </div>
         ))}
       </motion.div>
