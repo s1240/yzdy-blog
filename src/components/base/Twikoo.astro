@@ -38,7 +38,14 @@ const { path } = Astro.props
 
   // 访客没有自己的头像时，换成可爱的卡通头像（图片在 public/avatars/）。
   // 同一个邮箱或昵称总是分到同一个卡通形象。
-  const CARTOONS = ['cat', 'panda', 'bunny', 'bear', 'dog', 'fox', 'frog', 'penguin', 'chick', 'pig', 'koala', 'tiger']
+  const CARTOONS = [
+    'bear', 'panda', 'fox', 'tiger', 'deer', 'squirrel', 'hedgehog', 'monkey',
+    'cat', 'dog', 'bunny', 'pig', 'chick', 'cow', 'sheep', 'hamster',
+    'frog', 'duck', 'otter', 'turtle', 'goldfish', 'whale', 'octopus', 'crab',
+    'owl', 'parrot', 'sparrow', 'crane', 'bee', 'ladybug', 'flamingo', 'butterfly',
+    'lion', 'elephant', 'giraffe', 'zebra', 'hippo', 'horse', 'koala', 'alpaca',
+    'penguin', 'polarbear', 'seal', 'reindeer', 'redpanda', 'wolf', 'dragon', 'unicorn',
+  ]
 
   function cartoonFor(key: string) {
     let hash = 0
