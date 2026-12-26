@@ -14,13 +14,10 @@ importers:
       '@floating-ui/react':
         specifier: ^0.27.19
         version: 0.27.19(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@fontsource/libre-baskerville':
+      '@fontsource/inter':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/lora':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/noto-serif-sc':
+      '@fontsource/noto-sans-sc':
         specifier: ^6.0.0
         version: 6.0.0
       '@nanostores/react':
@@ -630,14 +627,11 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource/libre-baskerville@6.0.0':
-    resolution: {integrity: sha512-2+OGb+IR5BYrme+mZxzssx+y+X3sJa0WUyB6p/7J6MQG0sg7GvV4IuW8VPoBOpAAteyat24bFGlMydE/XC/4nA==}
+  '@fontsource/inter@6.0.0':
+    resolution: {integrity: sha512-Czbu4oqh7nsu/uczFIfuTZue8ErqDNBOeIAb88RxiXkmVIEI2SHxWH/aIMO0XXqKx8FNDvLBAoA6pEgJjMILDw==}
 
-  '@fontsource/lora@6.0.0':
-    resolution: {integrity: sha512-JxDFTXnGXhms8m67wuh/JEn9EPanFaeEcG3KosV9EK9EenZBF8v/IRzgcN2vDQaOfTxM2Qh2C9EBJVSM4L2OvQ==}
-
-  '@fontsource/noto-serif-sc@6.0.0':
-    resolution: {integrity: sha512-LnJ1p2n2L/aalMnI1Ji7oh8tfA5jPgM18FGMsr0L3ipd+bRjpz78PJ7+/LCc3DdD6b6kwPRUUlt1j/aLBVZ5jQ==}
+  '@fontsource/noto-sans-sc@6.0.0':
+    resolution: {integrity: sha512-HyJVloZ6Yl7DPAsL88VKOq8xvoX2Kanx75T0TPty203Eoa8ECWZdmD3taBs8SIhHMJKITpjqMfYoMHu+t4u7Ww==}
 
   '@iconify/json@2.2.459':
     resolution: {integrity: sha512-VdUnxWR8aBoryhqoOZt8Cp4e5ic8Vpx6v0XdbOCtRQrepMTSozHUrggN0hY7JboKx3YxTGo4kC8BtoAG4NNQvQ==}
@@ -3439,11 +3433,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource/libre-baskerville@6.0.0': {}
+  '@fontsource/inter@6.0.0': {}
 
-  '@fontsource/lora@6.0.0': {}
-
-  '@fontsource/noto-serif-sc@6.0.0': {}
+  '@fontsource/noto-sans-sc@6.0.0': {}
 
   '@iconify/json@2.2.459':
     dependencies:

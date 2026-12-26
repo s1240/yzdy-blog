@@ -38,22 +38,6 @@
 
 /* ===== 字体配置 ===== */
 @layer base {
-  /* 数字专用字体：全站的数字统一用 Libre Baskerville */
-  @font-face {
-    font-family: 'INA Digits';
-    unicode-range: U+0030-0039;
-    font-weight: 100 500;
-    src: url('../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2') format('woff2');
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'INA Digits';
-    unicode-range: U+0030-0039;
-    font-weight: 501 900;
-    src: url('../../node_modules/@fontsource/libre-baskerville/files/libre-baskerville-latin-700-normal.woff2') format('woff2');
-    font-display: swap;
-  }
-
   /* 破折号字体 */
   @font-face {
     font-family: 'CJKEmDash';
@@ -73,9 +57,10 @@
 /* ===== 颜色变量 ===== */
 @layer base {
   :root {
-    /* 字体族：数字 Libre Baskerville，英文 Lora，中文思源宋体；只有代码块用等宽字体 */
-    --font-sans: 'CJKEmDash', 'INA Digits', 'Lora', 'Noto Serif SC', 'Songti SC', serif;
-    --font-geist-mono: 'GeistMono', 'INA Digits', 'Noto Serif SC', monospace;
+    /* 字体族：苹果设备用系统自带的 SF Pro（英文、数字）和苹方（中文）；
+       其他设备用最接近的开源字体 Inter 和思源黑体。只有代码块用等宽字体 */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'CJKEmDash', 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-geist-mono: 'GeistMono', 'PingFang SC', 'Noto Sans SC', monospace;
 
     /* 单色体系：取自 logo 的金色。--gold 用于图形与大字，--primary 是较深的金，保证小字看得清 */
     --gold: 37 55% 47%;
