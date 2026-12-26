@@ -14,7 +14,7 @@ const showBanner = Astro.url.pathname !== '/'
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 <!-- relative：避免被页头固定的白色装饰图形（HeaderGradient）盖住 -->
 <footer class="relative">
-  <div class="py-4 flex-none border-x border-line-v global-layout-width mx-auto">
+  <div class="py-4 flex-none border-x border-line global-layout-width mx-auto">
     <div class="pb-8">
       {
         showBanner && (
