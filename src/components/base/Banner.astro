@@ -16,9 +16,9 @@ const variants = [
 {
   variants.map(({ className, wide, mobile }) => (
     <picture class={className}>
-      <source media="(max-width: 639px)" srcset={mobile.src} width="1280" height="440" />
+      <source media="(max-width: 639px)" srcset={mobile.src} width="1280" height="400" />
       {/* lazy：当前主题隐藏的那一张不会下载 */}
-      <img src={wide.src} width="1600" height="450" alt="INA.隐雅博客 186023.xyz" loading="lazy" class="w-full h-auto" />
+      <img src={wide.src} width="1600" height="420" alt="INA.隐雅博客 186023.xyz" loading="lazy" class="w-full h-auto" />
     </picture>
   ))
 }
