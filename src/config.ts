@@ -31,7 +31,7 @@ export const HEADER_LINKS: Link[] = [
     url: '/posts',
   },
   {
-    name: 'About',
+    name: 'Story',
     url: '/about',
   },
   {
@@ -54,7 +54,7 @@ export const FOOTER_LINKS: Link[] = [
     url: '/posts',
   },
   {
-    name: 'About',
+    name: 'Story',
     url: '/about',
   },
   {
