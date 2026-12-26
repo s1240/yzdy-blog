@@ -32,13 +32,16 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
     weeks[weeks.length - 1].push({ date, count: activity[date] ?? 0 })
   }
 
+  // 今天（北京时间），之后的日子还没到
+  const today = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
+
   return (
     <TooltipProvider>
       <div ref={containerRef} className="grid grid-flow-col gap-1 overflow-x-auto py-2 px-2 max-md:px-0 scroll-smooth">
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} className="grid grid-rows-7 gap-1">
             {week.map(({ date, count }, dayIndex) => {
-              const tooltipContent = `${date} · ${count === 0 ? '休息 🪴' : `${count} 次更新`}`
+              const tooltipContent = `${date} · ${count > 0 ? `${count} 次更新` : date > today ? '期待中...' : '休息 🪴'}`
 
               return (
                 <Tooltip key={dayIndex} content={tooltipContent} disabled={!tooltipEnabled}>

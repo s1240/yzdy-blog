@@ -29,7 +29,7 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
 <Layout title="space" description={SITE.description}>
   <div class="relative z-[1]">
     <!-- 上下布局：横幅在上，文字在下 -->
-    <div class="relative pt-5 pb-2 px-6 sm:px-8 flex flex-col gap-3">
+    <div class="relative pt-9 pb-7 px-6 sm:px-8 flex flex-col gap-3">
       <Banner />
       <!-- 简介：文字与横幅同宽；竖屏每行三句，横屏一行六句，字号随宽度缩放 -->
       <div class="intro-lines">
@@ -62,10 +62,10 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
       ENABLED && (
         <>
           <SectionDivider />
-          <div class="pt-4 pb-10 px-6 max-md:px-6">
+          <div class="py-8 px-6">
             <div class="px-2 max-md:px-0">
               <h2 class="text-2xl sm:text-3xl">Spotlight</h2>
-              <p class="text-muted-foreground mb-6 mt-1">Writing footprints from 2026.12.19 to 2027.12.31.</p>
+              <p class="text-muted-foreground mb-6 mt-1">Writing footprints from 2026.12.21 to 2028.01.02.</p>
             </div>
             <ActivityGrid
               activity={activity}
@@ -83,7 +83,7 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
       SKILLS_ENABLED && SKILLS_DATA.length > 0 && (
         <>
           <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
+          <div class="py-8 px-6">
             <div class="px-2 max-md:px-0">
               <h2 class="text-2xl sm:text-3xl tracking-tight">Interests</h2>
               <p class="text-muted-foreground mb-6 mt-1">Not just skills, but a way of living.</p>
@@ -96,7 +96,7 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
     }
     <SectionDivider />
 
-    <div class="py-8 pb-10 px-6 sm:px-8">
+    <div class="py-8 px-6 sm:px-8">
       <h2 class="text-2xl sm:text-3xl tracking-tight">Posts</h2>
       <p class="text-muted-foreground mb-6 mt-1">
         {hasPinnedPosts ? 'Pinned & recent' : 'Recent'}

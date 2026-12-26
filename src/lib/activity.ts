@@ -3,8 +3,8 @@ import { getAllPosts } from '~/lib/data'
 import albums from '~/data/albums.json'
 
 // 构建时统计每天的博客改动次数。每次保存文章、相册或改页面都会触发重新构建，所以数据自动更新。
-export const RANGE_START = '2026-12-19'
-export const RANGE_END = '2027-12-31'
+export const RANGE_START = '2026-12-21'
+export const RANGE_END = '2028-01-02'
 
 // 按北京时间取日期
 const toDay = (ms: number) => new Date(ms + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
