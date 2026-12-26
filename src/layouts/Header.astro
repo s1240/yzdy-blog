@@ -12,9 +12,9 @@ import logoDark from '~/assets/logo-dark.png'
 
 <HeaderGradient />
 <header class="relative z-40">
-  <div class="mx-auto global-layout-width flex items-center justify-between gap-1 px-4 py-3 sm:px-8 sm:py-4">
-    <!-- logo、导航、折叠按钮始终排在一行 -->
-    <div class="flex min-w-0 items-center gap-3 min-[375px]:gap-4 sm:gap-10">
+  <div class="header-row mx-auto global-layout-width flex items-center justify-between gap-1 px-4 py-3 sm:px-8 sm:py-4">
+    <!-- logo、导航、工具按钮在任何屏幕都排在一行 -->
+    <div class="header-left flex min-w-0 items-center">
       <a href="/" class="pointer-events-auto select-none shrink-0" transition:persist>
         <Image
           src={logo}
@@ -35,10 +35,10 @@ import logoDark from '~/assets/logo-dark.png'
           loading="eager"
         />
       </a>
-      <nav class="flex items-center whitespace-nowrap sm:gap-1">
+      <nav class="site-nav flex items-center whitespace-nowrap sm:gap-1">
         {
           HEADER_LINKS.map((link) => (
-            <HeaderLink href={link.url} background class="px-1.5 sm:px-4 max-[374px]:px-1 max-[374px]:text-xs">
+            <HeaderLink href={link.url} background class="px-1.5 sm:px-4 max-[374px]:px-1">
               {link.name}
             </HeaderLink>
           ))
@@ -47,30 +47,15 @@ import logoDark from '~/assets/logo-dark.png'
     </div>
     <div class="shrink-0" transition:persist="header-menu">
       <SearchSwitch />
-      <!-- 竖屏收进下拉菜单，横屏直接排在导航栏里 -->
-      <div id="header-menu" class="relative">
-        <button
-          type="button"
-          data-menu="toggle"
-          class="flex size-8 cursor-pointer items-center justify-center hover:text-primary landscape:hidden"
-          aria-label="更多"
-          aria-expanded="false"
-        >
-          <span class="icon-[material-symbols--more-vert] size-6"></span>
+      <div id="header-menu" class="menu-panel">
+        <button type="button" data-menu="search" class="menu-row" title="搜索" aria-label="搜索">
+          <span class="icon-[material-symbols--manage-search] size-5"></span>
         </button>
-        <div class="menu-panel">
-          <button type="button" data-menu="search" class="menu-row" title="搜索">
-            <span class="icon-[material-symbols--manage-search] size-5"></span>
-            <span class="menu-label">搜索</span>
-          </button>
-          <a href="/atom.xml" target="_blank" class="menu-row" title="订阅">
-            <span class="icon-[material-symbols--rss-feed] size-5"></span>
-            <span class="menu-label">订阅</span>
-          </a>
-          <div data-menu="theme" class="menu-row" title="切换主题">
-            <ThemeToggle client:load />
-            <span class="menu-label">主题</span>
-          </div>
+        <a href="/atom.xml" target="_blank" class="menu-row" title="订阅" aria-label="订阅">
+          <span class="icon-[material-symbols--rss-feed] size-5"></span>
+        </a>
+        <div data-menu="theme" class="menu-row" title="切换主题">
+          <ThemeToggle client:load />
         </div>
       </div>
     </div>
@@ -86,88 +71,63 @@ import logoDark from '~/assets/logo-dark.png'
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 
 <script>
-  // 折叠菜单：点按钮展开，点菜单项执行对应操作，点别处或换页后收起
-  function setMenu(open: boolean) {
-    const menu = document.querySelector<HTMLElement>('#header-menu')
-    menu?.toggleAttribute('data-open', open)
-    menu?.querySelector('[data-menu="toggle"]')?.setAttribute('aria-expanded', String(open))
-  }
-
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement
-    const menu = document.querySelector<HTMLElement>('#header-menu')
-    if (!menu) return
-
-    if (target.closest('[data-menu="toggle"]')) {
-      setMenu(!menu.hasAttribute('data-open'))
-      return
-    }
     if (target.closest('[data-menu="search"]')) {
-      setMenu(false)
       document.getElementById('search-switch')?.click()
       return
     }
-    // 点“主题”整行都能切换
+    // 点图标周围的空白也能切换主题
     const themeRow = target.closest('[data-menu="theme"]')
     if (themeRow && !target.closest('button')) themeRow.querySelector('button')?.click()
-
-    if (!menu.contains(target)) setMenu(false)
   })
-
-  document.addEventListener('astro:after-swap', () => setMenu(false))
 </script>
 
 <style>
-  .menu-panel {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 2.5rem;
-    width: 8rem;
-    padding-block: 0.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    background: hsl(var(--background));
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-    font-size: 0.875rem;
+  /* logo 与菜单之间的留白随屏宽增减 */
+  .header-left {
+    gap: 1rem;
+    gap: clamp(0.625rem, 4.5vw, 2.5rem);
   }
-  #header-menu[data-open] .menu-panel {
-    display: block;
+  .site-nav :global(a) {
+    font-size: 0.8125rem;
+    font-size: clamp(0.75rem, 3.3vw, 0.875rem);
+  }
+  .menu-panel {
+    display: flex;
+    align-items: center;
   }
   .menu-row {
     display: flex;
-    width: 100%;
     cursor: pointer;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.625rem 1rem;
+    justify-content: center;
+    padding: 0.375rem 0.125rem;
   }
   .menu-row:hover {
     color: hsl(var(--primary));
   }
-
-  @media (orientation: landscape) {
-    .menu-panel {
-      display: flex;
-      position: static;
-      width: auto;
-      padding: 0;
-      gap: 0.5rem;
-      align-items: center;
-      border: 0;
-      background: none;
-      box-shadow: none;
+  /* 特别窄的手机再收紧一点，保证仍是一行 */
+  @media (max-width: 359px) {
+    .header-row {
+      padding-inline: 0.75rem;
     }
-    #header-menu[data-open] .menu-panel {
-      display: flex;
+    .header-left {
+      gap: 0.5rem;
+    }
+    .site-nav :global(a) {
+      font-size: 0.6875rem;
     }
     .menu-row {
-      width: auto;
-      gap: 0;
-      padding: 0.25rem;
+      padding-inline: 0;
     }
-    .menu-label {
-      display: none;
+  }
+  @media (min-width: 640px) {
+    .menu-panel {
+      gap: 0.5rem;
+    }
+    .menu-row {
+      padding: 0.25rem;
     }
   }
 </style>
