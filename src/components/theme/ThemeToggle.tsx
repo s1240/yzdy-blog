@@ -1,6 +1,3 @@
-import { useEffect } from 'react'
-import { motion, useAnimation } from 'motion/react'
-import { useStore } from '@nanostores/react'
 import { themeStore, type Theme } from '~/stores/theme'
 
 declare global {
@@ -13,81 +10,22 @@ declare global {
   }
 }
 
-const iconVariants = {
-  visible: {
-    rotate: 0,
-    scale: 1,
-    opacity: 1,
-  },
-  hidden: {
-    scale: 0,
-    opacity: 0,
-    rotate: 180,
-  },
-}
-
+// 点一下就在浅色、深色之间切换。没点过时跟随系统；
+// 切回到和系统一致的颜色时，恢复为跟随系统。
 const ThemeToggle = () => {
-  const theme = useStore(themeStore)
-  const controlsSun = useAnimation()
-  const controlsMoon = useAnimation()
-  const controlsSystem = useAnimation()
-
-  useEffect(() => {
-    if (theme === 'system') {
-      controlsSun.start('hidden')
-      controlsSystem.start('visible')
-      controlsMoon.start('hidden')
-      return
-    }
-
-    controlsSun.start(theme === 'light' ? 'visible' : 'hidden')
-    controlsMoon.start(theme === 'dark' ? 'visible' : 'hidden')
-    controlsSystem.start('hidden')
-  }, [theme, controlsSun, controlsMoon, controlsSystem])
-
   const handleClick = () => {
-    const themeMap: Record<Theme, Theme> = {
-      light: 'dark',
-      dark: 'system',
-      system: 'light',
-    }
-    const nextTheme = themeMap[theme]
+    const toDark = !document.documentElement.classList.contains('dark')
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const next: Theme = toDark === systemDark ? 'system' : toDark ? 'dark' : 'light'
 
-    themeStore.set(nextTheme)
-    window.__theme?.setTheme(nextTheme)
+    themeStore.set(next)
+    window.__theme?.setTheme(next)
   }
 
   return (
-    <button onClick={handleClick} className="relative size-5 flex items-center justify-center cursor-pointer" aria-label="切换主题">
-      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.9 }} className="relative size-5 flex items-center justify-center">
-        <motion.div
-          className="absolute inset-0"
-          variants={iconVariants}
-          initial="hidden"
-          animate={controlsSun}
-          transition={{ duration: 0.2, ease: 'easeInOut' }}
-        >
-          <span className="icon-[tabler--sun-filled] size-5"></span>
-        </motion.div>
-        <motion.div
-          className="absolute inset-0"
-          variants={iconVariants}
-          initial="hidden"
-          animate={controlsSystem}
-          transition={{ duration: 0.2, ease: 'easeInOut' }}
-        >
-          <span className="icon-[tabler--device-desktop-question] size-5"></span>
-        </motion.div>
-        <motion.div
-          className="absolute inset-0"
-          variants={iconVariants}
-          initial="hidden"
-          animate={controlsMoon}
-          transition={{ duration: 0.2, ease: 'easeInOut' }}
-        >
-          <span className="icon-[tabler--moon-filled] size-5"></span>
-        </motion.div>
-      </motion.div>
+    <button onClick={handleClick} className="relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90" aria-label="切换深浅色">
+      <span className="icon-[tabler--sun-filled] size-5 dark:hidden"></span>
+      <span className="icon-[tabler--moon-filled] size-5 hidden dark:inline-block"></span>
     </button>
   )
 }
