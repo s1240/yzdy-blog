@@ -1,21 +1,24 @@
 ---
+// 透明底横幅：浅色、深色各一套，跟随网站主题（含“跟随系统”）自动切换
 import { getImage } from 'astro:assets'
-import banner from '~/assets/banner.jpg'
-import bannerMobile from '~/assets/banner-mobile.jpg'
+import banner from '~/assets/banner.png'
+import bannerDark from '~/assets/banner-dark.png'
+import bannerMobile from '~/assets/banner-mobile.png'
+import bannerMobileDark from '~/assets/banner-mobile-dark.png'
 
-const wide = await getImage({ src: banner, format: 'webp', quality: 90 })
-const mobile = await getImage({ src: bannerMobile, format: 'webp', quality: 90 })
-const { loading = 'eager' } = Astro.props
+const toWebp = (src: ImageMetadata) => getImage({ src, format: 'webp', quality: 90 })
+const variants = [
+  { className: 'block dark:hidden', wide: await toWebp(banner), mobile: await toWebp(bannerMobile) },
+  { className: 'hidden dark:block', wide: await toWebp(bannerDark), mobile: await toWebp(bannerMobileDark) },
+]
 ---
 
-<picture>
-  <source media="(max-width: 639px)" srcset={mobile.src} width="1280" height="784" />
-  <img
-    src={wide.src}
-    width="1600"
-    height="600"
-    alt="INA.隐雅博客：大隐隐于市，至雅雅于心"
-    loading={loading}
-    class="w-full h-auto rounded-xl shadow-lg dark:opacity-90"
-  />
-</picture>
+{
+  variants.map(({ className, wide, mobile }) => (
+    <picture class={className}>
+      <source media="(max-width: 639px)" srcset={mobile.src} width="1280" height="660" />
+      {/* lazy：当前主题隐藏的那一张不会下载 */}
+      <img src={wide.src} width="1600" height="600" alt="INA.隐雅博客：大隐隐于市，至雅雅于心" loading="lazy" class="w-full h-auto" />
+    </picture>
+  ))
+}

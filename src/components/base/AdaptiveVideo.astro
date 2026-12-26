@@ -5,16 +5,25 @@ interface Props {
   tall: string
   poster?: string
   posterTall?: string
+  // 深色主题下用的版本（可选）
+  wideDark?: string
+  tallDark?: string
+  posterDark?: string
+  posterTallDark?: string
 }
-const { wide, tall, poster, posterTall } = Astro.props
+const { wide, tall, poster, posterTall, wideDark, tallDark, posterDark, posterTallDark } = Astro.props
 ---
 
 <video
-  class="adaptive-video"
+  class:list={['adaptive-video', { themed: wideDark }]}
   data-wide={wide}
   data-tall={tall}
   data-poster-wide={poster}
   data-poster-tall={posterTall}
+  data-wide-dark={wideDark}
+  data-tall-dark={tallDark}
+  data-poster-wide-dark={posterDark}
+  data-poster-tall-dark={posterTallDark}
   autoplay
   muted
   loop
@@ -49,23 +58,37 @@ const { wide, tall, poster, posterTall } = Astro.props
   function setup() {
     const video = find()
     if (!video) return
-    const name = portrait.matches ? 'tall' : 'wide'
-    if (video.dataset.name === name) return
+    const data = video.dataset
+    const dark = document.documentElement.classList.contains('dark') && !!data.wideDark
+    const shape = portrait.matches ? 'tall' : 'wide'
+    const name = `${shape}${dark ? 'Dark' : ''}`
+    if (data.name === name) return
     const time = video.currentTime
-    video.dataset.name = name
+    const started = !!data.started
+    const paused = started && video.paused
+    data.name = name
     // 先按常见比例占位，读到视频尺寸后再按实际比例调整
-    video.style.setProperty('--ratio', name === 'tall' ? '0.8' : '1.7778')
+    video.style.setProperty('--ratio', shape === 'tall' ? '0.8' : '1.7778')
     video.onloadedmetadata = () =>
       video.videoHeight && video.style.setProperty('--ratio', `${video.videoWidth / video.videoHeight}`)
-    video.poster = (name === 'tall' ? video.dataset.posterTall : video.dataset.posterWide) ?? ''
-    // 旋转屏幕换版本时，从原来的进度接着播
-    video.src = `${video.dataset[name]}${time ? `#t=${time.toFixed(1)}` : ''}`
-    delete video.dataset.started
+    const poster = shape === 'tall' ? 'posterTall' : 'posterWide'
+    video.poster = data[dark ? `${poster}Dark` : poster] ?? ''
+    // 旋转屏幕或切换主题时，从原来的进度接着播
+    video.autoplay = !paused
+    video.src = `${data[name]}${time ? `#t=${time.toFixed(1)}` : ''}`
     onVisible.disconnect()
     onVisible.observe(video)
-    tryPlay()
+    if (!started) return tryPlay()
+    // 已经播放过：保留访客的暂停和声音选择
+    if (!paused)
+      video.play().catch(() => {
+        video.muted = true
+        video.play().catch(() => {})
+      })
   }
 
+  // 主题切换（手动或跟随系统）时换成对应版本
+  new MutationObserver(setup).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   portrait.addEventListener('change', setup)
   document.addEventListener('astro:page-load', setup)
   setup()
@@ -82,6 +105,11 @@ const { wide, tall, poster, posterTall } = Astro.props
     margin-inline: auto;
     border-radius: 16px;
     background: #f7f2e8;
+  }
+  /* 有浅色、深色两版的视频：底色与页面一致，不加圆角，看起来直接长在页面上 */
+  .adaptive-video.themed {
+    border-radius: 0;
+    background: hsl(var(--background));
   }
   .adaptive-video:fullscreen {
     width: 100%;
