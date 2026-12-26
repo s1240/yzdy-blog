@@ -18,6 +18,7 @@
   /* 颜色系统 */
   --color-border: hsl(var(--border));
   --color-line: hsl(var(--line));
+  --color-line-v: hsl(var(--line-v));
   --color-ring: hsl(var(--ring));
   --color-gold: hsl(var(--gold));
   --color-background: hsl(var(--background));
@@ -100,6 +101,7 @@
     --border: 220 20% 90%;
     /* 页面框架的横线、竖线：要在手机上看得见 */
     --line: 38 18% 78%;
+    --line-v: 38 16% 62%;
     --ring: 37 55% 47%;
 
     /* 标签系统 */
@@ -143,6 +145,7 @@
     --muted-foreground: 240 5% 64.9%;
     --border: 240 3.7% 15.9%;
     --line: 38 9% 30%;
+    --line-v: 38 12% 44%;
     --ring: 39 62% 60%;
     --tag-bg: 240 20% 13%;
     --tag-bg-hover: 240 20% 25%;

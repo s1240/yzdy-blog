@@ -68,26 +68,6 @@ const posts = defineCollection({
       })),
 })
 
-const projects = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/projects',
-  }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      description: z.string(),
-      githubUrl: z.string(),
-      website: z.string(),
-      type: z.string(),
-      icon: z.union([image(), z.string()]).optional(),
-      imageClass: z.string().optional(),
-      star: z.number(),
-      fork: z.number(),
-      draft: z.boolean().default(false),
-    }),
-})
-
 const slides = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
@@ -101,4 +81,4 @@ const slides = defineCollection({
   }),
 })
 
-export const collections = { posts, projects, slides }
+export const collections = { posts, slides }

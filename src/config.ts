@@ -5,7 +5,6 @@ import type {
   Link,
   PhotosConfig,
   PostConfig,
-  ProjectConfig,
   Site,
   SkillsShowcaseConfig,
   SocialLink,
@@ -20,7 +19,7 @@ export const SITE: Site = {
   website: 'https://blog.186023.xyz',
   lang: 'zh-CN',
   base: '/',
-  author: 'renke',
+  author: 'DingYin',
   ogImage: '/og-image.webp',
   transition: false,
   themeAnimation: true,
@@ -146,9 +145,9 @@ export const GITHUB_CONFIG: GithubConfig = {
 //--- Posts Page Config ---
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
-  description: 'Posts by renke',
+  description: 'Posts by DingYin',
   introduce: 'Mountain walks, life in Chongqing, digital tinkering and everyday essays.',
-  author: 'renke',
+  author: 'DingYin',
   homePageConfig: {
     size: 5,
     type: 'time-line',
@@ -185,12 +184,6 @@ export const TAGS_CONFIG: TagsConfig = {
   title: 'Tags',
   description: 'All tags of Posts',
   introduce: 'Browse all posts grouped by topics, tech stacks, and tags.',
-}
-
-export const PROJECTS_CONFIG: ProjectConfig = {
-  title: 'Projects',
-  description: 'The examples of my projects.',
-  introduce: 'Building things with AI, code, and curiosity.',
 }
 
 export const PHOTOS_CONFIG: PhotosConfig = {

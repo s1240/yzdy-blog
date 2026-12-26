@@ -26,7 +26,6 @@ pnpm preview    # 本地预览生产构建
 - `src/` 源码目录
   - `content/` 内容集合（Content Collections）
     - `posts/` 文章目录，支持 `md`/`mdx`，每篇一个文件夹，资源放在 `assets/`
-    - `projects/` 项目展示数据（MD/MDX）
   - `pages/` 路由页面
     - `index.astro` 首页；`posts/[...page].astro` 列表分页；`posts/[...id].astro` 文章详情
     - `tags/` 标签页；`photos/` 摄影页；`rss.xml.js` 与 `atom.xml.js` 订阅源
@@ -83,7 +82,7 @@ Frontmatter 字段在 `src/content.config.ts` 中定义与校验，发布时会�
 - `POSTS_CONFIG` 文章列表/详情的展示样式与分页、文案
 - `COMMENT_CONFIG` 评论系统（默认关闭）。若启用 `Gitalk`，需在环境变量中配置：
   - `PUBLIC_GITHUB_CLIENT_ID`、`PUBLIC_GITHUB_CLIENT_SECRET`
-- `TAGS_CONFIG`、`PROJECTS_CONFIG`、`PHOTOS_CONFIG` 各页面文案与介绍
+- `TAGS_CONFIG`、`PHOTOS_CONFIG` 各页面文案与介绍
 - `ANALYTICS_CONFIG` 统计（`busuanzi`、`umami` 可选）
 
 配置入口：`src/config.ts`
