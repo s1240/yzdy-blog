@@ -22,8 +22,6 @@ const hasPinnedPosts = pinnedPosts.length > 0
 // 置顶文章排在最前，剩下的位置按时间补最新文章
 const recentPosts = (await getNumPosts(size + pinnedPosts.length)).filter((post) => !post.data.pinned)
 showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts.length))
-// 首页简介短句
-const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹', '回望经历', '安放内心']
 ---
 
 <Layout title="space" description={SITE.description}>
@@ -31,32 +29,10 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
     <!-- 上下布局：横幅在上，文字在下 -->
     <div class="relative pt-9 pb-7 px-6 sm:px-8 flex flex-col gap-3">
       <Banner />
-      <!-- 简介：文字与横幅同宽；竖屏每行三句，横屏一行六句，字号随宽度缩放 -->
-      <div class="intro-lines">
-        <h1 class="sr-only">INA.隐雅博客</h1>
-        {
-          [
-            { size: 3, visible: 'intro-tall' },
-            { size: 6, visible: 'intro-wide' },
-          ].map(({ size, visible }) => (
-            <div class={visible}>
-              {Array.from({ length: phrases.length / size }, (_, row) => (
-                <p class="intro-row">
-                  {phrases.slice(row * size, (row + 1) * size).map((phrase, i) => (
-                    <>
-                      {i > 0 && (
-                        <span class="intro-bar" aria-hidden="true" />
-                      )}
-                      <span>{phrase}</span>
-                    </>
-                  ))}
-                </p>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-
+      <h1 class="sr-only">INA.隐雅博客</h1>
+      <p class="text-left text-base sm:text-lg tracking-wider text-foreground/85">
+        大隐隐于市，至雅雅于心
+      </p>
     </div>
     {
       ENABLED && (
@@ -106,45 +82,3 @@ const phrases = ['记录生活', '收藏时光', '沉淀思想', '留下足迹',
     </div>
   </div>
 </Layout>
-
-<style>
-  .intro-lines {
-    container-type: inline-size;
-  }
-  .intro-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    white-space: nowrap;
-    line-height: 2.4;
-    color: hsl(var(--foreground) / 0.85);
-    font-weight: 400;
-  }
-  /* 短句之间的细竖线 */
-  .intro-bar {
-    width: 1px;
-    height: 1em;
-    background: hsl(var(--gold));
-  }
-  .intro-wide {
-    display: none;
-  }
-  .intro-tall .intro-row {
-    font-size: 1rem;
-    font-size: min(4.6cqw, 1.25rem);
-    letter-spacing: 0.04em;
-  }
-  .intro-wide .intro-row {
-    font-size: 0.875rem;
-    font-size: min(2.2cqw, 1rem);
-    letter-spacing: 0.04em;
-  }
-  @media (orientation: landscape) {
-    .intro-tall {
-      display: none;
-    }
-    .intro-wide {
-      display: block;
-    }
-  }
-</style>
