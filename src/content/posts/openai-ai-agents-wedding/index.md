@@ -5,9 +5,7 @@ pubDate: 2026-12-27T15:00
 tags:
   - "AI Tech"
   - "博客"
-cover: ../../../assets/uploads/cover-ai-helper.jpg
 draft: false
-recommend: true
 ---
 
 前两天刷到 Harry 哈利（科技浪）的一条视频，直接被里面的画面震住了——白鹤展翅，两个古装身影手牵手飞过山水。视频标题写着「AI agent 自己办婚礼的事件细节」。点进去一看，原来是真事。
