@@ -30,7 +30,7 @@ const pageOfAlbum = Object.fromEntries(
 <Layout {title} {description} disableViewTransition>
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
     <PageTitle {title} {introduce}>
-      <span class="whitespace-nowrap"> · <span data-days-since={START}>{days}</span> days</span>
+      <span class="whitespace-nowrap"> (<span data-days-since={START}>{days}</span> days)</span>
     </PageTitle>
     <script is:inline>
       ;(function () {
