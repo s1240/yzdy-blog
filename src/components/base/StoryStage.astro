@@ -7,16 +7,27 @@ const windows = [0, 1, 2, 3, 4]
 
 <div class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
   <svg viewBox="0 0 360 150" class="block w-full h-auto cursor-pointer" role="img"
-    aria-label="动画：一男一女在小红书认识聊天，一个月后在重庆观音桥见面、吃饭、看电影，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
+    aria-label="动画：爱电脑网络的他和爱养花的她在小红书认识聊天，一个月后在重庆观音桥见面、吃饭、看电影，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
     <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle">
       <text data-caption x="180" y="14" letter-spacing="1.5" opacity="0.6"></text>
     </g>
 
     <g data-fade>
       <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- 0 小红书认识 -->
-        <g data-scene="0" opacity="0.45">
-          <path d="M120 70 Q180 34 240 70" stroke-dasharray="2 6"></path>
+        <!-- 0 小红书认识：他爱电脑网络，她爱养花绿植 -->
+        <g data-scene="0">
+          <g opacity="0.55">
+            <path d="M6 128h34M10 128v22M36 128v22M13 126V110h22v16zM9 127h30"></path>
+            <path d="M18 101q6-6 12 0M14 96q10-10 20 0M24 105h.1"></path>
+            <path d="M18 116l-3 3 3 3M30 116l3 3-3 3M26 115l-4 9"></path>
+            <path d="M312 150l-2-14h16l-2 14zM318 136v-20M318 126q-10-2-10-10q10 0 10 10M318 120q10-2 10-10q-10 0-10 10"></path>
+            <circle cx="318" cy="112" r="3"></circle><circle cx="318" cy="105" r="3.5"></circle><circle cx="311" cy="110" r="3.5"></circle><circle cx="325" cy="110" r="3.5"></circle>
+            <path d="M334 150l-2-18h20l-2 18zM342 132q-2-22-12-28M342 132q0-26 6-36M342 132q4-16 14-20"></path>
+          </g>
+          <path d="M120 70L150 48L182 56L214 44L240 70" stroke-dasharray="2 5" opacity="0.4"></path>
+          <g fill="currentColor" stroke="none" opacity="0.45">
+            <circle cx="120" cy="70" r="2.5"></circle><circle cx="150" cy="48" r="2.5"></circle><circle cx="182" cy="56" r="2.5"></circle><circle cx="214" cy="44" r="2.5"></circle><circle cx="240" cy="70" r="2.5"></circle>
+          </g>
         </g>
 
         <!-- 1 观音桥见面 -->
@@ -31,7 +42,10 @@ const windows = [0, 1, 2, 3, 4]
         <g data-scene="2">
           <g opacity="0.45"><path d="M180 24v18M164 54q16-24 32 0z"></path></g>
           <path d="M142 118h76M180 118v32M166 150h28" stroke-width="2"></path>
-          <path d="M162 107h36l-4 11h-28z"></path>
+          <path d="M166 107h28l-4 11h-20z"></path>
+          <path d="M153 118v-10h6v10M156 108v-10M156 100q-5-1-5-5q5 0 5 5"></path>
+          <circle cx="156" cy="95" r="3.5"></circle>
+          <path d="M204 118v-12h4v12M206 106q-3-4 0-8q3 4 0 8"></path>
           <path data-steam d="M172 101q-5-7 0-13M181 101q5-8 0-15M190 101q-5-7 0-13" opacity="0.5"></path>
           <path d="M118 128h26M118 128v22M118 128V100M242 128h-26M242 128v22M242 128V100" opacity="0.6"></path>
         </g>
@@ -47,38 +61,56 @@ const windows = [0, 1, 2, 3, 4]
           <path d="M70 100v30h30M128 100v30h30M84 130v20M142 130v20" stroke-width="3" opacity="0.45"></path>
         </g>
 
-        <!-- 4 平顶山公园 -->
-        <g data-scene="4" opacity="0.45">
-          <path d="M0 132Q50 96 96 112Q112 66 150 62h70Q250 68 268 110Q312 92 360 126"></path>
-          {trees.map((x, i) => <path d={`M${x} 150v-26M${x - 12} ${124 - i % 2 * 4}q0-22 12-30q12 8 12 30z`} />)}
-          <circle cx="316" cy="42" r="11"></circle>
-        </g>
-
-        <!-- 5 半山崖线 -->
-        <g data-scene="5" opacity="0.45">
-          <path d="M0 28q26 10 30 34q22 8 18 34q20 12 12 54"></path>
-          <path d="M60 122H360M60 134H360"></path>
-          <path d="M70 122v28M100 122v28M130 122v28M160 122v28M190 122v28M220 122v28M250 122v28M280 122v28M310 122v28M340 122v28" opacity="0.6"></path>
-          <path d="M184 92V70h12v22M200 92V54h10v38M214 92V76h16v16M236 92V44h9v48M250 92V66h14v26M270 92V58h11v34M288 92V78h18v14M312 92V62h12v30M176 92h184"></path>
-          <path d="M180 101q12-5 24 0t24 0t24 0t24 0t24 0t24 0t24 0" opacity="0.6"></path>
-        </g>
-
-        <!-- 6 华岩寺祈福 -->
-        <g data-scene="6">
-          <g opacity="0.45">
-            <path d="M206 66q14-2 22-14q30 4 62 0q8 12 22 14q-10 4-20 3h-66q-10 1-20-3zM234 52l8-12h34l8 12M259 40v-9"></path>
-            <path d="M232 69v81M250 69v81M268 69v81M286 69v81M250 104h18"></path>
-            <text x="259" y="87" fill="currentColor" stroke="none" font-size="9" text-anchor="middle" letter-spacing="1">华岩寺</text>
+        <!-- 4 平顶山公园：江面、大桥、货船、区界路牌、树荫步道 -->
+        <g data-scene="4">
+          <g opacity="0.36">
+            <path d="M0 104h360M0 112h360" opacity="0.5"></path>
+            <path d="M84 104V88h8v16M96 104V80h9v24M110 104V92h12v12M262 104V84h9v20M276 104V74h8v30M290 104V90h14v14"></path>
+            <path d="M158 112V44M164 112V44M158 52h6M230 112V44M236 112V44M230 52h6M108 96H300"></path>
+            <path d="M161 46L122 96M161 46L196 96M233 46L198 96M233 46L272 96" opacity="0.6"></path>
           </g>
-          <path d="M168 134h32l-5 12h-22zM172 146l-3 4M196 146l3 4"></path>
-          <path d="M178 134v-20M184 134v-24M190 134v-20" opacity="0.7"></path>
-          <path data-smoke d="M178 108q-6-8 0-16t0-16M190 108q6-8 0-16t0-16" opacity="0.45"></path>
+          <g data-boat opacity="0.4"><path d="M0 122h34l-6 7H5zM8 122v-5h10v5"></path></g>
+          <g opacity="0.55">
+            <path d="M40 150V66M20 74h40M20 86h40M40 74v12"></path>
+            <g fill="currentColor" stroke="none" font-size="8" text-anchor="middle"><text x="29" y="83">沙坪坝</text><text x="51" y="83">渝中</text></g>
+            <path d="M342 150q-4-50 4-92M346 92q-18-6-26-20M346 76q-6-22-26-28"></path>
+            <path d="M300 48q14-30 40-24q22-6 20 20v26q-22 10-30-6q-20 8-30-16zM0 24q22-4 34 14q-10 16-34 8"></path>
+          </g>
         </g>
 
-        <!-- 7 走到一起 -->
-        <g data-scene="7" opacity="0.35">
-          <circle cx="180" cy="92" r="46"></circle>
-          <path d="M20 150q6-12 2-20M22 134q-8-2-10-9q9-1 10 9M340 150q-6-12-2-20M338 134q8-2 10-9q-9-1-10 9"></path>
+        <!-- 5 半山崖线：Y 形桥墩上的弯弯栈道，远处高楼 -->
+        <g data-scene="5">
+          <g opacity="0.28">
+            <path d="M232 110V66h10v44M248 110V26l5-10l5 10v84M264 110V74h12v36M280 110V58h9v52M295 110V80h14v30M314 110V68h10v42M330 110V86h16v24"></path>
+          </g>
+          <g opacity="0.55">
+            <path d="M0 22q30-12 54 4q18 2 20 18q-20 12-34 0q-16 14-40 4"></path>
+            <path d="M0 120Q90 108 180 116T360 108M0 126Q90 114 180 122T360 114"></path>
+            <path d="M0 102Q90 90 180 98T360 90" opacity="0.7"></path>
+            <path d="M20 100v18M50 97v18M80 96v18M110 96v19M140 97v19M170 98v19M200 99v20M230 99v20M260 97v19M290 94v19M320 92v19M350 91v19" opacity="0.6"></path>
+            <path d="M48 150v-18l-12-12M48 132l12-13M164 150v-16l-12-12M164 134l12-11M284 150v-18l-12-12M284 132l12-14" stroke-width="2.5"></path>
+          </g>
+        </g>
+
+        <!-- 6 华岩寺：宝塔、红墙三拱山门、匾额 -->
+        <g data-scene="6">
+          <g opacity="0.4">
+            <path d="M14 150V62M46 150V62M8 132h44l-6-6H14zM10 114h40l-6-6H16zM12 96h36l-6-6H18zM14 78h32l-6-6H20zM16 62h28L30 46zM30 46V34"></path>
+            <path d="M188 58q18-4 26-18q40 6 86 0q8 14 26 18q-12 5-24 2h-90q-12 3-24-2zM196 88q10-2 16-10h90q6 8 16 10q-10 5-20 3h-82q-10 2-20-3z"></path>
+            <path d="M212 60v18M302 60v18M208 91v59M306 91v59M214 150v-28q14-20 28 0v28M245 150v-36q12-20 24 0v36M272 150v-28q14-20 28 0v28"></path>
+            <path d="M234 62h46v15h-46z"></path>
+            <text x="257" y="73.5" fill="currentColor" stroke="none" font-size="10" text-anchor="middle" letter-spacing="2">華巖寺</text>
+          </g>
+          <path d="M140 134h32l-5 12h-22zM144 146l-3 4M168 146l3 4"></path>
+          <path d="M150 134v-20M156 134v-24M162 134v-20" opacity="0.7"></path>
+          <path data-smoke d="M150 108q-6-8 0-16t0-16M162 108q6-8 0-16t0-16" opacity="0.35"></path>
+        </g>
+
+        <!-- 7 走到一起：一对天鹅（相册里那一对） -->
+        <g data-scene="7" opacity="0.45">
+          <circle cx="180" cy="92" r="48" opacity="0.6"></circle>
+          <path d="M18 138q8 10 26 8q14-2 12-12q-8 2-14-2q10-10 8-20q-2-10-12-8l-6 4M36 112q8 0 4 8q-8 8-12 16q-6-2-10 2M102 138q-8 10-26 8q-14-2-12-12q8 2 14-2q-10-10-8-20q2-10 12-8l6 4M84 112q-8 0-4 8q8 8 12 16q6-2 10 2"></path>
+          <path d="M8 150q10-4 20 0t20 0t20 0t20 0t20 0" opacity="0.6"></path>
         </g>
       </g>
 
@@ -92,9 +124,9 @@ const windows = [0, 1, 2, 3, 4]
   const NS = 'http://www.w3.org/2000/svg'
   const CAPTIONS = [
     '小红书 · 认识你', '一个月后 · 重庆观音桥', '一起吃饭', '一起看电影',
-    '徒步 · 平顶山公园', '徒步 · 半山崖线', '华岩寺 · 许愿祈福', '走到一起',
+    '徒步 · 平顶山公园', '徒步 · 半山崖线', '华岩寺 · 许愿祈福', '走到一起 · 花开有你',
   ]
-  const LENGTHS = [9, 5, 4.5, 4.5, 5.5, 5.5, 5.5, 7]
+  const LENGTHS = [10, 6, 5, 5, 6, 6, 6.5, 8]
   const TOTAL = LENGTHS.reduce((a, b) => a + b, 0)
 
   function el(parent: Element, name: string, attrs: Record<string, string | number>) {
@@ -178,8 +210,8 @@ const windows = [0, 1, 2, 3, 4]
       head.setAttribute('cy', String(headY))
       const X = headX, Y = headY
       hair.setAttribute('d', female
-        ? 'M' + (X + 6) + ' ' + (Y - 4) + 'C' + (X + 2) + ' ' + (Y - 11) + ' ' + (X - 10) + ' ' + (Y - 10) + ' ' + (X - 9) + ' ' + Y +
-          'Q' + (X - 9) + ' ' + (Y + 9) + ' ' + (X - 13) + ' ' + (Y + 15) + 'Q' + (X - 3) + ' ' + (Y + 15) + ' ' + (X - 2) + ' ' + (Y + 4) + 'Z'
+        ? 'M' + (X + 7.5) + ' ' + (Y - 2) + 'C' + (X + 5) + ' ' + (Y - 12) + ' ' + (X - 11) + ' ' + (Y - 12) + ' ' + (X - 9.5) + ' ' + Y +
+          'Q' + (X - 11) + ' ' + (Y + 7) + ' ' + (X - 6) + ' ' + (Y + 8.5) + 'Q' + (X - 1) + ' ' + (Y + 8) + ' ' + (X - 3) + ' ' + (Y + 1) + 'Z'
         : 'M' + (X - 7.4) + ' ' + (Y + 1) + 'C' + (X - 10) + ' ' + (Y - 9) + ' ' + (X - 1) + ' ' + (Y - 12) + ' ' + (X + 5) + ' ' + (Y - 8.5) +
           'Q' + (X + 9) + ' ' + (Y - 7) + ' ' + (X + 7) + ' ' + (Y - 2) + 'Z')
       phone.setAttribute('display', p.phone ? 'inline' : 'none')
@@ -195,11 +227,33 @@ const windows = [0, 1, 2, 3, 4]
     })
   }
 
+  function flower(parent: Element, x: number, y: number, s: number, o: number) {
+    if (o <= 0 || s <= 0) return
+    const g = el(parent, 'g', { fill: 'currentColor', opacity: o.toFixed(2), transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')' })
+    el(g, 'path', { d: 'M0 2v10M0 9q-5 0-6-4q5 0 6 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 })
+    for (let n = 0; n < 5; n++) {
+      const a = (n / 5) * Math.PI * 2
+      el(g, 'circle', { cx: (Math.sin(a) * 3.4).toFixed(1), cy: (-Math.cos(a) * 3.4).toFixed(1), r: 2.4 })
+    }
+  }
+
+  function petals(parent: Element, t: number, count: number) {
+    for (let n = 0; n < count; n++) {
+      const u = (t / 4.5 + n * 0.37) % 1
+      const x = 24 + ((n * 83) % 312) + Math.sin(u * 7 + n) * 9
+      const y = 22 + u * 122
+      el(parent, 'ellipse', {
+        cx: x.toFixed(1), cy: y.toFixed(1), rx: 3, ry: 1.5, fill: 'currentColor', opacity: (Math.sin(u * Math.PI) * 0.4).toFixed(2),
+        transform: 'rotate(' + Math.round(u * 320 + n * 40) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')',
+      })
+    }
+  }
+
   function bubble(parent: Element, text: string, x: number, y: number, k: number) {
     if (k <= 0) return
     const w = text.length * 10 + 16
     const g = el(parent, 'g', { opacity: ease(k).toFixed(2), transform: 'translate(' + x + ' ' + (y + (1 - ease(k)) * 6).toFixed(1) + ')' })
-    el(g, 'rect', { x: -w / 2, y: -12, width: w, height: 18, rx: 9, fill: 'none', stroke: 'currentColor', 'stroke-width': 1, opacity: 0.55 })
+    el(g, 'rect', { x: -w / 2, y: -12, width: w, height: 18, rx: 9, class: 'fill-background', stroke: 'currentColor', 'stroke-width': 1, 'stroke-opacity': 0.55 })
     const t = el(g, 'text', { x: 0, y: 1, 'text-anchor': 'middle', 'font-size': 10, fill: 'currentColor' })
     t.textContent = text
   }
@@ -220,6 +274,7 @@ const windows = [0, 1, 2, 3, 4]
     const steam = svg.querySelector('[data-steam]') as SVGElement
     const smoke = svg.querySelector('[data-smoke]') as SVGElement
     const film = svg.querySelector('[data-film]') as SVGElement
+    const boat = svg.querySelector('[data-boat]') as SVGElement
     const him = person(people, false)
     const her = person(people, true)
     const shown = scenes.map((g) => g.getAttribute('opacity') || '1')
@@ -242,58 +297,73 @@ const windows = [0, 1, 2, 3, 4]
 
       if (i === 0) {
         const typing = Math.sin(t * 7) * 0.8
-        him({ x: 46, dir: 1, phone: true, front: [13, 5 + typing], back: [9, 10] })
-        her({ x: 314, dir: -1, phone: true, front: [13, 5 - typing], back: [9, 10] })
+        him({ x: 60, dir: 1, phone: true, front: [13, 5 + typing], back: [9, 10] })
+        her({ x: 294, dir: -1, phone: true, front: [13, 5 - typing], back: [9, 10] })
         const talk: [string, number, number, number][] = [
-          ['看到你的笔记啦', 92, 40, 0.8], ['你好呀～', 280, 52, 2], ['聊聊我的工作', 100, 64, 3.3],
-          ['说说我的生活', 260, 76, 4.6], ['很聊得来', 110, 88, 5.9], ['见一面吧？', 250, 100, 7],
+          ['看到你种的花啦', 88, 34, 0.7], ['你好呀～', 280, 38, 1.9], ['我爱电脑和网络', 100, 54, 3.2],
+          ['我爱养花和绿植', 262, 58, 4.6], ['帮你连上全世界', 124, 74, 6], ['送你一整个春天', 232, 78, 7.4],
         ]
         talk.forEach((m) => bubble(extra, m[0], m[1], m[2], (t - m[3]) / 0.35))
-        const q = (t / 2.4) % 1
-        heart(extra, mix(90, 270, q), 116 - Math.sin(q * Math.PI) * 16, 0.8, Math.sin(q * Math.PI) * 0.8)
+        const q = (t / 2.6) % 1
+        heart(extra, mix(120, 240, q), 66 - Math.sin(q * Math.PI) * 20, 0.8, Math.sin(q * Math.PI) * 0.9)
       } else if (i === 1) {
+        // 他带着一枝花来见她
         const q = ease(t / 2.6)
         const moving = t < 2.6
-        const wave = !moving ? [11, -8 + Math.sin(t * 9) * 3] : undefined
-        him({ x: mix(30, 158, q), dir: 1, walk: moving ? q * 19 : null, front: wave })
-        her({ x: mix(330, 202, q), dir: -1, walk: moving ? q * 19 : null, front: wave })
-        if (!moving) heart(extra, 180, 84 - (t - 2.6) * 4, 1, ease((t - 2.6) / 0.6))
+        const give = ease((t - 2.8) / 0.8)
+        him({ x: mix(30, 160, q), dir: 1, walk: moving ? q * 19 : null, front: [mix(6, 16, give), mix(10, 6, give)] })
+        her({ x: mix(330, 200, q), dir: -1, walk: moving ? q * 19 : null, front: give > 0 ? [mix(3, 15, give), mix(19, 8, give)] : undefined })
+        flower(extra, mix(mix(30, 160, q) + 7, 181, give), mix(106, 103, give), 1.1, 1)
+        if (t > 3.6) heart(extra, 180, 84 - (t - 3.6) * 4, 1, ease((t - 3.6) / 0.6))
+        petals(extra, t, 9)
       } else if (i === 2) {
         const bite = (p: number) => { const u = ease(Math.sin(t * 2.6 + p) * 1.4); return [mix(17, 6, u), mix(10, -3, u)] }
         him({ x: 132, dir: 1, sit: true, front: bite(0), back: [15, 14] })
         her({ x: 228, dir: -1, sit: true, front: bite(2.4), back: [15, 14] })
         steam.setAttribute('transform', 'translate(0 ' + (-(t % 1.5) * 3).toFixed(1) + ')')
-        if (t > 2) heart(extra, 180, 70 - (t - 2) * 4, 0.8, ease((t - 2) / 0.6))
+        if (t > 2) heart(extra, 180, 72 - (t - 2) * 3, 0.8, ease((t - 2) / 0.6))
       } else if (i === 3) {
         const close = ease((t - 1.6) / 1)
         him({ x: 84, dir: 1, sit: true, front: [mix(12, 17, close), mix(15, 11, close)] })
         her({ x: 142 - close * 16, dir: 1, sit: true, lean: -close * 5 })
         film.setAttribute('transform', 'translate(' + (Math.sin(t * 1.3) * 3).toFixed(1) + ' 0)')
-        if (t > 2.4) heart(extra, 110, 64 - (t - 2.4) * 4, 0.9, ease((t - 2.4) / 0.6))
+        if (t > 2.4) {
+          heart(extra, 110, 64 - (t - 2.4) * 4, 0.9, ease((t - 2.4) / 0.6))
+          heart(extra, 290, 70, 2.6, ease((t - 2.4) / 0.6) * 0.7)
+        }
       } else if (i === 4) {
-        const x = mix(60, 244, k)
-        him({ x: x + 34, dir: 1, walk: t * 6, back: [-10, 14] })
-        her({ x: x, dir: 1, walk: t * 6 + 1.2 })
-        const b = [x + 62 + Math.sin(t * 3) * 6, 70 + Math.sin(t * 5) * 5]
-        const w = 2 + Math.abs(Math.sin(t * 12)) * 4
-        el(extra, 'path', { d: 'M' + b[0] + ' ' + b[1] + 'l-' + w + ' -5v10zl' + w + ' -5v10z', fill: 'currentColor', opacity: 0.6 })
+        // 牵手走在江边
+        const x = mix(78, 232, k)
+        him({ x: x + 30, dir: 1, walk: t * 6, back: [-15, 13] })
+        her({ x: x, dir: 1, walk: t * 6, front: [15, 13] })
+        boat.setAttribute('transform', 'translate(' + mix(70, 250, k).toFixed(1) + ' -12)')
+        heart(extra, x + 15, 74 - Math.sin(t * 3) * 2, 0.7, ease((t - 1) / 0.6))
+        petals(extra, t, 6)
       } else if (i === 5) {
-        const stop = 3.2
+        // 她捧着花，他用手机把她拍下来
+        const stop = 2.4
         const moving = t < stop
-        const x = mix(96, 196, ease(t / stop))
-        // 走在栈道上，停下来指着江对岸
-        him({ x: x + 38, y: 122, dir: 1, walk: moving ? t * 6 : null, front: moving ? undefined : [17, -4] })
-        her({ x: x, y: 122, dir: 1, walk: moving ? t * 6 + 1.2 : null })
-        if (!moving) heart(extra, x + 16, 52 - (t - stop) * 3, 0.8, ease((t - stop) / 0.6))
+        const q = ease(t / stop)
+        const hx = mix(60, 138, q), fx = mix(96, 212, q)
+        him({ x: fx, y: 121, dir: moving ? 1 : -1, walk: moving ? t * 6 : null, phone: !moving, front: moving ? undefined : [14, -3], back: moving ? undefined : [11, 0] })
+        her({ x: hx, y: 121, dir: 1, walk: moving ? t * 6 + 1.2 : null, front: [10, 8] })
+        flower(extra, hx + 11, 79, 1, 1)
+        if (t > 3.2 && t < 3.55) el(extra, 'path', { d: 'M196 76l-9-7M198 71l-3-11M204 72l5-10', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round' })
+        if (t > 3.6) {
+          bubble(extra, '你比风景好看', 190, 44, (t - 3.6) / 0.4)
+          heart(extra, hx - 14, 58 - (t - 3.6) * 3, 0.8, ease((t - 3.6) / 0.6))
+        }
       } else if (i === 6) {
         const pray = ease((t - 0.6) / 0.8)
-        const bow = ease((t - 2) / 0.6) * ease((4.2 - t) / 0.6)
+        const bow = ease((t - 2) / 0.6) * ease((4.4 - t) / 0.6)
         const hands = [mix(3, 11, pray), mix(19, 3, pray)]
         const back = [mix(-3, 10, pray), mix(19, 4, pray)]
-        him({ x: 136, dir: 1, front: hands, back: back, lean: bow * 6 })
-        her({ x: 96, dir: 1, front: hands, back: back, lean: bow * 6 })
+        him({ x: 116, dir: 1, front: hands, back: back, lean: bow * 6 })
+        her({ x: 82, dir: 1, front: hands, back: back, lean: bow * 6 })
         smoke.setAttribute('transform', 'translate(' + (Math.sin(t * 2) * 2).toFixed(1) + ' 0)')
-        if (t > 1.6) bubble(extra, '愿岁岁平安', 116, 48, (t - 1.6) / 0.5)
+        if (t > 1.6) bubble(extra, '愿她四季花开', 130, 40, (t - 1.6) / 0.5)
+        if (t > 3) bubble(extra, '愿他岁岁平安', 104, 64, (t - 3) / 0.5)
+        petals(extra, t, 7)
       } else {
         const q = ease(t / 3)
         const moving = t < 3
@@ -301,12 +371,19 @@ const windows = [0, 1, 2, 3, 4]
         const hand = ease((t - 1.8) / 1.2)
         him({ x: 180 - gap, dir: 1, walk: moving ? t * 5 : null, front: [mix(3, 12, hand), mix(19, 16, hand)] })
         her({ x: 180 + gap, dir: -1, walk: moving ? t * 5 + 1.2 : null, front: [mix(3, 12, hand), mix(19, 16, hand)] })
+        // 脚边的花一朵朵开出来
+        ;[238, 256, 276, 298, 320, 342].forEach((x, n) => {
+          const g = ease((t - 0.8 - n * 0.45) / 0.8)
+          flower(extra, x, 150 - (12 + (n % 3) * 7) * g, g * (1 + (n % 2) * 0.3), g * 0.85)
+        })
+        petals(extra, t, 12)
         if (t > 3) {
           heart(extra, 180, 66 - Math.sin((t - 3) * 2.4) * 2, 2, ease((t - 3) / 0.6))
           for (let n = 0; n < 4; n++) {
             const u = ((t - 3) / 2.6 + n / 4) % 1
             heart(extra, 138 + n * 28 + Math.sin(u * 6 + n) * 5, 104 - u * 72, 0.6, Math.sin(u * Math.PI) * 0.55)
           }
+          heart(extra, 60, 100, 0.9, ease((t - 3) / 0.8))
         }
       }
     }
