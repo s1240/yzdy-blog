@@ -52,10 +52,10 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
                       count === 0
                         ? 'bg-[#e4e4e7] dark:bg-[#3f3f46]'
                         : count < 5
-                          ? 'bg-[hsl(var(--gold)/0.45)]'
+                          ? 'bg-[hsl(var(--foreground)/0.45)]'
                           : count < 10
-                            ? 'bg-[hsl(var(--gold)/0.7)]'
-                            : 'bg-[hsl(var(--gold))]'
+                            ? 'bg-[hsl(var(--foreground)/0.7)]'
+                            : 'bg-[hsl(var(--foreground))]'
                     )}
                   />
                 </Tooltip>
