@@ -3,7 +3,7 @@ title: "从一个模板开始，搭出自己的小站"
 description: "不会写代码，也可以拥有一个属于自己的博客。"
 pubDate: 2026-12-12T09:00
 tags:
-  - "digital"
+  - "Digital"
   - "博客"
 cover: ../../../assets/uploads/cover-blog-from-template.jpg
 draft: false

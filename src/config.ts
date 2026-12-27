@@ -109,11 +109,11 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
     {
       direction: 'right',
       skills: [
-        { name: 'writing', icon: 'icon-[tabler--pencil]' },
+        { name: 'Writing', icon: 'icon-[tabler--pencil]' },
         { name: '读书', icon: 'icon-[tabler--book]' },
-        { name: 'digital', icon: 'icon-[tabler--device-laptop]' },
+        { name: 'Digital', icon: 'icon-[tabler--device-laptop]' },
         { name: '博客', icon: 'icon-[tabler--world]' },
-        { name: 'AI tech', icon: 'icon-[tabler--robot]' },
+        { name: 'AI Tech', icon: 'icon-[tabler--robot]' },
         { name: '旅游', icon: 'icon-[tabler--plane]' },
       ],
     },
@@ -123,7 +123,7 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
         { name: '厨艺', icon: 'icon-[tabler--chef-hat]' },
         { name: '宠物', icon: 'icon-[tabler--paw]' },
         { name: '家居', icon: 'icon-[tabler--home]' },
-        { name: 'sports', icon: 'icon-[tabler--run]' },
+        { name: 'Sports', icon: 'icon-[tabler--run]' },
         { name: '健康', icon: 'icon-[tabler--heartbeat]' },
         { name: '交通', icon: 'icon-[tabler--bus]' },
       ],

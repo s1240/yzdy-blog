@@ -3,7 +3,7 @@ title: "手机照片越来越多，年底整理一次吧"
 description: "几千张照片躺在手机里，不如花一个晚上理一理。"
 pubDate: 2026-12-19T09:00
 tags:
-  - "digital"
+  - "Digital"
   - "摄影"
 cover: ../../../assets/uploads/cover-photo-library.jpg
 draft: false

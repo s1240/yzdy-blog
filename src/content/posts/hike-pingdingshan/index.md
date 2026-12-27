@@ -4,7 +4,7 @@ description: "不用出远门，一条林荫步道，一路江景，就是一个
 pubDate: 2026-11-16T09:00
 tags:
   - "徒步"
-  - "sports"
+  - "Sports"
 cover: ../../../assets/uploads/cover-hike-pingdingshan.jpg
 draft: false
 recommend: false

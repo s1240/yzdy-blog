@@ -4,7 +4,7 @@ description: "不租服务器、不建数据库，用网页表单写文章、传
 pubDate: 2026-12-25T14:40
 tags:
   - "博客"
-  - "digital"
+  - "Digital"
 cover: ../../../assets/uploads/cover-static-blog-backend.jpg
 draft: false
 recommend: true
