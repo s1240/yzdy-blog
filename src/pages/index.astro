@@ -1,5 +1,6 @@
 ---
 import Banner from '~/components/base/Banner.astro'
+import StoryStage from '~/components/base/StoryStage.astro'
 import PhotoHighlights from '~/components/base/PhotoHighlights.astro'
 import { SITE, SKILLSSHOWCASE_CONFIG } from '~/config.ts'
 import { getAllPosts } from '~/lib/data'
@@ -35,43 +36,17 @@ const hasPinnedPosts = pinnedPosts.length > 0
 // 置顶文章排在最前，剩下的位置按时间补最新文章
 const recentPosts = (await getNumPosts(size + pinnedPosts.length)).filter((post) => !post.data.pinned)
 showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts.length))
-// 首页口号：周一到周日依次轮换
-const SLOGANS = [
-  '大隐隐于市　至雅雅于心',
-  '清欢欢于简　长乐乐于常',
-  '闲行行于野　静读读于窗',
-  '细品品于茶　慢写写于灯',
-  '远望望于山　深思思于夜',
-  '漫步步于巷　小酌酌于暮',
-  '养花花于院　归真真于朴',
-]
 ---
 
 <Layout title="space" description={SITE.description}>
   <div class="relative z-[1]">
-    <!-- 上下布局：横幅在上，文字在下 -->
-    <div class="relative pt-9 pb-7 px-6 sm:px-8 flex flex-col gap-3">
-      <Banner />
-      <h1 class="sr-only">INA.隐雅博客</h1>
-      <p class="text-left text-base sm:text-lg tracking-wider text-foreground/85" data-slogans={JSON.stringify(SLOGANS)}>
-        {SLOGANS[0]}
-      </p>
-      <script is:inline>
-        ;(function () {
-          // 按北京时间的星期换口号；紧跟在段落后执行，打开页面时不会先闪一下
-          function show() {
-            var p = document.querySelector('[data-slogans]')
-            if (!p) return
-            var day = new Date(Date.now() + 8 * 3600000).getUTCDay()
-            p.textContent = JSON.parse(p.getAttribute('data-slogans'))[(day + 6) % 7]
-          }
-          show()
-          if (!window.__slogan) {
-            window.__slogan = true
-            document.addEventListener('astro:page-load', show)
-          }
-        })()
-      </script>
+    <!-- 上下布局：横幅在上，小剧场在下，地面就是下面的栏目横线 -->
+    <div class="relative pt-9 flex flex-col gap-4">
+      <div class="px-6 sm:px-8">
+        <Banner />
+        <h1 class="sr-only">INA.隐雅博客</h1>
+      </div>
+      <StoryStage />
     </div>
     {
       ENABLED && (

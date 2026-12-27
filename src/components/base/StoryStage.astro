@@ -1,0 +1,361 @@
+---
+// 首页小剧场：两个人从小红书认识到走在一起。
+// 舞台地面就是下方的栏目横线；全部用 currentColor，跟随深浅主题。
+const trees = [28, 62, 300, 336]
+const windows = [0, 1, 2, 3, 4]
+---
+
+<div class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
+  <svg viewBox="0 0 360 150" class="block w-full h-auto cursor-pointer" role="img"
+    aria-label="动画：一男一女在小红书认识聊天，一个月后在重庆观音桥见面、吃饭、看电影，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
+    <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle">
+      <text data-caption x="180" y="14" letter-spacing="1.5" opacity="0.6"></text>
+    </g>
+
+    <g data-fade>
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 0 小红书认识 -->
+        <g data-scene="0" opacity="0.45">
+          <path d="M120 70 Q180 34 240 70" stroke-dasharray="2 6"></path>
+        </g>
+
+        <!-- 1 观音桥见面 -->
+        <g data-scene="1" opacity="0.42">
+          <path d="M14 150V66h34v84M54 150V46h26v104M280 150V54h30v96M316 150V78h30v72"></path>
+          {windows.map((i) => <path d={`M22 ${78 + i * 13}h6M34 ${78 + i * 13}h6M62 ${58 + i * 16}h10M289 ${66 + i * 15}h12M324 ${90 + i * 11}h14`} />)}
+          <path d="M106 150V52M254 150V52M100 52h160M106 66h148"></path>
+          <text x="180" y="63" fill="currentColor" stroke="none" font-size="10" text-anchor="middle" letter-spacing="4">观音桥步行街</text>
+        </g>
+
+        <!-- 2 吃饭 -->
+        <g data-scene="2">
+          <g opacity="0.45"><path d="M180 24v18M164 54q16-24 32 0z"></path></g>
+          <path d="M142 118h76M180 118v32M166 150h28" stroke-width="2"></path>
+          <path d="M162 107h36l-4 11h-28z"></path>
+          <path data-steam d="M172 101q-5-7 0-13M181 101q5-8 0-15M190 101q-5-7 0-13" opacity="0.5"></path>
+          <path d="M118 128h26M118 128v22M118 128V100M242 128h-26M242 128v22M242 128V100" opacity="0.6"></path>
+        </g>
+
+        <!-- 3 看电影 -->
+        <g data-scene="3">
+          <rect x="236" y="34" width="108" height="70" rx="3"></rect>
+          <g data-film opacity="0.45">
+            <path d="M246 92l24-26 18 18 14-14 30 22"></path>
+            <circle cx="322" cy="52" r="6"></circle>
+          </g>
+          <path d="M236 70L150 92M236 76L160 108" opacity="0.15"></path>
+          <path d="M70 100v30h30M128 100v30h30M84 130v20M142 130v20" stroke-width="3" opacity="0.45"></path>
+        </g>
+
+        <!-- 4 平顶山公园 -->
+        <g data-scene="4" opacity="0.45">
+          <path d="M0 132Q50 96 96 112Q112 66 150 62h70Q250 68 268 110Q312 92 360 126"></path>
+          {trees.map((x, i) => <path d={`M${x} 150v-26M${x - 12} ${124 - i % 2 * 4}q0-22 12-30q12 8 12 30z`} />)}
+          <circle cx="316" cy="42" r="11"></circle>
+        </g>
+
+        <!-- 5 半山崖线 -->
+        <g data-scene="5" opacity="0.45">
+          <path d="M0 28q26 10 30 34q22 8 18 34q20 12 12 54"></path>
+          <path d="M60 122H360M60 134H360"></path>
+          <path d="M70 122v28M100 122v28M130 122v28M160 122v28M190 122v28M220 122v28M250 122v28M280 122v28M310 122v28M340 122v28" opacity="0.6"></path>
+          <path d="M184 92V70h12v22M200 92V54h10v38M214 92V76h16v16M236 92V44h9v48M250 92V66h14v26M270 92V58h11v34M288 92V78h18v14M312 92V62h12v30M176 92h184"></path>
+          <path d="M180 101q12-5 24 0t24 0t24 0t24 0t24 0t24 0t24 0" opacity="0.6"></path>
+        </g>
+
+        <!-- 6 华岩寺祈福 -->
+        <g data-scene="6">
+          <g opacity="0.45">
+            <path d="M206 66q14-2 22-14q30 4 62 0q8 12 22 14q-10 4-20 3h-66q-10 1-20-3zM234 52l8-12h34l8 12M259 40v-9"></path>
+            <path d="M232 69v81M250 69v81M268 69v81M286 69v81M250 104h18"></path>
+            <text x="259" y="87" fill="currentColor" stroke="none" font-size="9" text-anchor="middle" letter-spacing="1">华岩寺</text>
+          </g>
+          <path d="M168 134h32l-5 12h-22zM172 146l-3 4M196 146l3 4"></path>
+          <path d="M178 134v-20M184 134v-24M190 134v-20" opacity="0.7"></path>
+          <path data-smoke d="M178 108q-6-8 0-16t0-16M190 108q6-8 0-16t0-16" opacity="0.45"></path>
+        </g>
+
+        <!-- 7 走到一起 -->
+        <g data-scene="7" opacity="0.35">
+          <circle cx="180" cy="92" r="46"></circle>
+          <path d="M20 150q6-12 2-20M22 134q-8-2-10-9q9-1 10 9M340 150q-6-12-2-20M338 134q8-2 10-9q-9-1-10 9"></path>
+        </g>
+      </g>
+
+      <g data-people></g>
+      <g data-extra></g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg'
+  const CAPTIONS = [
+    '小红书 · 认识你', '一个月后 · 重庆观音桥', '一起吃饭', '一起看电影',
+    '徒步 · 平顶山公园', '徒步 · 半山崖线', '华岩寺 · 许愿祈福', '走到一起',
+  ]
+  const LENGTHS = [9, 5, 4.5, 4.5, 5.5, 5.5, 5.5, 7]
+  const TOTAL = LENGTHS.reduce((a, b) => a + b, 0)
+
+  function el(parent: Element, name: string, attrs: Record<string, string | number>) {
+    const node = document.createElementNS(NS, name)
+    Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])))
+    parent.appendChild(node)
+    return node
+  }
+  const clamp = (v: number) => Math.max(0, Math.min(1, v))
+  const ease = (v: number) => { v = clamp(v); return v * v * (3 - 2 * v) }
+  const mix = (a: number, b: number, k: number) => a + (b - a) * k
+
+  interface Pose {
+    x: number
+    dir: number
+    walk?: number | null // 步伐相位
+    sit?: boolean
+    front?: number[] // 前手的位置（相对肩膀）
+    back?: number[]
+    phone?: boolean
+    lean?: number
+    y?: number
+  }
+
+  // 两段式肢体：按目标点反推膝/肘
+  function limb(ax: number, ay: number, bx: number, by: number, len: number, bend: number) {
+    const dx = bx - ax, dy = by - ay
+    const d = Math.min(Math.sqrt(dx * dx + dy * dy) || 0.01, len * 2 - 0.01)
+    const h = Math.sqrt(len * len - (d / 2) * (d / 2))
+    const full = Math.sqrt(dx * dx + dy * dy) || 0.01
+    const ux = dx / full, uy = dy / full
+    const ex = ax + ux * d, ey = ay + uy * d
+    const mx = ax + (ux * d) / 2 - uy * h * bend
+    const my = ay + (uy * d) / 2 + ux * h * bend
+    return 'M' + ax + ' ' + ay + 'L' + mx.toFixed(1) + ' ' + my.toFixed(1) + 'L' + ex.toFixed(1) + ' ' + ey.toFixed(1)
+  }
+
+  function person(parent: Element, female: boolean) {
+    const g = el(parent, 'g', {})
+    const line = (w: number, o: number) =>
+      el(g, 'path', { fill: 'none', stroke: 'currentColor', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: o })
+    const backLeg = line(female ? 3.4 : 4.4, 0.55)
+    const backArm = line(3, 0.55)
+    const frontLeg = line(female ? 3.4 : 4.4, 1)
+    const torso = el(g, 'path', { fill: 'currentColor', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linejoin': 'round' })
+    const hair = el(g, 'path', { fill: 'currentColor' })
+    const head = el(g, 'circle', { fill: 'currentColor', r: 7 })
+    const frontArm = line(3, 1)
+    const phone = el(g, 'rect', { width: 5, height: 9, rx: 1.2, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.4 })
+
+    return function draw(p: Pose) {
+      const walking = p.walk !== undefined && p.walk !== null
+      const s = walking ? Math.sin(p.walk as number) : 0
+      const c = walking ? Math.cos(p.walk as number) : 0
+      const bob = walking ? -Math.abs(c) * 1.6 : 0
+      const hipY = (p.sit ? -22 : -28) + bob
+      const lean = p.lean || (walking ? 1.5 : 0)
+      const shX = lean, shY = hipY - 20
+      const headX = lean * 1.5, headY = shY - 10
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + (p.y || 149) + ') scale(' + p.dir + ' 1)')
+
+      if (p.sit) {
+        frontLeg.setAttribute('d', 'M0 ' + hipY + 'L15 ' + (hipY + 1) + 'L16 0')
+        backLeg.setAttribute('d', 'M0 ' + hipY + 'L11 ' + (hipY + 1) + 'L12 0')
+      } else {
+        const stride = walking ? 9 : 3
+        const a = walking ? s : 1, b = walking ? -s : -1
+        frontLeg.setAttribute('d', limb(0, hipY, a * stride, walking ? -Math.max(0, c) * 4 : 0, 14.6, -1))
+        backLeg.setAttribute('d', limb(0, hipY, b * stride, walking ? -Math.max(0, -c) * 4 : 0, 14.6, -1))
+      }
+      const sy = shY + 3
+      const front = p.front || [walking ? -s * 9 : 3, 19]
+      const back = p.back || [walking ? s * 9 : -3, 19]
+      frontArm.setAttribute('d', limb(shX, sy, shX + front[0], sy + front[1], 10.5, 1))
+      backArm.setAttribute('d', limb(shX, sy, shX + back[0], sy + back[1], 10.5, 1))
+
+      torso.setAttribute('d', female
+        ? 'M' + (shX - 3.5) + ' ' + shY + 'h7L' + 9 + ' ' + (hipY + 7) + 'H-9Z'
+        : 'M' + (shX - 6) + ' ' + shY + 'h12L4.5 ' + (hipY + 1) + 'h-9Z')
+      head.setAttribute('cx', String(headX))
+      head.setAttribute('cy', String(headY))
+      const X = headX, Y = headY
+      hair.setAttribute('d', female
+        ? 'M' + (X + 6) + ' ' + (Y - 4) + 'C' + (X + 2) + ' ' + (Y - 11) + ' ' + (X - 10) + ' ' + (Y - 10) + ' ' + (X - 9) + ' ' + Y +
+          'Q' + (X - 9) + ' ' + (Y + 9) + ' ' + (X - 13) + ' ' + (Y + 15) + 'Q' + (X - 3) + ' ' + (Y + 15) + ' ' + (X - 2) + ' ' + (Y + 4) + 'Z'
+        : 'M' + (X - 7.4) + ' ' + (Y + 1) + 'C' + (X - 10) + ' ' + (Y - 9) + ' ' + (X - 1) + ' ' + (Y - 12) + ' ' + (X + 5) + ' ' + (Y - 8.5) +
+          'Q' + (X + 9) + ' ' + (Y - 7) + ' ' + (X + 7) + ' ' + (Y - 2) + 'Z')
+      phone.setAttribute('display', p.phone ? 'inline' : 'none')
+      phone.setAttribute('x', String(shX + front[0] - 1))
+      phone.setAttribute('y', String(sy + front[1] - 8))
+    }
+  }
+
+  function heart(parent: Element, x: number, y: number, s: number, o: number) {
+    el(parent, 'path', {
+      d: 'M0 4C-9-2-6-10-0-5C6-10 9-2 0 4Z', fill: 'currentColor', opacity: o.toFixed(2),
+      transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')',
+    })
+  }
+
+  function bubble(parent: Element, text: string, x: number, y: number, k: number) {
+    if (k <= 0) return
+    const w = text.length * 10 + 16
+    const g = el(parent, 'g', { opacity: ease(k).toFixed(2), transform: 'translate(' + x + ' ' + (y + (1 - ease(k)) * 6).toFixed(1) + ')' })
+    el(g, 'rect', { x: -w / 2, y: -12, width: w, height: 18, rx: 9, fill: 'none', stroke: 'currentColor', 'stroke-width': 1, opacity: 0.55 })
+    const t = el(g, 'text', { x: 0, y: 1, 'text-anchor': 'middle', 'font-size': 10, fill: 'currentColor' })
+    t.textContent = text
+  }
+
+  let raf = 0
+  let observer: IntersectionObserver | null = null
+
+  function init() {
+    const stage = document.querySelector('.story-stage') as HTMLElement | null
+    if (!stage || stage.dataset.ready) return
+    stage.dataset.ready = '1'
+    const svg = stage.querySelector('svg') as SVGSVGElement
+    const people = svg.querySelector('[data-people]') as SVGGElement
+    const extra = svg.querySelector('[data-extra]') as SVGGElement
+    const fade = svg.querySelector('[data-fade]') as SVGGElement
+    const caption = svg.querySelector('[data-caption]') as SVGTextElement
+    const scenes = Array.prototype.slice.call(svg.querySelectorAll('[data-scene]')) as SVGGElement[]
+    const steam = svg.querySelector('[data-steam]') as SVGElement
+    const smoke = svg.querySelector('[data-smoke]') as SVGElement
+    const film = svg.querySelector('[data-film]') as SVGElement
+    const him = person(people, false)
+    const her = person(people, true)
+    const shown = scenes.map((g) => g.getAttribute('opacity') || '1')
+
+    function render(time: number) {
+      let t = time % TOTAL
+      let i = 0
+      while (t >= LENGTHS[i]) t -= LENGTHS[i++]
+      const len = LENGTHS[i]
+      const k = t / len
+      const alpha = Math.min(ease(t / 0.5), ease((len - t) / 0.5))
+      fade.setAttribute('opacity', alpha.toFixed(2))
+      caption.textContent = CAPTIONS[i]
+      caption.setAttribute('opacity', (alpha * 0.65).toFixed(2))
+      scenes.forEach((g, n) => {
+        g.setAttribute('display', n === i ? 'inline' : 'none')
+        g.setAttribute('opacity', shown[n])
+      })
+      while (extra.firstChild) extra.removeChild(extra.firstChild)
+
+      if (i === 0) {
+        const typing = Math.sin(t * 7) * 0.8
+        him({ x: 46, dir: 1, phone: true, front: [13, 5 + typing], back: [9, 10] })
+        her({ x: 314, dir: -1, phone: true, front: [13, 5 - typing], back: [9, 10] })
+        const talk: [string, number, number, number][] = [
+          ['看到你的笔记啦', 92, 40, 0.8], ['你好呀～', 280, 52, 2], ['聊聊我的工作', 100, 64, 3.3],
+          ['说说我的生活', 260, 76, 4.6], ['很聊得来', 110, 88, 5.9], ['见一面吧？', 250, 100, 7],
+        ]
+        talk.forEach((m) => bubble(extra, m[0], m[1], m[2], (t - m[3]) / 0.35))
+        const q = (t / 2.4) % 1
+        heart(extra, mix(90, 270, q), 116 - Math.sin(q * Math.PI) * 16, 0.8, Math.sin(q * Math.PI) * 0.8)
+      } else if (i === 1) {
+        const q = ease(t / 2.6)
+        const moving = t < 2.6
+        const wave = !moving ? [11, -8 + Math.sin(t * 9) * 3] : undefined
+        him({ x: mix(30, 158, q), dir: 1, walk: moving ? q * 19 : null, front: wave })
+        her({ x: mix(330, 202, q), dir: -1, walk: moving ? q * 19 : null, front: wave })
+        if (!moving) heart(extra, 180, 84 - (t - 2.6) * 4, 1, ease((t - 2.6) / 0.6))
+      } else if (i === 2) {
+        const bite = (p: number) => { const u = ease(Math.sin(t * 2.6 + p) * 1.4); return [mix(17, 6, u), mix(10, -3, u)] }
+        him({ x: 132, dir: 1, sit: true, front: bite(0), back: [15, 14] })
+        her({ x: 228, dir: -1, sit: true, front: bite(2.4), back: [15, 14] })
+        steam.setAttribute('transform', 'translate(0 ' + (-(t % 1.5) * 3).toFixed(1) + ')')
+        if (t > 2) heart(extra, 180, 70 - (t - 2) * 4, 0.8, ease((t - 2) / 0.6))
+      } else if (i === 3) {
+        const close = ease((t - 1.6) / 1)
+        him({ x: 84, dir: 1, sit: true, front: [mix(12, 17, close), mix(15, 11, close)] })
+        her({ x: 142 - close * 16, dir: 1, sit: true, lean: -close * 5 })
+        film.setAttribute('transform', 'translate(' + (Math.sin(t * 1.3) * 3).toFixed(1) + ' 0)')
+        if (t > 2.4) heart(extra, 110, 64 - (t - 2.4) * 4, 0.9, ease((t - 2.4) / 0.6))
+      } else if (i === 4) {
+        const x = mix(60, 244, k)
+        him({ x: x + 34, dir: 1, walk: t * 6, back: [-10, 14] })
+        her({ x: x, dir: 1, walk: t * 6 + 1.2 })
+        const b = [x + 62 + Math.sin(t * 3) * 6, 70 + Math.sin(t * 5) * 5]
+        const w = 2 + Math.abs(Math.sin(t * 12)) * 4
+        el(extra, 'path', { d: 'M' + b[0] + ' ' + b[1] + 'l-' + w + ' -5v10zl' + w + ' -5v10z', fill: 'currentColor', opacity: 0.6 })
+      } else if (i === 5) {
+        const stop = 3.2
+        const moving = t < stop
+        const x = mix(96, 196, ease(t / stop))
+        // 走在栈道上，停下来指着江对岸
+        him({ x: x + 38, y: 122, dir: 1, walk: moving ? t * 6 : null, front: moving ? undefined : [17, -4] })
+        her({ x: x, y: 122, dir: 1, walk: moving ? t * 6 + 1.2 : null })
+        if (!moving) heart(extra, x + 16, 52 - (t - stop) * 3, 0.8, ease((t - stop) / 0.6))
+      } else if (i === 6) {
+        const pray = ease((t - 0.6) / 0.8)
+        const bow = ease((t - 2) / 0.6) * ease((4.2 - t) / 0.6)
+        const hands = [mix(3, 11, pray), mix(19, 3, pray)]
+        const back = [mix(-3, 10, pray), mix(19, 4, pray)]
+        him({ x: 136, dir: 1, front: hands, back: back, lean: bow * 6 })
+        her({ x: 96, dir: 1, front: hands, back: back, lean: bow * 6 })
+        smoke.setAttribute('transform', 'translate(' + (Math.sin(t * 2) * 2).toFixed(1) + ' 0)')
+        if (t > 1.6) bubble(extra, '愿岁岁平安', 116, 48, (t - 1.6) / 0.5)
+      } else {
+        const q = ease(t / 3)
+        const moving = t < 3
+        const gap = mix(70, 12, q)
+        const hand = ease((t - 1.8) / 1.2)
+        him({ x: 180 - gap, dir: 1, walk: moving ? t * 5 : null, front: [mix(3, 12, hand), mix(19, 16, hand)] })
+        her({ x: 180 + gap, dir: -1, walk: moving ? t * 5 + 1.2 : null, front: [mix(3, 12, hand), mix(19, 16, hand)] })
+        if (t > 3) {
+          heart(extra, 180, 66 - Math.sin((t - 3) * 2.4) * 2, 2, ease((t - 3) / 0.6))
+          for (let n = 0; n < 4; n++) {
+            const u = ((t - 3) / 2.6 + n / 4) % 1
+            heart(extra, 138 + n * 28 + Math.sin(u * 6 + n) * 5, 104 - u * 72, 0.6, Math.sin(u * Math.PI) * 0.55)
+          }
+        }
+      }
+    }
+
+    // 系统开启“减弱动态效果”时先停在结局画面，点一下才播放
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const ENDING = TOTAL - 2
+    let playing = !still
+    let visible = true
+    let clock = 0
+    let last = 0
+
+    function frame(now: number) {
+      raf = 0
+      if (!document.contains(svg)) return
+      clock += last ? Math.min((now - last) / 1000, 0.1) : 0
+      last = now
+      render(clock)
+      if (playing && visible) raf = requestAnimationFrame(frame)
+    }
+    function start() {
+      if (!raf && playing && visible) { last = 0; raf = requestAnimationFrame(frame) }
+    }
+
+    render(still ? ENDING : 0.6)
+    svg.addEventListener('click', () => {
+      if (!playing) { playing = true; clock = 0; start(); return }
+      // 点一下跳到下一幕
+      let t = clock % TOTAL
+      let i = 0
+      while (t >= LENGTHS[i]) t -= LENGTHS[i++]
+      clock += LENGTHS[i] - t + 0.3
+    })
+    observer = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting
+      start()
+    })
+    observer.observe(svg)
+    start()
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf)
+    raf = 0
+    if (observer) observer.disconnect()
+    observer = null
+  }
+
+  document.addEventListener('astro:page-load', init)
+  document.addEventListener('astro:before-swap', stop)
+  init()
+</script>
