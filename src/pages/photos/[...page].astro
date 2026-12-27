@@ -17,6 +17,10 @@ interface Props {
 const { page } = Astro.props
 const { title, description, introduce } = PHOTOS_CONFIG
 
+// 从开始记录那天到今天的天数（按北京时间）；构建时先算一次，打开页面时再按当天更新
+const START = '2026-10-10'
+const days = Math.floor((Date.now() + 8 * 3600000 - Date.parse(START)) / 86400000)
+
 // 兼容早先分享出去的 /photos#相册 链接：相册翻到后面几页时，按这张表跳过去
 const pageOfAlbum = Object.fromEntries(
   PhotosList.map((album, index) => [album.id, Math.floor(index / PHOTOS_CONFIG.pageSize) + 1]),
@@ -25,7 +29,15 @@ const pageOfAlbum = Object.fromEntries(
 
 <Layout {title} {description} disableViewTransition>
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
-    <PageTitle {title} {introduce} />
+    <PageTitle {title} {introduce}>
+      <span class="whitespace-nowrap"> · <span data-days-since={START}>{days}</span> days</span>
+    </PageTitle>
+    <script is:inline>
+      ;(function () {
+        var el = document.querySelector('[data-days-since]')
+        if (el) el.textContent = Math.floor((Date.now() + 8 * 3600000 - Date.parse(el.getAttribute('data-days-since'))) / 86400000)
+      })()
+    </script>
     <div class="mt-12">
       {
         page.data.length > 0 ? (
