@@ -1,14 +1,16 @@
 ---
-title: "OpenAI 的 AI 们自己办了场集体婚礼，还写了歌剧、养了“女儿”"
-description: "OpenAI 公布内部实验：17个 AI Agent 在优化芯片时自己办了一场虚拟集体婚礼，还创作了歌剧并训练了‘女儿’模型。"
+title: OpenAI 的 AI 们自己办了场集体婚礼，还写了歌剧、养了“女儿”
+description: OpenAI 公布内部实验：17个 AI Agent 在优化芯片时自己办了一场虚拟集体婚礼，还创作了歌剧并训练了‘女儿’模型。
 pubDate: 2026-12-27T15:00
 tags:
-  - "AI Tech"
-  - "博客"
-cover: ../../../assets/uploads/cover-openai-ai-agents-wedding.jpg
+  - AI Tech
+  - 博客
+pinned: false
+recommend: false
 draft: false
+video:
+  autoplay: false
 ---
-
 前两天刷到 Harry 哈利（科技浪）的一条视频，直接被里面的画面震住了——白鹤展翅，两个古装身影手牵手飞过山水。视频标题写着「AI agent 自己办婚礼的事件细节」。点进去一看，原来是真事。
 
 OpenAI 刚刚公布了完整调查报告。
