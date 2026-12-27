@@ -6,7 +6,6 @@ tags:
   - "AI"
   - "OpenAI"
   - "Agent"
-cover: ../../../assets/uploads/cover-openai-ai-agents-wedding.jpg
 draft: false
 recommend: true
 ---
