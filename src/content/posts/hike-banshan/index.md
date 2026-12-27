@@ -5,7 +5,7 @@ pubDate: 2026-11-24T09:00
 tags:
   - "徒步"
   - "摄影"
-cover: ../../../assets/uploads/cover-hike-banshan.jpg
+cover: ../../../assets/uploads/photo-hike-banshan.jpg
 draft: false
 recommend: true
 ---

@@ -1,4 +1,5 @@
 ---
+import CoverLabel from '~/components/posts/base/CoverLabel.astro'
 import LqipImage from '~/components/base/LqipImage.astro'
 import { formatDate } from '~/lib/utils'
 import { POSTS_CONFIG } from '~/config'
@@ -24,6 +25,7 @@ const recommendText = POSTS_CONFIG.recommendText
       <div class="aspect-[1200/630] overflow-hidden bg-muted/30 relative">
         {
           post.data.cover && (
+            <>
             <LqipImage
               src={post.data.cover}
               alt=""
@@ -34,6 +36,8 @@ const recommendText = POSTS_CONFIG.recommendText
               format="webp"
               class="w-full h-full object-cover"
             />
+            <CoverLabel cover={post.data.cover} tag={post.data.tags?.[0]} />
+            </>
           )
         }
       </div>

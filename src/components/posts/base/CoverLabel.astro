@@ -1,0 +1,32 @@
+---
+// 封面底部的标签栏：左下角是文章的第一个标签，右下角是博客名。
+// 在后台上传的任何封面图都会自动带上；早先生成的 cover-*.jpg 已把这条栏画在图里，跳过。
+interface Props {
+  cover: ImageMetadata
+  tag?: string
+}
+
+const { cover, tag } = Astro.props
+const baked = cover.src.includes('/cover-')
+---
+
+{
+  !baked && (
+    <svg viewBox="0 0 1200 108" class="pointer-events-none absolute inset-x-0 bottom-0 block w-full h-auto" aria-hidden="true">
+      <rect width="1200" height="108" fill="#0b0f19" fill-opacity=".82" />
+      <g fill="#f8f5ee" font-size="38" font-weight="600">
+        {tag && (
+          <>
+            <rect y="34" width="10" height="36" />
+            <text x="32" y="67">
+              {tag}
+            </text>
+          </>
+        )}
+        <text x="1200" y="67" text-anchor="end">
+          INA.隐雅博客
+        </text>
+      </g>
+    </svg>
+  )
+}
