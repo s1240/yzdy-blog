@@ -45,7 +45,7 @@ const RandomPhotos: React.FC<{ pool: Photo[] }> = ({ pool }) => {
       // 两边各留一点空间给倾斜的边角
       const next = (box.clientWidth - 12) / row.offsetWidth
       setScale(next)
-      setHeight(row.offsetHeight * next + 24)
+      setHeight(row.offsetHeight * next + 8) // 只留倾斜边角的余量，底部间距与其他栏目一致
     }
     fit()
     const observer = new ResizeObserver(fit)
@@ -66,7 +66,7 @@ const RandomPhotos: React.FC<{ pool: Photo[] }> = ({ pool }) => {
 
   return (
     <>
-      <div ref={boxRef} className="flex min-h-32 items-center justify-center" style={{ height }}>
+      <div ref={boxRef} className="flex items-center justify-center" style={{ height }}>
         <div ref={rowRef} className="flex w-max shrink-0 items-center pl-6 pt-3 sm:pl-4" style={{ transform: `scale(${scale})` }}>
           {photos.map((photo, index) => (
             <div key={index} className="shrink-0" onClick={() => openPhoto(index)}>
