@@ -93,36 +93,39 @@ export const SOCIAL_LINKS: SocialLink[] = [
 // 首页“生活爱好”滚动标签：icon 填一个表情或 /icons/ 下的图片路径，highlight 为 true 时用金色点亮
 export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
   SKILLS_ENABLED: true,
+  // 名称与文章标签一致；首页会自动点亮最近发表文章用到的标签
   SKILLS_DATA: [
     {
       direction: 'left',
       skills: [
-        { name: '徒步', icon: 'icon-[mdi--hiking]', highlight: true },
-        { name: '爬山', icon: 'icon-[tabler--mountain]' },
-        { name: '摄影', icon: 'icon-[tabler--camera]', highlight: true },
+        { name: '徒步', icon: 'icon-[mdi--hiking]' },
+        { name: '摄影', icon: 'icon-[tabler--camera]' },
         { name: '访寺', icon: 'icon-[mdi--temple-buddhist]' },
-        { name: '看雾', icon: 'icon-[tabler--mist]' },
+        { name: '鲜花', icon: 'icon-[tabler--flower]' },
+        { name: '绿植', icon: 'icon-[tabler--plant-2]' },
+        { name: '闲逛', icon: 'icon-[tabler--walk]' },
       ],
     },
     {
       direction: 'right',
       skills: [
-        { name: '喝茶', icon: 'icon-[tabler--teapot]' },
-        { name: '小面', icon: 'icon-[mdi--noodles]' },
-        { name: '养花', icon: 'icon-[tabler--flower]', highlight: true },
-        { name: '绿植', icon: 'icon-[tabler--plant-2]', highlight: true },
-        { name: '爬坡', icon: 'icon-[tabler--stairs-up]' },
-        { name: '闲逛', icon: 'icon-[tabler--walk]' },
+        { name: 'Writing', icon: 'icon-[tabler--pencil]' },
+        { name: '读书', icon: 'icon-[tabler--book]' },
+        { name: 'Digital', icon: 'icon-[tabler--device-laptop]' },
+        { name: '博客', icon: 'icon-[tabler--world]' },
+        { name: 'AI Tech', icon: 'icon-[tabler--robot]' },
+        { name: '旅游', icon: 'icon-[tabler--plane]' },
       ],
     },
     {
       direction: 'left',
       skills: [
-        { name: '写作', icon: 'icon-[tabler--pencil]', highlight: true },
-        { name: '读书', icon: 'icon-[tabler--book]' },
-        { name: '抄经', icon: 'icon-[tabler--script]' },
-        { name: '数码', icon: 'icon-[tabler--device-laptop]', highlight: true },
-        { name: '博客', icon: 'icon-[tabler--world]', highlight: true },
+        { name: '厨艺', icon: 'icon-[tabler--chef-hat]' },
+        { name: '宠物', icon: 'icon-[tabler--paw]' },
+        { name: '家居', icon: 'icon-[tabler--home]' },
+        { name: 'Sports', icon: 'icon-[tabler--run]' },
+        { name: '健康', icon: 'icon-[tabler--heartbeat]' },
+        { name: '交通', icon: 'icon-[tabler--bus]' },
       ],
     },
   ],

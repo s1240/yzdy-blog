@@ -3,8 +3,8 @@ title: "冬天的一壶茶"
 description: "天冷的时候，慢一点的事情才有味道。"
 pubDate: 2026-12-24T09:00
 tags:
-  - "手记"
-  - "慢活"
+  - "家居"
+  - "健康"
 cover: ../../../assets/uploads/cover-winter-tea.jpg
 draft: false
 recommend: false

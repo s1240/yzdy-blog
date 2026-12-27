@@ -3,9 +3,8 @@ title: "周末轻徒步，背包里装什么"
 description: "路线不长也值得准备一下，轻装、舒适、安全。"
 pubDate: 2026-12-21T09:00
 tags:
-  - "手记"
   - "徒步"
-  - "指南"
+  - "健康"
 cover: ../../../assets/uploads/cover-hiking-checklist.jpg
 draft: false
 recommend: false

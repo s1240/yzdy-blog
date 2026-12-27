@@ -3,9 +3,8 @@ title: "徒步路上，用 iPhone 多拍出一点味道"
 description: "不带相机也没关系，几个小习惯就能让照片好看很多。"
 pubDate: 2026-12-17T09:00
 tags:
-  - "苹果"
   - "摄影"
-  - "指南"
+  - "Digital"
 cover: ../../../assets/uploads/cover-iphone-hiking-photos.jpg
 draft: false
 recommend: false

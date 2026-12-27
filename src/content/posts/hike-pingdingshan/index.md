@@ -3,9 +3,8 @@ title: "平顶山公园：在城市里走进初秋"
 description: "不用出远门，一条林荫步道，一路江景，就是一个很好的周末。"
 pubDate: 2026-11-16T09:00
 tags:
-  - "山野"
   - "徒步"
-  - "摄影"
+  - "Sports"
 cover: ../../../assets/uploads/cover-hike-pingdingshan.jpg
 draft: false
 recommend: false

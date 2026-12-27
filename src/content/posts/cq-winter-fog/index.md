@@ -3,8 +3,8 @@ title: "雾都的冬天，适合慢慢看"
 description: "雾来了，高楼藏起一半，山城变成一幅水墨画。"
 pubDate: 2026-12-10T09:00
 tags:
-  - "重庆"
   - "摄影"
+  - "旅游"
 cover: ../../../assets/uploads/cover-cq-winter-fog.jpg
 draft: false
 recommend: false

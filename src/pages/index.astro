@@ -2,6 +2,7 @@
 import Banner from '~/components/base/Banner.astro'
 import PhotoHighlights from '~/components/base/PhotoHighlights.astro'
 import { SITE, SKILLSSHOWCASE_CONFIG } from '~/config.ts'
+import { getAllPosts } from '~/lib/data'
 import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
@@ -15,6 +16,18 @@ const { ENABLED, TOOLTIP_ENABLED } = GITHUB_CONFIG
 const activity = await getActivity()
 const { size, type } = POSTS_CONFIG.homePageConfig
 const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
+
+// Interests 点亮最近发表的 5 篇文章用到的标签
+const recentTags = new Set(
+  (await getAllPosts())
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .slice(0, 5)
+    .flatMap((post) => post.data.tags ?? [])
+)
+const interests = SKILLS_DATA.map((row) => ({
+  ...row,
+  skills: row.skills.map((skill) => ({ ...skill, highlight: recentTags.has(skill.name) })),
+}))
 
 let showPosts = []
 const pinnedPosts = await getPinnedPosts()
@@ -90,7 +103,7 @@ const SLOGANS = [
               <h2 class="text-2xl sm:text-3xl tracking-tight">Interests</h2>
               <p class="text-muted-foreground mb-6 mt-1">Not just skills, but a way of living.</p>
             </div>
-            <SkillsShowcase skillsData={SKILLS_DATA} />
+            <SkillsShowcase skillsData={interests} />
             <PhotoHighlights />
           </div>
         </>

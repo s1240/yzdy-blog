@@ -3,8 +3,8 @@ title: "爬坡上坎，是重庆人的日常修行"
 description: "导航说只有两百米，却可能要爬十层楼。这就是重庆。"
 pubDate: 2026-12-04T09:00
 tags:
-  - "重庆"
-  - "慢活"
+  - "闲逛"
+  - "交通"
 cover: ../../../assets/uploads/cover-cq-stairs.jpg
 draft: false
 recommend: true
