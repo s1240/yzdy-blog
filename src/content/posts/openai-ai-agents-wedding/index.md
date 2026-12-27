@@ -5,6 +5,7 @@ pubDate: 2026-12-27T15:00
 tags:
   - "AI Tech"
   - "博客"
+cover: ../../../assets/uploads/cover-openai-ai-agents-wedding.jpg
 draft: false
 ---
 
