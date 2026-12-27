@@ -3,7 +3,7 @@ title: "让 AI 当帮手，改博客这件事变简单了"
 description: "说清楚想要什么，比会写代码更重要。"
 pubDate: 2026-12-20T09:00
 tags:
-  - "AI Tech"
+  - "AI tech"
   - "博客"
 cover: ../../../assets/uploads/cover-ai-helper.jpg
 draft: false

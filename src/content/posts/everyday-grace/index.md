@@ -3,7 +3,7 @@ title: "雅，不在昂贵处"
 description: "一张干净的桌子，一杯温热的水，也可以很雅。"
 pubDate: 2026-12-18T09:00
 tags:
-  - "Writing"
+  - "writing"
   - "家居"
 cover: ../../../assets/uploads/cover-everyday-grace.jpg
 draft: false

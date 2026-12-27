@@ -17,11 +17,11 @@ const activity = await getActivity()
 const { size, type } = POSTS_CONFIG.homePageConfig
 const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
 
-// Interests 点亮最近发表的 5 篇文章用到的标签
+// Interests 点亮最近发表的 1 篇文章用到的标签
 const recentTags = new Set(
   (await getAllPosts())
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 5)
+    .slice(0, 1)
     .flatMap((post) => post.data.tags ?? [])
 )
 const interests = SKILLS_DATA.map((row) => ({

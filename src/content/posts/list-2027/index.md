@@ -3,7 +3,7 @@ title: "写给 2027 的一份轻清单"
 description: "不立宏大目标，只写做得到、想起来开心的事。"
 pubDate: 2026-12-23T09:00
 tags:
-  - "Writing"
+  - "writing"
   - "健康"
 cover: ../../../assets/uploads/cover-list-2027.jpg
 draft: false

@@ -4,7 +4,7 @@ description: "不带相机也没关系，几个小习惯就能让照片好看很
 pubDate: 2026-12-17T09:00
 tags:
   - "摄影"
-  - "Digital"
+  - "digital"
 cover: ../../../assets/uploads/cover-iphone-hiking-photos.jpg
 draft: false
 recommend: false

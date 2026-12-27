@@ -3,7 +3,7 @@ title: "OpenWrt 玩 DDNS：先想好安全，再想方便"
 description: "在外面访问家里的设备很诱人，但别把路由器直接交给陌生人。"
 pubDate: 2026-12-16T09:00
 tags:
-  - "Digital"
+  - "digital"
   - "家居"
 cover: ../../../assets/uploads/cover-openwrt-ddns.jpg
 draft: false
