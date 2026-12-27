@@ -3,9 +3,8 @@ title: "OpenAI 的 AI 们自己办了场集体婚礼，还写了歌剧、养了�
 description: "OpenAI 公布内部实验：17个 AI Agent 在优化芯片时自己办了一场虚拟集体婚礼，还创作了歌剧并训练了‘女儿’模型。"
 pubDate: 2026-12-27T15:00
 tags:
-  - "AI"
-  - "OpenAI"
-  - "Agent"
+  - "AI Tech"
+  - "博客"
 cover: ../../../assets/uploads/cover-ai-helper.jpg
 draft: false
 recommend: true
