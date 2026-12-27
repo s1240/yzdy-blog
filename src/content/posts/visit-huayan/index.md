@@ -5,7 +5,7 @@ pubDate: 2026-12-02T09:00
 tags:
   - "访寺"
   - "旅游"
-cover: ../../../assets/uploads/photo-visit-huayan.jpg
+cover: ../../../assets/uploads/cover-visit-huayan.jpg
 draft: false
 recommend: false
 ---

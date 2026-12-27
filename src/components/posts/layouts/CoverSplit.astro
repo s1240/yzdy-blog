@@ -1,5 +1,4 @@
 ---
-import CoverLabel from '~/components/posts/base/CoverLabel.astro'
 import { formatDate } from '~/lib/utils'
 import { ANALYTICS_CONFIG, POSTS_CONFIG } from '~/config'
 import Prose from '~/components/posts/base/Prose.astro'
@@ -78,7 +77,7 @@ const recommendText = POSTS_CONFIG.recommendText
           </div>
         </div>
         <div class="md:w-2/5">
-          <div class="relative aspect-[1200/630] w-full overflow-hidden border border-border/50 bg-muted/30">
+          <div class="aspect-[1200/630] w-full overflow-hidden border border-border/50 bg-muted/30">
             <LqipImage
               src={frontmatter.cover}
               alt=""
@@ -89,7 +88,6 @@ const recommendText = POSTS_CONFIG.recommendText
               format="webp"
               class="w-full h-full object-cover"
             />
-            <CoverLabel cover={frontmatter.cover} tag={frontmatter.tags?.[0]} />
           </div>
         </div>
       </div>

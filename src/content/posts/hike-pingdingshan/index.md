@@ -5,7 +5,7 @@ pubDate: 2026-11-16T09:00
 tags:
   - "徒步"
   - "Sports"
-cover: ../../../assets/uploads/photo-hike-pingdingshan.jpg
+cover: ../../../assets/uploads/cover-hike-pingdingshan.jpg
 draft: false
 recommend: false
 ---
