@@ -111,7 +111,7 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
         { name: '小面', icon: 'icon-[mdi--noodles]' },
         { name: '养花', icon: 'icon-[tabler--flower]', highlight: true },
         { name: '绿植', icon: 'icon-[tabler--plant-2]', highlight: true },
-        { name: '爬坡上坎', icon: 'icon-[tabler--stairs-up]' },
+        { name: '爬坡', icon: 'icon-[tabler--stairs-up]' },
         { name: '闲逛', icon: 'icon-[tabler--walk]' },
       ],
     },

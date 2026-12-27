@@ -3,7 +3,7 @@ title: "半山崖线步道：挂在山腰上的重庆"
 description: "一边是山崖和树，一边是江和城，这样的步道很重庆。"
 pubDate: 2026-11-24T09:00
 tags:
-  - "山野漫步"
+  - "山野"
   - "徒步"
   - "摄影"
 cover: ../../../assets/uploads/cover-hike-banshan.jpg

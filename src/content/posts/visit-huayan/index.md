@@ -3,8 +3,8 @@ title: "漫游华岩寺：给心找一个安静的下午"
 description: "红墙、古塔、抄经的人，在这里时间好像走得慢一些。"
 pubDate: 2026-12-02T09:00
 tags:
-  - "山野漫步"
-  - "慢生活"
+  - "山野"
+  - "慢活"
   - "摄影"
 cover: ../../../assets/uploads/cover-visit-huayan.jpg
 draft: false

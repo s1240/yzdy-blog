@@ -3,7 +3,7 @@ title: "摆脱复杂代码：我给静态博客装了个后台"
 description: "不租服务器、不建数据库，用网页表单写文章、传照片。记录我的想法和每一步操作。"
 pubDate: 2026-12-25T14:40
 tags:
-  - "数码折腾"
+  - "数码"
   - "博客"
   - "指南"
 cover: ../../../assets/uploads/cover-static-blog-backend.jpg

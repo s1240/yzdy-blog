@@ -3,8 +3,8 @@ title: "大隐隐于市：在热闹里留一块安静"
 description: "不必躲进深山，心静的地方就是山。"
 pubDate: 2026-12-08T09:00
 tags:
-  - "随笔思考"
-  - "慢生活"
+  - "随笔"
+  - "慢活"
 cover: ../../../assets/uploads/cover-hidden-in-city.jpg
 draft: false
 recommend: true

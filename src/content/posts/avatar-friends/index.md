@@ -3,7 +3,7 @@ title: "风过留声：给留言板的 48 位小伙伴"
 description: "没有头像的访客，也值得一张笑脸。记录这套卡通头像的思路、分类和性格。"
 pubDate: 2026-12-25T12:50
 tags:
-  - "随笔思考"
+  - "随笔"
   - "博客"
 cover: ../../../assets/uploads/cover-avatar-friends.jpg
 draft: false

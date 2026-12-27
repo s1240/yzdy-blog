@@ -3,7 +3,7 @@ title: "短视频时代，为什么还要写博客"
 description: "发得慢、看的人少，却完完全全属于自己。"
 pubDate: 2026-12-22T09:00
 tags:
-  - "随笔思考"
+  - "随笔"
   - "博客"
 cover: ../../../assets/uploads/cover-why-blog.jpg
 draft: false
