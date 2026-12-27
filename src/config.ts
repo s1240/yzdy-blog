@@ -101,7 +101,7 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
         { name: '徒步', icon: 'icon-[mdi--hiking]' },
         { name: '摄影', icon: 'icon-[tabler--camera]' },
         { name: '访寺', icon: 'icon-[mdi--temple-buddhist]' },
-        { name: '鲜花', icon: 'icon-[tabler--flower]' },
+        { name: '鲜花', icon: 'icon-[lucide--rose]' },
         { name: '绿植', icon: 'icon-[tabler--plant-2]' },
         { name: '闲逛', icon: 'icon-[tabler--walk]' },
       ],
