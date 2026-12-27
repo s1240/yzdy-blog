@@ -7,7 +7,7 @@ tags:
   - 博客
 cover: ../../../assets/uploads/bd30cd5508b56f07d8ab6a13.jpeg
 pinned: false
-recommend: false
+recommend: true
 draft: false
 video:
   autoplay: false
