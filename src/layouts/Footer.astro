@@ -14,7 +14,7 @@ const showBanner = Astro.url.pathname !== '/'
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 <!-- relative：避免被页头固定的白色装饰图形（HeaderGradient）盖住 -->
 <footer class="relative">
-  <div class="py-4 flex-none border-x border-border/50 global-layout-width mx-auto">
+  <div class="py-4 flex-none border-x border-line global-layout-width mx-auto">
     <div class="pb-8">
       {
         showBanner && (
@@ -24,7 +24,7 @@ const showBanner = Astro.url.pathname !== '/'
         )
       }
       <div
-        class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-border/50"
+        class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-line"
       >
         {FOOTER_LINKS.map((link) => <FooterLink href={link.url}>{link.name}</FooterLink>)}
       </div>
