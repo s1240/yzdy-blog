@@ -193,7 +193,7 @@ export const TAGS_CONFIG: TagsConfig = {
 export const PHOTOS_CONFIG: PhotosConfig = {
   title: 'Photos',
   description: 'Here I will record some photos taken in daily life.',
-  introduce: 'Capturing the lovely, interesting moments of life',
+  introduce: 'Capturing the lovely, interesting moments of life.',
   pageSize: 8, // 每页显示几个相册
 }
 
