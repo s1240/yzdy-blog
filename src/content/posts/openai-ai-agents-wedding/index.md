@@ -6,6 +6,7 @@ tags:
   - "AI"
   - "OpenAI"
   - "Agent"
+cover: ../../../assets/uploads/cover-ai-helper.jpg
 draft: false
 recommend: true
 ---
