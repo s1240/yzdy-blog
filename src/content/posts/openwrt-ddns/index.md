@@ -4,6 +4,7 @@ description: "在外面访问家里的设备很诱人，但别把路由器直接
 pubDate: 2026-12-16T09:00
 tags:
   - "Digital"
+  - "通信"
   - "家居"
 cover: ../../../assets/uploads/cover-openwrt-ddns.jpg
 draft: false
