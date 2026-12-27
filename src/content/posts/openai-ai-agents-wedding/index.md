@@ -5,7 +5,7 @@ pubDate: 2026-12-27T15:00
 tags:
   - AI Tech
   - 博客
-cover: ../../../assets/uploads/bd30cd5508b56f07d8ab6a13.jpeg
+cover: ../../../assets/uploads/8a6fa652929182beb90624e9.jpeg
 pinned: false
 recommend: false
 draft: false
