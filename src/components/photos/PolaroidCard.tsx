@@ -13,7 +13,7 @@ interface Props {
   isClicked?: boolean
 }
 
-// 相册页所有预览统一用 4x3（与模板一致）；首页精选仍按横竖图区分
+// 相册页和首页的预览（带 thumb 的）统一用模板的 w-20 h-16
 const polaroidVariants: Record<PolaroidVariant | 'album', string> = {
   '1x1': 'w-20 h-20',
   '4x5': 'w-20 h-24',

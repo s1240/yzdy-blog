@@ -2,8 +2,9 @@
 // 首页的一排相片：样式与相册页一致，每次打开随机换一批，宽度与上面的爱好标签对齐
 import RandomPhotos from '~/components/photos/RandomPhotos'
 import { PhotosList } from '~/lib/photos'
+import { withThumbs } from '~/lib/photo-thumbs'
 
-const pool = PhotosList.flatMap((album) => album.photos)
+const pool = await withThumbs(PhotosList.flatMap((album) => album.photos))
 ---
 
 {
