@@ -1,17 +1,12 @@
 ---
 // 首页小剧场：两个人从小红书认识到走在一起。
 // 舞台地面就是下方的栏目横线；全部用 currentColor，跟随深浅主题。
-const trees = [28, 62, 300, 336]
-const windows = [0, 1, 2, 3, 4]
+const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 ---
 
 <div class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
-  <svg viewBox="0 0 360 150" class="block w-full h-auto cursor-pointer" role="img"
-    aria-label="动画：爱电脑网络的他和爱养花的她在小红书认识聊天，一个月后在重庆观音桥见面、吃饭、看电影，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
-    <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle">
-      <text data-caption x="180" y="14" letter-spacing="1.5" opacity="0.6"></text>
-    </g>
-
+  <svg viewBox="0 12 360 138" class="block w-full h-auto cursor-pointer" role="img"
+    aria-label="动画：爱电脑网络的他和爱养花的她在小红书认识聊天，一个月后在重庆观音桥辣椒雕塑旁见面，她递给他一杯奶茶，一起去看水晶圣诞树、吃饭、坐同一排看电影，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
     <g data-fade>
       <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
         <!-- 0 小红书认识：他爱电脑网络，她爱养花绿植 -->
@@ -30,12 +25,50 @@ const windows = [0, 1, 2, 3, 4]
           </g>
         </g>
 
-        <!-- 1 观音桥见面 -->
-        <g data-scene="1" opacity="0.42">
-          <path d="M14 150V66h34v84M54 150V46h26v104M280 150V54h30v96M316 150V78h30v72"></path>
-          {windows.map((i) => <path d={`M22 ${78 + i * 13}h6M34 ${78 + i * 13}h6M62 ${58 + i * 16}h10M289 ${66 + i * 15}h12M324 ${90 + i * 11}h14`} />)}
-          <path d="M106 150V52M254 150V52M100 52h160M106 66h148"></path>
-          <text x="180" y="63" fill="currentColor" stroke="none" font-size="10" text-anchor="middle" letter-spacing="4">观音桥步行街</text>
+        <!-- 1 观音桥见面：新港城巨幕、辣椒雕塑、地下商场扶梯 -->
+        <g data-scene="1">
+          <g opacity="0.3">
+            <path d="M186 150V34h30v116M224 150V62h24v88"></path>
+            {floors.map((i) => <path d={`M190 ${44 + i * 11}h22`} />)}
+            <path d="M10 150V42h108v108"></path>
+            <path d="M20 50h88l-5 7v30l5 7H20l5-7V57z"></path>
+            <path d="M30 88V70h9v10h8V62h11v20h9V68h10v20M82 88V60h11v28"></path>
+            <text x="64" y="37" fill="currentColor" stroke="none" font-size="9" text-anchor="middle" letter-spacing="1">新港城 NEWHK</text>
+          </g>
+          <!-- 辣椒雕塑 -->
+          <g opacity="0.7">
+            <path fill="currentColor" d="M141 58q9-5 18 0q6 13-1 25q-6 10 2 21q6 13 19 13q-14 11-28 0q-13-13-7-28q5-10-2-18q-4-6-1-13z"></path>
+            <path fill="currentColor" d="M139 59q11-16 22 0z"></path>
+            <path d="M150 50q-2-12 1-27" stroke-width="2.6"></path>
+            <path d="M126 104a8 8 0 1 0 .1 0M119 108q-7-2-6-10q3 6 9 7M133 108q7-2 6-10q-3 6-9 7M122 115q4 4 8 0"></path>
+            <path d="M183 100a8 8 0 1 0 .1 0M176 104q-7-2-6-10q3 6 9 7M190 104q7-2 6-10q-3 6-9 7M179 111q4 4 8 0"></path>
+            <path d="M108 150q4-22 44-22t44 22"></path>
+            <text x="152" y="144" fill="currentColor" stroke="none" font-size="9" text-anchor="middle">观音桥好吃街</text>
+          </g>
+          <!-- 从地下商场上来的扶梯 -->
+          <g opacity="0.55">
+            <path d="M258 70q44-14 92 0M264 68v60M346 68v82"></path>
+            <text x="305" y="78" fill="currentColor" stroke="none" font-size="9" text-anchor="middle">地下商场</text>
+            <path d="M252 124h22l58 26M274 134l36 16"></path>
+            <path data-steps d="M262 149L346 188" stroke-dasharray="3 7" stroke-width="3"></path>
+          </g>
+        </g>
+
+        <!-- 8 水晶圣诞树：商场里从下往上亮灯 -->
+        <g data-scene="8">
+          <g opacity="0.25">
+            <path d="M0 62Q90 38 180 40T360 30M0 96Q90 80 180 82T360 72"></path>
+            <path d="M12 90l8-18l8 18zM34 86l10-24l10 24zM306 68l9-22l9 22zM330 70l7-17l7 17z"></path>
+            <path d="M0 112h70M290 112h70M0 126h60M300 126h60"></path>
+          </g>
+          <path d="M177 150V30M183 150V30" opacity="0.4"></path>
+          <g data-tree fill="currentColor" stroke="none"></g>
+          <path d="M180 30v-12M180 24l-7-6M180 24l7-6M180 20l-4-6M180 20l4-6"></path>
+          <g data-crowd fill="currentColor" stroke="none" opacity="0.5">
+            <circle cx="268" cy="134" r="6"></circle><circle cx="292" cy="138" r="6"></circle><circle cx="316" cy="132" r="6"></circle><circle cx="342" cy="137" r="6"></circle>
+            <path d="M259 150q1-10 9-10t9 10zM283 150q1-7 9-7t9 7zM307 150q1-12 9-12t9 12zM333 150q1-8 9-8t9 8z"></path>
+            <path d="M272 112h8v13h-8zM299 118h8v13h-8zM322 108h8v13h-8z"></path>
+          </g>
         </g>
 
         <!-- 2 吃饭 -->
@@ -50,15 +83,25 @@ const windows = [0, 1, 2, 3, 4]
           <path d="M118 128h26M118 128v22M118 128V100M242 128h-26M242 128v22M242 128V100" opacity="0.6"></path>
         </g>
 
-        <!-- 3 看电影 -->
+        <!-- 3 看电影：从后排看过去，两个人坐在同一排 -->
         <g data-scene="3">
-          <rect x="236" y="34" width="108" height="70" rx="3"></rect>
+          <path d="M70 24Q180 14 290 24V78Q180 70 70 78z"></path>
           <g data-film opacity="0.45">
-            <path d="M246 92l24-26 18 18 14-14 30 22"></path>
-            <circle cx="322" cy="52" r="6"></circle>
+            <path d="M92 70l40-30 26 20 24-18 46 28"></path>
+            <circle cx="252" cy="38" r="6"></circle>
           </g>
-          <path d="M236 70L150 92M236 76L160 108" opacity="0.15"></path>
-          <path d="M70 100v30h30M128 100v30h30M84 130v20M142 130v20" stroke-width="3" opacity="0.45"></path>
+          <g fill="currentColor" stroke="none">
+            <path d="M148 122q0-18 16-18t16 18zM142 130q4-12 22-12t22 12z"></path>
+            <circle cx="164" cy="99" r="10"></circle>
+            <path d="M155 95q0-11 12-10q9 1 8 9q-8-5-20 1z"></path>
+            <g data-her class="stroke-background" stroke-width="4.5" paint-order="stroke">
+              <path d="M182 122q0-17 15-17t15 17zM176 130q4-12 21-12t21 12z"></path>
+              <path d="M186 101q0-14 12-13q13 0 12 14q0 7 3 11q-5 3-9 0h-13q-5 3-9 0q4-4 4-12z"></path>
+            </g>
+          </g>
+          <g class="fill-background" stroke-width="1.6" stroke-opacity="0.55">
+            <path d="M38 150v-18q0-8 8-8h28q8 0 8 8v18M92 150v-18q0-8 8-8h28q8 0 8 8v18M146 150v-18q0-8 8-8h20q8 0 8 8v18M184 150v-18q0-8 8-8h20q8 0 8 8v18M230 150v-18q0-8 8-8h28q8 0 8 8v18M284 150v-18q0-8 8-8h28q8 0 8 8v18"></path>
+          </g>
         </g>
 
         <!-- 4 平顶山公园：江面、大桥、货船、区界路牌、树荫步道 -->
@@ -122,11 +165,9 @@ const windows = [0, 1, 2, 3, 4]
 
 <script>
   const NS = 'http://www.w3.org/2000/svg'
-  const CAPTIONS = [
-    '小红书 · 认识你', '一个月后 · 重庆观音桥', '一起吃饭', '一起看电影',
-    '徒步 · 平顶山公园', '徒步 · 半山崖线', '华岩寺 · 许愿祈福', '走到一起 · 花开有你',
-  ]
-  const LENGTHS = [10, 6, 5, 5, 6, 6, 6.5, 8]
+  // 播放顺序（对应 data-scene 编号）：认识、见面、圣诞树、吃饭、电影、三处出游、结局
+  const ORDER = [0, 1, 8, 2, 3, 4, 5, 6, 7]
+  const LENGTHS = [10, 10, 7, 5, 6, 6, 6, 6.5, 8]
   const TOTAL = LENGTHS.reduce((a, b) => a + b, 0)
 
   function el(parent: Element, name: string, attrs: Record<string, string | number>) {
@@ -269,28 +310,44 @@ const windows = [0, 1, 2, 3, 4]
     const people = svg.querySelector('[data-people]') as SVGGElement
     const extra = svg.querySelector('[data-extra]') as SVGGElement
     const fade = svg.querySelector('[data-fade]') as SVGGElement
-    const caption = svg.querySelector('[data-caption]') as SVGTextElement
     const scenes = Array.prototype.slice.call(svg.querySelectorAll('[data-scene]')) as SVGGElement[]
     const steam = svg.querySelector('[data-steam]') as SVGElement
     const smoke = svg.querySelector('[data-smoke]') as SVGElement
     const film = svg.querySelector('[data-film]') as SVGElement
+    const steps = svg.querySelector('[data-steps]') as SVGElement
     const boat = svg.querySelector('[data-boat]') as SVGElement
+    const herSeat = svg.querySelector('[data-her]') as SVGElement
+    // 圣诞树：11 层枝叶，下宽上窄
+    const tree = svg.querySelector('[data-tree]') as SVGElement
+    const layers: Element[] = []
+    for (let n = 0; n < 11; n++) {
+      const y = 134 - n * 9.8
+      const w = 62 - n * 5.1
+      let d = 'M180 ' + (y - 11)
+      d += 'Q' + (180 - w * 0.45) + ' ' + (y - 6) + ' ' + (180 - w) + ' ' + (y + 3)
+      for (let k = 1; k <= 8; k++) {
+        d += 'L' + (180 - w + (w * 2 * (k - 0.5)) / 8).toFixed(1) + ' ' + (y - 2) + 'L' + (180 - w + (w * 2 * k) / 8).toFixed(1) + ' ' + (y + (k === 8 ? 3 : 5))
+      }
+      d += 'Q' + (180 + w * 0.45) + ' ' + (y - 6) + ' 180 ' + (y - 11) + 'Z'
+      layers.push(el(tree, 'path', { d: d, opacity: 0.2 }))
+    }
     const him = person(people, false)
     const her = person(people, true)
     const shown = scenes.map((g) => g.getAttribute('opacity') || '1')
 
     function render(time: number) {
       let t = time % TOTAL
-      let i = 0
-      while (t >= LENGTHS[i]) t -= LENGTHS[i++]
-      const len = LENGTHS[i]
+      let step = 0
+      while (t >= LENGTHS[step]) t -= LENGTHS[step++]
+      const i = ORDER[step]
+      const len = LENGTHS[step]
       const k = t / len
       const alpha = Math.min(ease(t / 0.5), ease((len - t) / 0.5))
       fade.setAttribute('opacity', alpha.toFixed(2))
-      caption.textContent = CAPTIONS[i]
-      caption.setAttribute('opacity', (alpha * 0.65).toFixed(2))
+      // 电影院是从后排看的画面，不用侧身小人
+      people.setAttribute('display', i === 3 ? 'none' : 'inline')
       scenes.forEach((g, n) => {
-        g.setAttribute('display', n === i ? 'inline' : 'none')
+        g.setAttribute('display', g.getAttribute('data-scene') === String(i) ? 'inline' : 'none')
         g.setAttribute('opacity', shown[n])
       })
       while (extra.firstChild) extra.removeChild(extra.firstChild)
@@ -307,15 +364,51 @@ const windows = [0, 1, 2, 3, 4]
         const q = (t / 2.6) % 1
         heart(extra, mix(120, 240, q), 66 - Math.sin(q * Math.PI) * 20, 0.8, Math.sin(q * Math.PI) * 0.9)
       } else if (i === 1) {
-        // 他带着一枝花来见她
-        const q = ease(t / 2.6)
-        const moving = t < 2.6
-        const give = ease((t - 2.8) / 0.8)
-        him({ x: mix(30, 160, q), dir: 1, walk: moving ? q * 19 : null, front: [mix(6, 16, give), mix(10, 6, give)] })
-        her({ x: mix(330, 200, q), dir: -1, walk: moving ? q * 19 : null, front: give > 0 ? [mix(3, 15, give), mix(19, 8, give)] : undefined })
-        flower(extra, mix(mix(30, 160, q) + 7, 181, give), mix(106, 103, give), 1.1, 1)
-        if (t > 3.6) heart(extra, 180, 84 - (t - 3.6) * 4, 1, ease((t - 3.6) / 0.6))
-        petals(extra, t, 9)
+        // 他在辣椒雕塑旁等；她从地下商场坐扶梯上来，递给他一杯奶茶，再一起走去看树
+        const ride = ease(t / 3.2)
+        const step = ease((t - 3.2) / 1.2)
+        const give = ease((t - 4.6) / 0.8)
+        const leave = ease((t - 7.6) / 2.4)
+        const leaving = t > 7.6
+        const herX = leaving ? mix(238, 148, leave) : mix(mix(328, 270, ride), 238, step)
+        const herY = mix(206, 149, ride)
+        const hisX = leaving ? mix(205, 115, leave) : 205
+        steps.setAttribute('stroke-dashoffset', ((t * 14) % 10).toFixed(1))
+        him({
+          x: hisX, dir: leaving ? -1 : 1, walk: leaving ? leave * 16 : null,
+          front: leaving ? [13, 9] : [mix(3, 15, give), mix(19, 8, give)],
+        })
+        her({
+          x: herX, y: herY, dir: -1, walk: leaving ? leave * 16 + 1.2 : t > 3.2 && t < 4.4 ? step * 8 : null,
+          front: leaving ? undefined : [mix(10, 15, ease((t - 4) / 0.5)) - ease((t - 5.6) / 0.6) * 12, mix(12, 8, ease((t - 4) / 0.5)) + ease((t - 5.6) / 0.6) * 10],
+        })
+        // 奶茶：先在她手里，递到他手里
+        let cx = herX - mix(10, 15, ease((t - 4) / 0.5)), cy = herY - 45 + mix(12, 8, ease((t - 4) / 0.5))
+        if (t > 5.4) { cx = leaving ? hisX - 13 : hisX + 15; cy = leaving ? 113 : 112 }
+        const cup = el(extra, 'g', { transform: 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')', stroke: 'currentColor', 'stroke-width': 1.3 })
+        el(cup, 'path', { d: 'M-4.5-6h9l-2 12h-5z', class: 'fill-background' })
+        el(cup, 'path', { d: 'M-5.5-6h11M1-6l3-7', fill: 'none' })
+        el(cup, 'path', { d: 'M-2 3h.1M1 3h.1M-0.5 1h.1', 'stroke-width': 2, 'stroke-linecap': 'round' })
+        if (t > 3.8 && !leaving) bubble(extra, '给你带的奶茶', 232, 52, (t - 3.8) / 0.4)
+        if (t > 5.8 && !leaving) heart(extra, 220, 92 - (t - 5.8) * 4, 1, ease((t - 5.8) / 0.6))
+        if (leaving) bubble(extra, '去看圣诞树吧', mix(150, 100, leave), 52, (t - 7.8) / 0.4)
+      } else if (i === 8) {
+        // 一起看树亮灯
+        him({ x: 66, dir: 1, walk: null, back: [-4, 18], front: [13, -2], phone: true })
+        her({ x: 98, dir: 1, walk: null })
+        layers.forEach((p, n) => {
+          const on = ease((t - 0.8 - n * 0.32) / 0.5)
+          const twinkle = on * (0.08 * Math.sin(t * 5 + n * 1.7))
+          p.setAttribute('opacity', (0.18 + on * 0.62 + twinkle).toFixed(2))
+        })
+        for (let n = 0; n < 26; n++) {
+          const u = (t / 5 + n * 0.29) % 1
+          el(extra, 'circle', {
+            cx: (((n * 97) % 350) + 5 + Math.sin(u * 8 + n) * 5).toFixed(1), cy: (14 + u * 134).toFixed(1),
+            r: n % 3 ? 1 : 1.6, fill: 'currentColor', opacity: (Math.sin(u * Math.PI) * 0.5).toFixed(2),
+          })
+        }
+        if (t > 4.6) heart(extra, 92, 66 - (t - 4.6) * 3, 1, ease((t - 4.6) / 0.6))
       } else if (i === 2) {
         const bite = (p: number) => { const u = ease(Math.sin(t * 2.6 + p) * 1.4); return [mix(17, 6, u), mix(10, -3, u)] }
         him({ x: 132, dir: 1, sit: true, front: bite(0), back: [15, 14] })
@@ -323,14 +416,11 @@ const windows = [0, 1, 2, 3, 4]
         steam.setAttribute('transform', 'translate(0 ' + (-(t % 1.5) * 3).toFixed(1) + ')')
         if (t > 2) heart(extra, 180, 72 - (t - 2) * 3, 0.8, ease((t - 2) / 0.6))
       } else if (i === 3) {
-        const close = ease((t - 1.6) / 1)
-        him({ x: 84, dir: 1, sit: true, front: [mix(12, 17, close), mix(15, 11, close)] })
-        her({ x: 142 - close * 16, dir: 1, sit: true, lean: -close * 5 })
+        // 她靠到他肩上
+        const close = ease((t - 1.6) / 1.2)
+        herSeat.setAttribute('transform', 'translate(' + (7 - close * 10).toFixed(1) + ' ' + (close * 2).toFixed(1) + ') rotate(' + (-close * 12).toFixed(1) + ' 197 122)')
         film.setAttribute('transform', 'translate(' + (Math.sin(t * 1.3) * 3).toFixed(1) + ' 0)')
-        if (t > 2.4) {
-          heart(extra, 110, 64 - (t - 2.4) * 4, 0.9, ease((t - 2.4) / 0.6))
-          heart(extra, 290, 70, 2.6, ease((t - 2.4) / 0.6) * 0.7)
-        }
+        if (t > 2.6) heart(extra, 178, 82 - (t - 2.6) * 4, 1, ease((t - 2.6) / 0.6))
       } else if (i === 4) {
         // 牵手走在江边
         const x = mix(78, 232, k)
