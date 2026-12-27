@@ -37,13 +37,13 @@ const recentPosts = (await getNumPosts(size + pinnedPosts.length)).filter((post)
 showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts.length))
 // 首页口号：周一到周日依次轮换
 const SLOGANS = [
-  '大隐隐于市，至雅雅于心',
-  '清欢欢于简，长乐乐于常',
-  '闲行行于野，静读读于窗',
-  '细品品于茶，慢写写于灯',
-  '远望望于山，深思思于夜',
-  '漫步步于巷，小酌酌于暮',
-  '养花花于院，归真真于朴',
+  '大隐隐于市　至雅雅于心',
+  '清欢欢于简　长乐乐于常',
+  '闲行行于野　静读读于窗',
+  '细品品于茶　慢写写于灯',
+  '远望望于山　深思思于夜',
+  '漫步步于巷　小酌酌于暮',
+  '养花花于院　归真真于朴',
 ]
 ---
 
