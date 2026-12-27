@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 import type { PhotoData } from '~/types'
 import { cn } from '~/lib/utils'
 import PolaroidStack from './PolaroidStack'
@@ -11,6 +13,18 @@ interface Props {
 }
 
 const { photoData, class: className } = Astro.props
+
+// 预览用压缩小图（240×192，够 3 倍屏），点开后仍加载大图
+const previews = await Promise.all(
+  photoData.map((timeline) =>
+    Promise.all(
+      timeline.photos.map(async (photo) => ({
+        ...photo,
+        thumb: (await getImage({ src: photo.src as ImageMetadata, width: 240, height: 192, fit: 'cover', format: 'webp', quality: 70 })).src,
+      })),
+    ),
+  ),
+)
 ---
 
 <div class={cn(className)}>
@@ -42,7 +56,7 @@ const { photoData, class: className } = Astro.props
               {timeline.description && <span class="text-sm">{timeline.description}</span>}
             </div>
             <div class="mt-4 py-2 sm:py-4">
-              <PolaroidStack photos={timeline.photos} title={timeline.title} description={timeline.description} client:visible />
+              <PolaroidStack photos={previews[index]} title={timeline.title} description={timeline.description} client:visible />
             </div>
           </div>
         </div>

@@ -13,11 +13,12 @@ interface Props {
   isClicked?: boolean
 }
 
-// 相册实际只用两种：竖图 3x4、横图 4x3（由 src/lib/photos.ts 按照片比例自动判断）
-const polaroidVariants: Record<PolaroidVariant, string> = {
+// 相册页所有预览统一用 4x3（与模板一致）；首页精选仍按横竖图区分
+const polaroidVariants: Record<PolaroidVariant | 'album', string> = {
   '1x1': 'w-20 h-20',
   '4x5': 'w-20 h-24',
   '4x3': 'w-24 h-[4.5rem]',
+  album: 'w-20 h-16',
   '3x4': 'w-[4.5rem] h-24',
   '9x16': 'w-20 h-32',
 }
@@ -28,7 +29,7 @@ const PolaroidCard: React.FC<Props> = ({ photo, index, totalPhotos, rotation, va
   const moveDistance = index === 0 ? 0 : 25 // 第一张20px，第二张40px，第三张60px...
 
   // 处理图片源：支持字符串路径和 Astro ImageMetadata 对象
-  const imgSrc = typeof photo.src === 'string' ? photo.src : photo.src.src
+  const imgSrc = photo.thumb ?? (typeof photo.src === 'string' ? photo.src : photo.src.src)
   const imgWidth = typeof photo.src === 'string' ? photo.width : photo.src.width
   const imgHeight = typeof photo.src === 'string' ? photo.height : photo.src.height
 
@@ -37,7 +38,7 @@ const PolaroidCard: React.FC<Props> = ({ photo, index, totalPhotos, rotation, va
       className={cn(
         'inline-block relative bg-white border border-gray-200 shadow-lg cursor-pointer',
         'p-1 sm:p-1.5 transition-shadow duration-300 hover:shadow-xl',
-        polaroidVariants[variant],
+        polaroidVariants[photo.thumb ? 'album' : variant],
         '-ml-6 sm:-ml-4 -mt-3'
       )}
       style={{

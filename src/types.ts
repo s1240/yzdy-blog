@@ -193,6 +193,7 @@ export type PolaroidVariant = '1x1' | '4x5' | '4x3' | '3x4' | '9x16'
  */
 export interface Photo {
   src: string | ImageMetadata
+  thumb?: string
   alt: string
   width: number
   height: number
