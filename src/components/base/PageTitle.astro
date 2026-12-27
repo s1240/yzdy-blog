@@ -11,5 +11,5 @@ const { title, introduce } = Astro.props
   {title}
 </h1>
 <div class="pro text-muted-foreground">
-  <p class="mt-2">{introduce}<slot /></p>
+  <p class="mt-2"><slot name="before" />{introduce}<slot /></p>
 </div>
