@@ -183,7 +183,7 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
   const NS = 'http://www.w3.org/2000/svg'
   // 播放顺序（对应 data-scene 编号）：认识、见面、圣诞树、吃饭、电影、三处出游、结局
   const ORDER = [0, 1, 8, 2, 3, 4, 5, 6, 7]
-  const LENGTHS = [11.5, 18.5, 7, 5, 6, 6, 6, 6.5, 8]
+  const LENGTHS = [11.5, 19.8, 7, 5, 6, 6, 6, 6.5, 8]
   const TOTAL = LENGTHS.reduce((a, b) => a + b, 0)
 
   function el(parent: Element, name: string, attrs: Record<string, string | number>) {
@@ -415,10 +415,10 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         const rest = ease((t - 6.4) / 2) // 放下手机后走向他
         const herCalling = t < 6
         const hisCalling = t < 7.6
-        const GIVE = 14.2 // 递奶茶
+        const GIVE = 15 // 递奶茶
         const give = ease((t - GIVE - 0.4) / 0.9)
-        const leave = ease((t - 16.2) / 2.2)
-        const leaving = t > 16.2
+        const leave = ease((t - 17.3) / 2.2)
+        const leaving = t > 17.3
         // 看见她之前左右张望
         const looking = t < 7 && Math.floor(t / 0.9) % 2 === 0 ? -1 : 1
         const hisX = leaving ? mix(92, 24, leave) : 92
@@ -459,6 +459,8 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         if (t > 9.8 && t < 11.4) bubble(extra, '你怎么知道是我？', 84, 56, (t - 9.8) / 0.4)
         if (t > 11.4 && t < 15) bubble(extra, '你拿着手机东张西望找人。', 150, 34, (t - 11.4) / 0.4)
         if (t > 13 && t < 15) bubble(extra, '你这么聪明啊。', 80, 56, (t - 13) / 0.4)
+        if (t > GIVE && !leaving) bubble(extra, '给你带的奶茶', 150, 52, (t - GIVE) / 0.4)
+        if (leaving) bubble(extra, '去看圣诞树吧', mix(96, 60, leave), 52, (t - 17.5) / 0.4)
         if (t > GIVE + 1.2 && !leaving) heart(extra, 107, 90 - (t - GIVE - 1.2) * 4, 1, ease((t - GIVE - 1.2) / 0.6))
       } else if (i === 8) {
         // 一起看树亮灯
