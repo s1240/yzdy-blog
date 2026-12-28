@@ -1,81 +1,12 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
-
-// 后台入口：只是一组直达链接，实际操作仍在各自的网站上（需要登录）
-const CMS = 'https://app.pagescms.org/github/s1240/yzdy-blog/main'
-
-const groups = [
-  {
-    title: '文章',
-    items: [
-      { name: '写文章', note: '新建一篇', url: `${CMS}/collection/posts/new`, icon: 'icon-[mdi--pencil-plus-outline]' },
-      { name: '文章管理', note: '修改、草稿、置顶、删除', url: `${CMS}/collection/posts`, icon: 'icon-[mdi--file-document-multiple-outline]' },
-    ],
-  },
-  {
-    title: '相册与素材',
-    items: [
-      { name: '相册管理', note: '新建相册、加照片', url: `${CMS}/file/albums`, icon: 'icon-[mdi--image-album]' },
-      { name: '相册照片', note: '相册的图片仓库', url: `${CMS}/media/photos`, icon: 'icon-[mdi--camera-outline]' },
-      { name: '文章图片', note: '封面和插图仓库', url: `${CMS}/media/images`, icon: 'icon-[mdi--image-multiple-outline]' },
-      { name: '视频库', note: '文章视频仓库', url: `${CMS}/media/videos`, icon: 'icon-[mdi--video-outline]' },
-    ],
-  },
-  {
-    title: '互动与维护',
-    items: [
-      { name: '评论管理', note: '点评论区的齿轮登录', url: '/guestbook', icon: 'icon-[mdi--comment-text-multiple-outline]' },
-      { name: '发布状态', note: '绿勾表示已上线', url: 'https://github.com/s1240/yzdy-blog/commits/main', icon: 'icon-[mdi--check-circle-outline]' },
-      { name: '服务器', note: 'Cloudflare 控制台', url: 'https://dash.cloudflare.com', icon: 'icon-[mdi--cloud-outline]' },
-      { name: '查看网站', note: '回到首页', url: '/', icon: 'icon-[mdi--home-outline]' },
-    ],
-  },
-]
-
-const steps = [
-  { title: '发一篇文章', text: '写文章 → 填标题、简介、时间 → 选封面 → 写正文（插图：新的一行输入 /）→ 保存' },
-  { title: '加相册照片', text: '相册管理 → 选相册或新建 → 添加照片 → 保存' },
-  { title: '确认上线', text: '保存后等几分钟 → 发布状态出现绿勾 → 查看网站' },
-]
+import AdminPanel from '~/components/base/AdminPanel.astro'
 ---
 
 <Layout title="后台" description="博客后台入口" noindex>
   <div class="px-6 sm:px-8 py-8">
     <PageTitle title="后台" introduce="点图标直接进入对应页面，需要登录才能操作。" />
-    {
-      groups.map((group) => (
-        <section class="mt-6">
-          <h2 class="mb-3 text-sm font-semibold text-muted-foreground">{group.title}</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {group.items.map((item) => (
-              <a
-                href={item.url}
-                target={item.url.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer nofollow"
-                class="flex flex-col items-center gap-1 rounded-xl border border-border px-2 py-4 text-center hover:border-primary"
-              >
-                <span class:list={[item.icon, 'size-8 text-primary']} />
-                <span class="text-sm text-foreground">{item.name}</span>
-                <span class="text-xs text-muted-foreground">{item.note}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))
-    }
-    <section class="mt-8">
-      <h2 class="mb-3 text-sm font-semibold text-muted-foreground">操作步骤</h2>
-      <dl class="space-y-3 rounded-xl border border-border p-4 text-sm">
-        {
-          steps.map((step) => (
-            <div>
-              <dt class="text-foreground">{step.title}</dt>
-              <dd class="mt-1 text-muted-foreground">{step.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
+    <AdminPanel />
   </div>
 </Layout>

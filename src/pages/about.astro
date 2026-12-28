@@ -3,6 +3,7 @@ import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import Meet2048 from '~/components/base/Meet2048.astro'
+import AdminPanel from '~/components/base/AdminPanel.astro'
 import StoryStage from '~/components/base/StoryStage.astro'
 
 const lines = [
@@ -11,17 +12,26 @@ const lines = [
 ]
 ---
 
-<Layout title="Story" description="大隐隐于市　至雅雅于心。Hidden in the City, Grace Within.">
+<Layout title="Now" description="大隐隐于市　至雅雅于心。Hidden in the City, Grace Within.">
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
-    <PageTitle title="Story" introduce="A quiet corner for life, memories and thoughts." />
+    <PageTitle title="Now" introduce="A quiet corner for life, memories and thoughts." />
 
     <div class="-mx-6 mt-6 sm:-mx-8">
+      <h2 class="px-6 sm:px-8 pb-2 text-sm font-semibold text-muted-foreground">1　动画</h2>
       <StoryStage />
       <SectionDivider />
     </div>
 
     <div class="-mx-6 sm:-mx-8">
+      <h2 class="px-6 sm:px-8 pt-6 text-sm font-semibold text-muted-foreground">2　游戏</h2>
       <Meet2048 />
+      <SectionDivider />
+    </div>
+
+    <div class="pt-6">
+      <h2 class="text-sm font-semibold text-muted-foreground">3　后台</h2>
+      <p class="mt-1 text-sm text-muted-foreground">需要登录才能操作。</p>
+      <AdminPanel />
     </div>
 
     <div class="mt-12 space-y-10 text-center fade-up">
