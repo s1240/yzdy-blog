@@ -5,7 +5,8 @@ import HeaderGradient from '~/components/theme/HeaderGradient.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import HeaderLink from '~/components/base/HeaderLink.astro'
 import SearchSwitch from '~/components/base/SearchSwitch.astro'
-import logo from '~/assets/logo-nav.png?url'
+import logo from '~/assets/logo.svg?url'
+import logoDark from '~/assets/logo-dark.svg?url'
 ---
 
 <HeaderGradient />
@@ -14,7 +15,8 @@ import logo from '~/assets/logo-nav.png?url'
     <!-- logo、导航、工具按钮在任何屏幕都排在一行 -->
     <div class="header-left flex min-w-0 items-center">
       <a href="/" class="pointer-events-auto select-none shrink-0" transition:persist>
-        <img src={logo} width="268" height="144" alt="yina" class="h-6 w-auto min-[390px]:h-7 sm:h-8" />
+        <img src={logo} width="36" height="36" alt="Logo" class="w-9 h-9 dark:hidden" />
+        <img src={logoDark} width="36" height="36" alt="Logo" class="w-9 h-9 hidden dark:block" />
       </a>
       <nav class="site-nav flex items-center whitespace-nowrap sm:gap-1">
         {
@@ -68,7 +70,7 @@ import logo from '~/assets/logo-nav.png?url'
   /* logo 与菜单之间的留白随屏宽增减 */
   .header-left {
     gap: 1rem;
-    gap: clamp(0.5rem, 4.5vw - 0.625rem, 2.5rem);
+    gap: clamp(0.625rem, 4.5vw, 2.5rem);
   }
   .site-nav :global(a) {
     font-size: 0.8125rem;
