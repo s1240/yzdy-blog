@@ -1,7 +1,8 @@
 ---
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
-import AdaptiveVideo from '~/components/base/AdaptiveVideo.astro'
+import SectionDivider from '~/components/base/SectionDivider.astro'
+import StoryStage from '~/components/base/StoryStage.astro'
 
 const lines = [
   ['记录生活', '收藏时光', '沉淀思想'],
@@ -13,17 +14,9 @@ const lines = [
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
     <PageTitle title="Story" introduce="A quiet corner for life, memories and thoughts." />
 
-    <div class="mt-6">
-      <AdaptiveVideo
-        wide="/videos/ina-story.mp4"
-        tall="/videos/ina-story.mp4"
-        poster="/videos/ina-story.jpg"
-        posterTall="/videos/ina-story.jpg"
-        wideDark="/videos/ina-story-dark.mp4"
-        tallDark="/videos/ina-story-dark.mp4"
-        posterDark="/videos/ina-story-dark.jpg"
-        posterTallDark="/videos/ina-story-dark.jpg"
-      />
+    <div class="-mx-6 mt-6 sm:-mx-8">
+      <StoryStage />
+      <SectionDivider />
     </div>
 
     <div class="mt-12 space-y-10 text-center fade-up">
