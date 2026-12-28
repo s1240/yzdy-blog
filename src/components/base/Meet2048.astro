@@ -1,0 +1,191 @@
+---
+// 相遇版 2048：相同的两张合成下一段故事，合到“牵手”算圆满
+---
+
+<section class="meet2048 px-6 sm:px-8 py-6">
+  <h2 class="text-2xl text-foreground">相遇版 2048</h2>
+  <p class="mt-1 text-sm text-muted-foreground">滑动方格，两张相同的会合成下一段故事。合出“牵手”就圆满了。</p>
+  <div class="m-wrap">
+    <div class="m-bar text-sm text-muted-foreground">
+      <span data-status>走到：聊天</span>
+      <button type="button" data-restart class="rounded-lg border border-border px-3 py-1 text-foreground cursor-pointer">重新开始</button>
+    </div>
+    <div class="m-board" tabindex="0" role="application" aria-label="相遇版 2048，可滑动或用方向键">
+      <div class="m-grid" data-grid></div>
+      <div class="m-over" data-over hidden>
+        <p data-msg></p>
+        <button type="button" data-next></button>
+      </div>
+    </div>
+    <p class="m-path text-xs text-muted-foreground" data-path></p>
+  </div>
+</section>
+
+<script>
+  const STORY = [
+    ['💬', '聊天'], ['👋', '见面'], ['🧋', '奶茶'], ['🎄', '看树'], ['🎬', '电影'],
+    ['🥾', '徒步'], ['🙏', '祈福'], ['🤝', '牵手'], ['🌸', '四季'], ['💞', '白头'],
+  ]
+  const GOAL = 8 // 第 8 级：牵手
+  const KEY = 'meet2048'
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.meet2048')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
+    const board = q('.m-board'), grid = q('[data-grid]'), over = q('[data-over]')
+    const msg = q('[data-msg]'), next = q<HTMLButtonElement>('[data-next]'), status = q('[data-status]')
+    q('[data-path]').textContent = STORY.slice(0, GOAL).map((s) => s[1]).join(' → ')
+
+    let cells: number[] = [] // 0 为空，n 表示第 n 段故事
+    let won = false
+    let fresh: number[] = []
+
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cells, won })) } catch {} }
+
+    function add() {
+      const empty = cells.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0)
+      if (!empty.length) return
+      const i = empty[Math.floor(Math.random() * empty.length)]
+      cells[i] = Math.random() < 0.9 ? 1 : 2
+      fresh.push(i)
+    }
+
+    function draw() {
+      grid.innerHTML = ''
+      cells.forEach((v, i) => {
+        const d = document.createElement('div')
+        d.className = 'm-cell' + (v ? ' v' + Math.min(v, STORY.length) : '') + (fresh.includes(i) ? ' pop' : '')
+        if (v) {
+          const [icon, name] = STORY[Math.min(v, STORY.length) - 1]
+          d.innerHTML = '<b>' + icon + '</b><span>' + name + '</span>'
+        }
+        grid.appendChild(d)
+      })
+      status.textContent = '走到：' + STORY[Math.min(Math.max(...cells), STORY.length) - 1][1]
+    }
+
+    function show(text: string, button: string, action: () => void) {
+      msg.textContent = text
+      next.textContent = button
+      next.onclick = action
+      over.hidden = false
+    }
+
+    function start() {
+      cells = Array(16).fill(0)
+      won = false
+      fresh = []
+      over.hidden = true
+      add(); add(); draw(); save()
+    }
+
+    // 方向：0 左 1 右 2 上 3 下
+    function move(dir: number) {
+      if (!over.hidden) return
+      const before = cells.join()
+      fresh = []
+      for (let n = 0; n < 4; n++) {
+        const line = [0, 1, 2, 3].map((k) => {
+          const p = dir % 2 ? 3 - k : k
+          return dir < 2 ? n * 4 + p : p * 4 + n
+        })
+        const tiles = line.map((i) => cells[i]).filter(Boolean)
+        const out: number[] = []
+        const merged: number[] = []
+        for (let k = 0; k < tiles.length; k++) {
+          if (tiles[k] === tiles[k + 1]) { merged.push(out.length); out.push(tiles[k] + 1); k++ }
+          else out.push(tiles[k])
+        }
+        line.forEach((i, k) => { cells[i] = out[k] || 0 })
+        merged.forEach((k) => fresh.push(line[k]))
+      }
+      if (cells.join() === before) return
+      add()
+      const first = !won && Math.max(...cells) >= GOAL
+      if (first) won = true
+      draw(); save()
+      if (first) {
+        party()
+        show('牵手啦！往后的每个四季，都一起走。', '继续走下去', () => { over.hidden = true })
+      } else if (stuck()) {
+        show('格子满了，再相遇一次吧。', '重新开始', start)
+      }
+    }
+
+    const stuck = () => cells.every((v, i) => v && (i % 4 === 3 || v !== cells[i + 1]) && (i > 11 || v !== cells[i + 4]))
+
+    // 礼花
+    function party() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const icons = ['🌸', '💛', '✨', '🎉', '🌿']
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span')
+        s.className = 'm-bit'
+        s.textContent = icons[i % icons.length]
+        s.style.left = Math.random() * 100 + '%'
+        s.style.animationDelay = Math.random() * 0.8 + 's'
+        board.appendChild(s)
+        setTimeout(() => s.remove(), 3500)
+      }
+    }
+
+    board.addEventListener('keydown', (e) => {
+      const d = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key)
+      if (d >= 0) { e.preventDefault(); move(d) }
+    })
+    let sx = 0, sy = 0, down = false
+    board.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sy = e.clientY; board.focus({ preventScroll: true }) })
+    board.addEventListener('pointercancel', () => { down = false })
+    board.addEventListener('pointerup', (e) => {
+      if (!down) return
+      down = false
+      const dx = e.clientX - sx, dy = e.clientY - sy
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return
+      move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 0) : dy > 0 ? 3 : 2)
+    })
+    q('[data-restart]').addEventListener('click', start)
+
+    try {
+      const old = JSON.parse(localStorage.getItem(KEY) || 'null')
+      if (old && old.cells.length === 16) {
+        cells = old.cells
+        won = old.won
+        draw()
+        if (stuck()) show('格子满了，再相遇一次吧。', '重新开始', start)
+        return
+      }
+    } catch {}
+    start()
+  }
+
+  document.addEventListener('astro:page-load', init)
+  init()
+</script>
+
+<style is:global>
+  .meet2048 .m-wrap { max-width: 22rem; margin: 1rem auto 0; }
+  .meet2048 .m-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+  .meet2048 .m-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.5rem; background: rgba(128, 128, 128, 0.1); color: #3f2f14; line-height: 1.2; }
+  .meet2048 .m-cell b { font-size: 1.6rem; font-weight: 400; }
+  .meet2048 .m-cell span { font-size: 0.75rem; }
+  .meet2048 .v1 { background: #f7f1e6; }
+  .meet2048 .v2 { background: #f3e8d2; }
+  .meet2048 .v3 { background: #efdcb8; }
+  .meet2048 .v4 { background: #e9cf9c; }
+  .meet2048 .v5 { background: #e2c07f; }
+  .meet2048 .v6 { background: #d9ae62; }
+  .meet2048 .v7 { background: #cd9b48; }
+  .meet2048 .v8, .meet2048 .v9, .meet2048 .v10 { background: #9a6a1f; color: #fff; }
+  .meet2048 .pop { animation: m-pop 0.18s ease-out; }
+  .meet2048 .m-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; text-align: center; background: rgba(154, 106, 31, 0.92); color: #fff; }
+  .meet2048 .m-over[hidden] { display: none; }
+  .meet2048 .m-over button { border: 1px solid #fff; border-radius: 0.5rem; padding: 0.3rem 1rem; cursor: pointer; }
+  .meet2048 .m-path { margin-top: 0.6rem; text-align: center; }
+  .meet2048 .m-bit { position: absolute; top: -1.5rem; z-index: 2; pointer-events: none; animation: m-fall 2.4s ease-in forwards; }
+  @keyframes m-pop { from { transform: scale(0.7); } to { transform: scale(1); } }
+  @keyframes m-fall { to { top: 105%; transform: rotate(320deg); } }
+</style>
