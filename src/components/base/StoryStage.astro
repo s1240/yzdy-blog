@@ -25,15 +25,20 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
           </g>
         </g>
 
-        <!-- 1 观音桥见面：新港城巨幕、辣椒雕塑、地下商场扶梯 -->
+        <!-- 1 观音桥见面：麦当劳玻璃房、辣椒雕塑、方圆LIVE 扶梯 -->
         <g data-scene="1">
           <g opacity="0.3">
             <path d="M186 150V34h30v116M224 150V62h24v88"></path>
             {floors.map((i) => <path d={`M190 ${44 + i * 11}h22`} />)}
-            <path d="M10 150V42h108v108"></path>
-            <path d="M20 50h88l-5 7v30l5 7H20l5-7V57z"></path>
-            <path d="M30 88V70h9v10h8V62h11v20h9V68h10v20M82 88V60h11v28"></path>
-            <text x="64" y="37" fill="currentColor" stroke="none" font-size="9" text-anchor="middle" letter-spacing="1">新港城 NEWHK</text>
+          </g>
+          <!-- 麦当劳玻璃房 -->
+          <g opacity="0.55">
+            <path d="M6 66h112v7H6z"></path>
+            <path d="M12 73v77M112 73v77M12 92h100"></path>
+            <path d="M32 92v58M52 92v58M72 92v58M92 92v58" stroke-width="0.9"></path>
+            <path d="M20 112l8-12M40 122l8-12M80 112l8-12M100 124l8-12" stroke-width="0.9"></path>
+            <path d="M52 150v-40h20v40M62 110v40M59 130v5M65 130v5"></path>
+            <text x="62" y="86" fill="currentColor" stroke="none" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="3">麦当劳</text>
           </g>
           <!-- 辣椒雕塑 -->
           <g opacity="0.7">
@@ -48,7 +53,7 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
           <!-- 从地下商场上来的扶梯 -->
           <g opacity="0.55">
             <path d="M258 70q44-14 92 0M264 68v60M346 68v82"></path>
-            <text x="305" y="78" fill="currentColor" stroke="none" font-size="9" text-anchor="middle">地下商场</text>
+            <text x="305" y="78" fill="currentColor" stroke="none" font-size="9" text-anchor="middle">方圆LIVE</text>
             <path d="M252 124h22l58 26M274 134l36 16"></path>
             <path data-steps d="M262 149L346 188" stroke-dasharray="3 7" stroke-width="3"></path>
           </g>
