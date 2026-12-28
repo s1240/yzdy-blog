@@ -4,9 +4,6 @@ description: AI 一个晚上就能做出 3D 世界，但 App Store 新 App 翻�
 pubDate: 2026-12-28T16:40
 tags:
   - AI
-  - 创业
-  - 产品
-  - 营销
 cover: ../../../assets/uploads/3f3f12f22fdc5a1b73a09249.jpeg
 pinned: false
 recommend: false
