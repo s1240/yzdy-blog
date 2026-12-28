@@ -7,12 +7,13 @@ tags:
   - "创业"
   - "产品"
   - "营销"
-cover: ../../../assets/uploads/cover-easy-to-make-hard-to-sell.jpg
 draft: false
 recommend: true
 ---
 
 从一个「一个晚上做出的 3D 世界」说起。
+
+![做出来容易，卖出去难](../../../assets/uploads/cover-easy-to-make-hard-to-sell.jpg)
 
 视频里，作者展示了一个他用 AI 一个晚上就做出的 3D 世界——高耸的银色尖塔、环状平台、绿色山丘环绕。他自己从没写过一行代码、没做过游戏，但 AI 已经把「从想法到可交互 3D 场景」的门槛压到了极低。
 
