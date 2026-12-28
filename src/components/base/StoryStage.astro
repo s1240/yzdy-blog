@@ -205,6 +205,7 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
     back?: number[]
     phone?: boolean
     lean?: number
+    noBag?: boolean // 祈福时不背包
     y?: number
   }
 
@@ -271,6 +272,9 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         : 'M' + (shX - 6) + ' ' + shY + 'h12L4.5 ' + (hipY + 1) + 'h-9Z')
       neck.setAttribute('d', 'M' + shX + ' ' + (shY + 1) + 'L' + headX + ' ' + (headY + 3))
       if (strap && bag) {
+        const show = p.noBag ? 'none' : 'inline'
+        strap.setAttribute('display', show)
+        bag.setAttribute('display', show)
         const by = hipY - 3
         strap.setAttribute('d', 'M' + (shX + 2) + ' ' + (shY + 1) + 'Q' + (shX - 1) + ' ' + (shY + 12) + ' ' + (shX - 6) + ' ' + by)
         bag.setAttribute('d', 'M' + (shX - 12) + ' ' + (by - 1) + 'Q' + (shX - 6) + ' ' + (by + 3) + ' ' + (shX - 1) + ' ' + (by - 1) +
@@ -509,7 +513,7 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         const hands = [mix(3, 11, pray), mix(19, 3, pray)]
         const back = [mix(-3, 10, pray), mix(19, 4, pray)]
         him({ x: 116, dir: 1, front: hands, back: back, lean: bow * 6 })
-        her({ x: 82, dir: 1, front: hands, back: back, lean: bow * 6 })
+        her({ x: 82, dir: 1, front: hands, back: back, lean: bow * 6, noBag: true })
         smoke.setAttribute('transform', 'translate(' + (Math.sin(t * 2) * 2).toFixed(1) + ' 0)')
         if (t > 1.6) bubble(extra, '愿她四季花开', 130, 40, (t - 1.6) / 0.5)
         if (t > 3) bubble(extra, '愿他岁岁平安', 104, 64, (t - 3) / 0.5)
