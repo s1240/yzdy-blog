@@ -7,6 +7,7 @@ tags:
   - "创业"
   - "产品"
   - "营销"
+cover: ../../../assets/uploads/cover-easy-to-make-hard-to-sell.jpg
 draft: false
 recommend: true
 ---
@@ -14,6 +15,8 @@ recommend: true
 从一个「一个晚上做出的 3D 世界」说起。
 
 视频里，作者展示了一个他用 AI 一个晚上就做出的 3D 世界——高耸的银色尖塔、环状平台、绿色山丘环绕。他自己从没写过一行代码、没做过游戏，但 AI 已经把「从想法到可交互 3D 场景」的门槛压到了极低。
+
+![AI 生成的 3D 世界](../../../assets/uploads/img-3d-world.jpg)
 
 这听起来很爽。可他马上抛出了一个关键数据：
 
@@ -40,6 +43,8 @@ AI 工具（文本生成 3D、无代码/低代码、Agent 自动编程、一键�
 - 新 App 数量 ×2
 - 总下载量只 +2%
 
+![App Store 新 App 数量翻倍 vs 下载量仅 +2%](../../../assets/uploads/img-data-viz.jpg)
+
 每个新 App 能分到的平均曝光和下载被急剧稀释。
 
 ## 3. 真正的难，卡在「分发」和「留存」
@@ -58,6 +63,8 @@ AI 工具（文本生成 3D、无代码/低代码、Agent 自动编程、一键�
 
 4. **被传播**  
    自然增长变得更难，付费获客成本被推高。营销、社区、内容、口碑成为新的核心能力。
+
+![做出来容易 vs 卖出去难](../../../assets/uploads/img-contrast.jpg)
 
 ## 深入原因总结
 
