@@ -3,12 +3,12 @@
 ---
 
 <section class="meet2048 px-6 sm:px-8 py-6">
-  <h2 class="text-2xl text-foreground">相遇版 2048</h2>
-  <p class="mt-1 text-sm text-muted-foreground">滑动方格，两张相同的会合成下一段故事。合出“牵手”就圆满了。</p>
+  <h2 class="text-center text-xl font-semibold text-foreground">相遇 2048</h2>
+  <p class="mt-1 text-center text-sm text-muted-foreground">滑动合并，一路走到牵手。</p>
   <div class="m-wrap">
     <div class="m-bar text-sm text-muted-foreground">
       <span data-status>走到：聊天</span>
-      <button type="button" data-restart class="rounded-lg border border-border px-3 py-1 text-foreground cursor-pointer">重新开始</button>
+      <button type="button" data-restart class="m-btn cursor-pointer">重新开始</button>
     </div>
     <div class="m-board" tabindex="0" role="application" aria-label="相遇版 2048，可滑动或用方向键">
       <div class="m-grid" data-grid></div>
@@ -17,35 +17,23 @@
         <button type="button" data-next></button>
       </div>
     </div>
-    <p class="m-path text-xs text-muted-foreground" data-path></p>
   </div>
 </section>
 
 <script>
-  // 插图：同一套 48×48 线描，颜色跟随方格文字色；f 表示淡色底块
-  const f = 'fill="currentColor" fill-opacity=".18"'
-  const s = 'fill="currentColor" stroke="none"'
+  // 图标：48×48 实心白色图形，一张只表达一件事
+  const line = 'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'
   const STORY = [
-    // 聊天：两个对话气泡
-    ['聊天', `<path ${f} d="M8 9h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><path d="M38 18h2a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-2v5l-6-5h-9"/><path d="M12 18h.1M19 18h.1M26 18h.1" stroke-width="3.2"/>`],
-    // 见面：观音桥的辣椒雕塑
-    ['见面', `<path ${f} d="M27 13c8 1 11 10 6 18-4 7-13 11-23 11 7-4 11-9 12-16 0-6 1-12 5-13z"/><path d="M27 13c0-4 2-7 6-8M22 14c3-3 7-2 9 1 3-2 6 0 6 3M8 43h32"/>`],
-    // 奶茶
-    ['奶茶', `<path ${f} d="M13 17h22l-3 24a3 3 0 0 1-3 2H19a3 3 0 0 1-3-2z"/><path d="M11 17h26M14 17c1-7 19-7 20 0M24 12l5-8"/><path ${s} d="M19 37a2 2 0 1 0 .1 0M25 38a2 2 0 1 0 .1 0M30 35a2 2 0 1 0 .1 0M22 33a2 2 0 1 0 .1 0"/>`],
-    // 看树：水晶圣诞树
-    ['看树', `<path ${f} d="M24 9L35 23h-5l9 13H9l9-13h-5z"/><path d="M24 36v6M17 43h14M24 2v6M21 5h6M16 31l16-4M19 22l10-3"/><path ${s} d="M7 15a1.3 1.3 0 1 0 .1 0M41 12a1.3 1.3 0 1 0 .1 0M42 28a1.3 1.3 0 1 0 .1 0"/>`],
-    // 电影：银幕和两个人的背影
-    ['电影', `<path ${f} d="M6 7h36v20H6z"/><path d="M6 7h36v20H6zM20 12l10 5-10 5z"/><path ${s} d="M17 31a4.5 4.5 0 1 0 .1 0M30 32a4.5 4.5 0 1 0 .1 0M8 45c1-9 17-9 18 0zM22 45c1-8 16-8 17 0z"/>`],
-    // 徒步：山、江、太阳
-    ['徒步', `<path ${f} d="M4 34l13-20 8 12 6-8 13 16z"/><path d="M36 7a4 4 0 1 0 .1 0M6 40q5-3 9 0t9 0 9 0 9 0M14 45q5-3 10 0t10 0"/>`],
-    // 祈福：华岩寺的塔
-    ['祈福', `<path ${f} d="M17 16h14v9H17zM15 29h18v13H15z"/><path d="M24 3v6M14 16q6-1 10-7 4 6 10 7zM11 29q8-1 13-6 5 5 13 6zM17 16v7M31 16v7M15 29v13M33 29v13M21 42v-6a3 3 0 0 1 6 0v6M8 43h32"/>`],
-    // 牵手：首页动画里的两个人
-    ['牵手', `<path ${s} d="M16 6a5 5.5 0 1 0 .1 0M32 10a4.8 5.2 0 1 0 .1 0M27 14c0-9 12-10 11 1l-1 5q-3 1-4-2l1-6q-3-2-7 2z"/><path d="M16 18v13M16 31l-4 13M16 31l4 13M32 21v12M32 33l-4 11M32 33l4 11M16 21l8 9 8-7M16 21l-6 9M32 23l6 8" stroke-width="3"/><path ${f} d="M24 9c-3-5-9 0 0 6 9-6 3-11 0-6z"/>`],
-    // 四季：一枝花
-    ['四季', `<g transform="translate(24 17)"><path ${f} d="M0-3C-8-20 8-20 0-3zM3-1C19-9 24 8 3 1zM2 3C13 17-2 25 0 3zM-2 3C-13 17-26 6-3 1zM-3-1C-24 8-19-9-3-1z"/><circle r="3"/></g><path d="M24 30v15M24 41q-9 1-12-7 9-1 12 7M24 38q8 0 11-7-9-1-11 7"/>`],
-    // 白头：两枚相扣的戒指
-    ['白头', `<circle ${f} cx="18" cy="29" r="12"/><circle cx="18" cy="29" r="12"/><circle cx="31" cy="29" r="12"/><path d="M27 12l4-6 4 6-4 5z"/><path d="M9 8v6M6 11h6M41 13v4M39 15h4"/>`],
+    ['聊天', '<path d="M24 8c10 0 18 6.5 18 14.500S34 37 24 37c-2 0-4-.3-5.8-.8L9 41l2.8-8C8 30.4 6 26.700 6 22.500 6 14.500 14 8 24 8z"/>'],
+    ['见面', '<path d="M24 5c-8 0-14 6-14 13.700C10 29 24 43 24 43s14-14 14-24.300C38 11 32 5 24 5zm0 8.500a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11z" fill-rule="evenodd"/>'],
+    ['奶茶', '<path d="M11 15h26v4h-2.200l-2.600 21.500a3 3 0 0 1-3 2.500H18.800a3 3 0 0 1-3-2.500L13.200 19H11z"/><path ' + line + ' d="M25 14l5-9"/>'],
+    ['看树', '<path d="M24 5l9 12h-4l8 11h-5l8 10H8l8-10h-5l8-11h-4z"/><path d="M21 39h6v5h-6z"/>'],
+    ['电影', '<path d="M10 9h28a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5zm9 8v14l12-7z" fill-rule="evenodd"/>'],
+    ['徒步', '<path d="M3 39l15-23 8 12 5-7 14 18z"/><circle cx="36" cy="11" r="5"/>'],
+    ['祈福', '<path d="M22 4h4v5c4 4 8 6 13 7v3H9v-3c5-1 9-3 13-7zM14 21h20v6H14zM6 31c7-1 11-2 14-4h8c3 2 7 3 14 4v3H6zM11 36h26v8h-9v-4a4 4 0 0 0-8 0v4h-9z"/>'],
+    ['牵手', '<circle cx="14" cy="10" r="5.500"/><circle cx="34" cy="10" r="5.500"/><path ' + line + ' d="M14 20v11l-4 12M14 31l4 12M34 20v11l-4 12M34 31l4 12M6 29l8-8 10 8 10-8 8 8"/>'],
+    ['四季', '<circle cx="24" cy="11" r="8"/><circle cx="36.400" cy="20" r="8"/><circle cx="31.600" cy="34.500" r="8"/><circle cx="16.400" cy="34.500" r="8"/><circle cx="11.600" cy="20" r="8"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4.500" fill="#000" fill-opacity=".22"/>'],
+    ['白头', '<circle ' + line + ' cx="17" cy="24" r="12"/><circle ' + line + ' cx="31" cy="24" r="12"/>'],
   ]
   const GOAL = 8 // 第 8 级：牵手
   const KEY = 'meet2048'
@@ -57,7 +45,6 @@
     const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
     const board = q('.m-board'), grid = q('[data-grid]'), over = q('[data-over]')
     const msg = q('[data-msg]'), next = q<HTMLButtonElement>('[data-next]'), status = q('[data-status]')
-    q('[data-path]').textContent = STORY.slice(0, GOAL).map((t) => t[0]).join(' → ')
 
     let cells: number[] = [] // 0 为空，n 表示第 n 段故事
     let won = false
@@ -80,11 +67,12 @@
         d.className = 'm-cell' + (v ? ' v' + Math.min(v, STORY.length) : '') + (fresh.includes(i) ? ' pop' : '')
         if (v) {
           const [name, art] = STORY[Math.min(v, STORY.length) - 1]
-          d.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
+          d.innerHTML = '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
         }
         grid.appendChild(d)
       })
-      status.textContent = '走到：' + STORY[Math.min(Math.max(...cells), STORY.length) - 1][0]
+      const top = Math.min(Math.max(...cells), STORY.length)
+      status.textContent = STORY[top - 1][0] + (top < STORY.length ? ' · 下一步 ' + STORY[top][0] : '')
     }
 
     function show(text: string, button: string, action: () => void) {
@@ -140,7 +128,7 @@
     // 礼花
     function party() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      const colors = ['#f2c9c4', '#e8a7a0', '#e6c98a', '#fff4dc', '#b9ccb0']
+      const colors = ['#ff375f', '#ff9f0a', '#30d158', '#0a84ff', '#bf5af2']
       for (let i = 0; i < 40; i++) {
         const s = document.createElement('span')
         s.className = 'm-bit'
@@ -189,27 +177,29 @@
 <style is:global>
   .meet2048 .m-wrap { max-width: 22rem; margin: 1rem auto 0; }
   .meet2048 .m-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
-  .meet2048 .m-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; border-radius: 0.6rem; background: rgba(128, 128, 128, 0.09); line-height: 1.2; }
-  .meet2048 .m-cell svg { width: 62%; height: 62%; }
-  .meet2048 .m-cell span { font-size: 0.75rem; letter-spacing: 0.15em; padding-left: 0.15em; font-family: 'Songti SC', 'Noto Serif CJK SC', STSong, serif; }
-  /* 传统色：月白、藕荷、杏黄、松绿、黛蓝、竹青、赭石、朱砂、海棠、鎏金 */
-  .meet2048 .v1 { background: #e3ecee; color: #3d5a66; }
-  .meet2048 .v2 { background: #f2dcda; color: #8c3f42; }
-  .meet2048 .v3 { background: #f3e2c0; color: #7d561c; }
-  .meet2048 .v4 { background: #3f6b5b; color: #f1f6ee; }
-  .meet2048 .v5 { background: #3c4a66; color: #eef0f7; }
-  .meet2048 .v6 { background: #7f9c82; color: #fbfdf8; }
-  .meet2048 .v7 { background: #a5674a; color: #fdf3ea; }
-  .meet2048 .v8 { background: #b4433c; color: #fff3ee; }
-  .meet2048 .v9 { background: #c96f83; color: #fff5f6; }
-  .meet2048 .v10 { background: linear-gradient(145deg, #c9a45a, #8c6422); color: #fffaf0; }
+  .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 1.4rem; background: #f2f2f7; padding: 0.6rem; touch-action: none; user-select: none; -webkit-user-select: none; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
+  .dark .meet2048 .m-board { background: #1c1c1e; }
+  .meet2048 .m-btn { border-radius: 999px; background: #f2f2f7; color: #007aff; padding: 0.3rem 0.9rem; }
+  .dark .meet2048 .m-btn { background: #1c1c1e; color: #0a84ff; }
+  .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+  .meet2048 .m-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; border-radius: 24%; background: rgba(120, 120, 128, 0.1); color: #fff; line-height: 1; }
+  .meet2048 .m-cell svg { width: 50%; height: 50%; }
+  .meet2048 .m-cell span { font-size: 0.6875rem; font-weight: 500; }
+  .meet2048 .v1 { background: linear-gradient(180deg, #6fd0fb, #2f9df4); }
+  .meet2048 .v2 { background: linear-gradient(180deg, #ff7a70, #f5453b); }
+  .meet2048 .v3 { background: linear-gradient(180deg, #ffbb52, #fb8c00); }
+  .meet2048 .v4 { background: linear-gradient(180deg, #5fd77a, #28ad47); }
+  .meet2048 .v5 { background: linear-gradient(180deg, #8280e8, #5451cf); }
+  .meet2048 .v6 { background: linear-gradient(180deg, #55d0cd, #249e9b); }
+  .meet2048 .v7 { background: linear-gradient(180deg, #c3a27c, #96724d); }
+  .meet2048 .v8 { background: linear-gradient(180deg, #ff6f8d, #f52d55); }
+  .meet2048 .v9 { background: linear-gradient(180deg, #cc7ae8, #a748cc); }
+  .meet2048 .v10 { background: linear-gradient(180deg, #48484a, #1c1c1e); color: #f4d488; }
   .meet2048 .pop { animation: m-pop 0.18s ease-out; }
-  .meet2048 .m-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; text-align: center; background: rgba(154, 106, 31, 0.92); color: #fff; }
+  .meet2048 .m-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; text-align: center; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #1c1c1e; font-weight: 600; }
   .meet2048 .m-over[hidden] { display: none; }
-  .meet2048 .m-over button { border: 1px solid #fff; border-radius: 0.5rem; padding: 0.3rem 1rem; cursor: pointer; }
-  .meet2048 .m-path { margin-top: 0.6rem; text-align: center; }
+  .meet2048 .m-over button { border-radius: 999px; background: #007aff; color: #fff; padding: 0.45rem 1.4rem; font-weight: 500; cursor: pointer; }
+  .dark .meet2048 .m-over { background: rgba(28, 28, 30, 0.82); color: #fff; }
   .meet2048 .m-bit { position: absolute; top: -1.5rem; z-index: 2; width: 0.7rem; height: 0.9rem; border-radius: 80% 0 80% 0; pointer-events: none; animation: m-fall 2.4s ease-in forwards; }
   @keyframes m-pop { from { transform: scale(0.7); } to { transform: scale(1); } }
   @keyframes m-fall { to { top: 105%; transform: rotate(320deg); } }
