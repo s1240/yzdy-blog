@@ -14,7 +14,7 @@ const recommendText = POSTS_CONFIG.recommendText
   <!-- 左侧大号日期 -->
   <time datetime={post.data.pubDate.toISOString()} class="w-12 shrink-0 text-center">
     <!-- 只有推荐文章的日期用金色，其余随深浅主题黑白反色 -->
-    <span class:list={['block text-[1.625rem] leading-none font-semibold', post.data.recommend ? 'text-primary' : 'post-day text-foreground']}
+    <span class:list={['post-day block text-[1.625rem] leading-none font-semibold', post.data.recommend ? 'text-primary' : 'text-foreground']}
       >{post.data.pubDate.getDate()}</span
     >
     <span class="post-month mt-1.5 block text-[0.6875rem] text-muted-foreground">{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
