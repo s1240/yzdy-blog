@@ -59,45 +59,35 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
           </g>
         </g>
 
-        <!-- 8 水晶圣诞树：按实景画——天街下沉广场、环形雪景大屏、层层楼廊、飘雪 -->
-        <g data-scene="8" stroke="none">
-          <rect x="0" y="12" width="360" height="138" rx="10" fill="#14213f"></rect>
-          <g fill="#ffffff" opacity="0.5">
-            <path d="M20 22h1.2v1.2h-1.2zM96 18h1.2v1.2h-1.2zM132 28h1.2v1.2h-1.2zM244 20h1.2v1.2h-1.2zM286 30h1.2v1.2h-1.2zM338 18h1.2v1.2h-1.2z"></path>
+        <!-- 8 水晶圣诞树：天街下沉广场、环形大屏、层层楼廊，单色线描跟随主题 -->
+        <g data-scene="8">
+          <!-- 环形大屏与雪松 -->
+          <g opacity="0.3">
+            <path d="M54 44Q180 66 306 40M54 80Q180 100 306 78"></path>
+            <path d="M66 76l6-18l6 18zM80 79l5-13l5 13zM106 83l6-17l6 17zM254 80l6-19l6 19zM270 77l5-14l5 14zM290 74l6-20l6 20z"></path>
+            <!-- 楼廊 -->
+            <path d="M54 94Q180 114 306 92M54 110Q180 128 306 108M54 126Q180 142 306 124"></path>
+            <path d="M54 102Q180 121 306 100M54 118Q180 135 306 116" stroke-dasharray="1.5 7" stroke-width="3"></path>
+            <!-- 左侧玻璃楼 -->
+            <path d="M4 150V34l46 8v108M15 36v114M27 38v112M39 40v110M4 58l46 6M4 80l46 4M4 102l46 3M4 124l46 2"></path>
           </g>
-          <!-- 环形大屏上的雪景 -->
-          <path d="M40 44Q180 70 320 38V78Q180 104 40 80Z" fill="#5f9be0"></path>
-          <path d="M40 68Q90 62 130 76Q180 92 240 74Q285 62 320 66V78Q180 104 40 80Z" fill="#eef6ff"></path>
-          <path d="M40 46Q180 72 320 40V50Q180 82 40 56Z" fill="#8fbcf0"></path>
-          <path d="M56 76l6-18l6 18zM68 78l5-13l5 13zM96 82l6-17l6 17zM110 84l4-11l4 11zM252 79l6-19l6 19zM266 76l5-14l5 14zM292 72l6-20l6 20z" fill="#2c5a94"></path>
-          <!-- 楼廊 -->
-          <g fill="none">
-            <path d="M40 92Q180 114 320 90M40 108Q180 128 320 106M40 126Q180 142 320 124" stroke="#f6d48a" stroke-width="5" opacity="0.55"></path>
-            <path d="M40 88Q180 110 320 86M40 104Q180 124 320 102M40 122Q180 138 320 120" stroke="#cfe0ff" stroke-width="0.8" opacity="0.6"></path>
-            <path d="M40 99Q180 120 320 97M40 116Q180 134 320 114" stroke="#0e1830" stroke-width="3" stroke-dasharray="1.5 7"></path>
-          </g>
-          <!-- 左侧玻璃楼 -->
-          <path d="M0 30L50 38V150H0Z" fill="#1d3052"></path>
-          <path d="M4 44l42 6M4 58l42 5M4 74l42 4M4 92l42 3M4 110l42 2" fill="none" stroke="#f3c977" stroke-width="7" opacity="0.75"></path>
-          <path d="M13 32v118M26 34v116M39 36v114" fill="none" stroke="#14213f" stroke-width="1.6"></path>
           <!-- 右侧天街外墙 -->
-          <path d="M310 40H360V150H310Z" fill="#8a7b6a"></path>
-          <path d="M317 40v110M328 40v110M339 40v110M350 40v110" stroke="#ffd98a" stroke-width="1" opacity="0.8" fill="none"></path>
-          <text x="335" y="68" font-size="17" font-weight="600" text-anchor="middle" fill="#ffffff">天街</text>
-          <text x="335" y="77" font-size="6" text-anchor="middle" fill="#ffffff">Paradise Walk</text>
-          <!-- 灯座与树 -->
-          <ellipse cx="190" cy="141" rx="60" ry="8" fill="#bcd4ff" opacity="0.55"></ellipse>
-          <ellipse cx="190" cy="139" rx="48" ry="5.5" fill="#ffffff"></ellipse>
-          <path d="M186 139V118h8v21z" fill="#e8f1ff"></path>
-          <g data-tree></g>
-          <path d="M190 13v14M183 20h14M185 15l10 10M195 15l-10 10" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
-          <!-- 人群 -->
-          <g fill="#0b1124">
-            <circle cx="238" cy="136" r="5.5"></circle><circle cx="256" cy="140" r="5.5"></circle><circle cx="276" cy="135" r="5.5"></circle><circle cx="298" cy="141" r="5.5"></circle><circle cx="322" cy="137" r="5.5"></circle><circle cx="344" cy="140" r="5.5"></circle>
-            <path d="M229 150q1-10 9-10t9 10zM247 150q1-6 9-6t9 6zM267 150q1-11 9-11t9 11zM289 150q1-5 9-5t9 5zM313 150q1-9 9-9t9 9zM335 150q1-6 9-6t9 6z"></path>
-            <path d="M244 122h6v10h-6zM284 118h6v10h-6zM330 123h6v10h-6z"></path>
+          <g opacity="0.5">
+            <path d="M310 150V40h46v110"></path>
+            <text x="333" y="68" fill="currentColor" stroke="none" font-size="15" font-weight="600" text-anchor="middle">天街</text>
+            <text x="333" y="78" fill="currentColor" stroke="none" font-size="6" text-anchor="middle">Paradise Walk</text>
           </g>
-          <path d="M245 123h4v7h-4zM285 119h4v7h-4zM331 124h4v7h-4z" fill="#dce9ff"></path>
+          <!-- 灯座与树 -->
+          <ellipse cx="190" cy="142" rx="56" ry="7" opacity="0.4"></ellipse>
+          <path d="M186 142v-22M194 142v-22"></path>
+          <g data-tree></g>
+          <path d="M190 13v14M183 20h14M185 15l10 10M195 15l-10 10"></path>
+          <!-- 人群 -->
+          <g fill="currentColor" stroke="none" opacity="0.45">
+            <circle cx="256" cy="139" r="5.5"></circle><circle cx="276" cy="134" r="5.5"></circle><circle cx="298" cy="140" r="5.5"></circle><circle cx="322" cy="136" r="5.5"></circle><circle cx="344" cy="139" r="5.5"></circle>
+            <path d="M247 150q1-6 9-6t9 6zM267 150q1-11 9-11t9 11zM289 150q1-5 9-5t9 5zM313 150q1-9 9-9t9 9zM335 150q1-6 9-6t9 6z"></path>
+            <path d="M284 117h6v10h-6zM330 122h6v10h-6z"></path>
+          </g>
         </g>
 
         <!-- 2 吃饭 -->
@@ -375,11 +365,11 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         dots += 'M' + ((x0 + x1) / 2).toFixed(1) + ' ' + (y - 3 - ((k * 3 + n) % 5)) + 'h.1'
       }
       d += 'C' + (190 + w * 0.6) + ' ' + (y - 3) + ' ' + (190 + w * 0.25) + ' ' + (y - 5) + ' 190 ' + (y - 14) + 'Z'
-      el(tree, 'path', { d: d, fill: '#4a5a7e' })
+      el(tree, 'path', { d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': 0.8, opacity: 0.35 })
       const lit = el(tree, 'g', { opacity: 0 })
-      el(lit, 'path', { d: d, fill: n % 2 ? '#d6e6ff' : '#f4f8ff' })
-      el(lit, 'path', { d: ice, stroke: '#cfe2ff', 'stroke-width': 0.9, fill: 'none' })
-      const shine = el(lit, 'path', { d: dots, stroke: '#ffffff', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' })
+      el(lit, 'path', { d: d, fill: 'currentColor', stroke: 'none', opacity: n % 2 ? 0.55 : 0.75 })
+      el(lit, 'path', { d: ice, stroke: 'currentColor', 'stroke-width': 0.9, fill: 'none' })
+      const shine = el(lit, 'path', { d: dots, class: 'stroke-background', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' })
       layers.push({ lit: lit, dots: shine })
     }
     const him = person(people, false)
@@ -395,9 +385,6 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
       const k = t / len
       const alpha = Math.min(ease(t / 0.5), ease((len - t) / 0.5))
       fade.setAttribute('opacity', alpha.toFixed(2))
-      // 圣诞场景是深蓝夜景：两个剪影在这一场用浅色
-      people.style.color = i === 8 ? '#f4f4f5' : ''
-      people.classList.toggle('on-night', i === 8)
       // 电影院是从后排看的画面，不用侧身小人
       people.setAttribute('display', i === 3 ? 'none' : 'inline')
       scenes.forEach((g, n) => {
@@ -478,10 +465,10 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
           const u = (t / 4.5 + n * 0.29) % 1
           el(extra, 'circle', {
             cx: (((n * 97) % 350) + 5 + Math.sin(u * 8 + n) * 5).toFixed(1), cy: (14 + u * 134).toFixed(1),
-            r: n % 3 ? 0.9 : 1.6, fill: '#ffffff', opacity: (Math.sin(u * Math.PI) * 0.85).toFixed(2),
+            r: n % 3 ? 0.9 : 1.6, fill: 'currentColor', stroke: 'none', opacity: (Math.sin(u * Math.PI) * 0.5).toFixed(2),
           })
         }
-        if (t > 4.6) heart(extra, 84, 64 - (t - 4.6) * 3, 1.1, ease((t - 4.6) / 0.6), '#ff8ea6')
+        if (t > 4.6) heart(extra, 84, 64 - (t - 4.6) * 3, 1.1, ease((t - 4.6) / 0.6))
       } else if (i === 2) {
         const bite = (p: number) => { const u = ease(Math.sin(t * 2.6 + p) * 1.4); return [mix(17, 6, u), mix(10, -3, u)] }
         him({ x: 132, dir: 1, sit: true, front: bite(0), back: [15, 14] })
@@ -599,9 +586,3 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
   document.addEventListener('astro:before-swap', stop)
   init()
 </script>
-
-<style is:global>
-  .story-stage .on-night .stroke-background {
-    stroke: #14213f;
-  }
-</style>
