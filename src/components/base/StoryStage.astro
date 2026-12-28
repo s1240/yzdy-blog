@@ -2,9 +2,11 @@
 // 首页小剧场：两个人从小红书认识到走在一起。
 // 舞台地面就是下方的栏目横线；全部用 currentColor，跟随深浅主题。
 const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+// manual：不自动播放，由页面上的 [data-stage-toggle] 按钮控制播放和暂停
+const { manual = false } = Astro.props
 ---
 
-<div class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
+<div data-manual={manual ? '1' : undefined} class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
   <svg viewBox="0 12 360 138" class="block w-full h-auto cursor-pointer" role="img"
     aria-label="动画：爱电脑网络的他和爱养花的她在小红书认识聊天，一个月后在重庆观音桥辣椒雕塑旁见面，她递给他一杯奶茶，一起去看水晶圣诞树、吃饭、坐同一排看《生化危机》，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
     <g data-fade>
@@ -550,7 +552,8 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
     // 系统开启“减弱动态效果”时先停在结局画面，点一下才播放
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ENDING = TOTAL - 2
-    let playing = !still
+    const manual = stage.dataset.manual === '1'
+    let playing = !still && !manual
     let visible = true
     let clock = 0
     let last = 0
@@ -567,9 +570,22 @@ const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
       if (!raf && playing && visible) { last = 0; raf = requestAnimationFrame(frame) }
     }
 
-    render(still ? ENDING : 0.6)
+    render(still && !manual ? ENDING : 0.6)
+
+    if (manual) {
+      const button = document.querySelector<HTMLButtonElement>('[data-stage-toggle]')
+      button?.addEventListener('click', () => {
+        playing = !playing
+        button.setAttribute('aria-pressed', String(playing))
+        start()
+      })
+    }
     svg.addEventListener('click', () => {
-      if (!playing) { playing = true; clock = 0; start(); return }
+      if (!playing) {
+        // 手动模式下，只有点标题才开始播放
+        if (!manual) { playing = true; clock = 0; start() }
+        return
+      }
       // 点一下跳到下一幕
       let t = clock % TOTAL
       let i = 0

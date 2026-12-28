@@ -24,8 +24,14 @@ const lines = [
     <PageTitle title="Now" introduce="Projects I am currently working on." />
 
     <div class="-mx-6 mt-6 sm:-mx-8">
-      <h2 class="px-6 sm:px-8 pb-2 text-sm font-semibold text-muted-foreground">1　动画</h2>
-      <StoryStage />
+      <h2 class="px-6 sm:px-8 pb-2 text-sm font-semibold text-muted-foreground">
+        <button type="button" data-stage-toggle aria-pressed="false" class="stage-toggle inline-flex items-center gap-1.5 cursor-pointer hover:text-primary">
+          1　相遇动画
+          <span class="icon-play icon-[mdi--play-circle-outline] size-5 text-primary"></span>
+          <span class="icon-pause icon-[mdi--pause-circle-outline] size-5 text-primary"></span>
+        </button>
+      </h2>
+      <StoryStage manual />
       <SectionDivider />
     </div>
 
@@ -80,3 +86,13 @@ const lines = [
     </div>
   </div>
 </Layout>
+
+<style is:global>
+  .stage-toggle .icon-pause,
+  .stage-toggle[aria-pressed='true'] .icon-play {
+    display: none;
+  }
+  .stage-toggle[aria-pressed='true'] .icon-pause {
+    display: inline-block;
+  }
+</style>
