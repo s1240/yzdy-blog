@@ -10,11 +10,11 @@ const { skillsData }: Props = Astro.props
 
 ---
 
-<!-- 固定三排、不滚动；手机上缩小尺寸，让每排都能完整放下 -->
-<div class="skills-container -mx-4 space-y-3 py-2 sm:mx-0">
+<!-- 固定三排、不滚动：整块宽度取最长一排；一、二排两端对齐，第三排靠左 -->
+<div class="skills-container relative left-1/2 w-max -translate-x-1/2 space-y-3 py-2">
   {
-    skillsData.map((row: SkillData) => (
-      <div class="flex justify-center gap-[3px] sm:gap-1.5 md:gap-2">
+    skillsData.map((row: SkillData, index: number) => (
+      <div class={cn('flex gap-[3px] sm:gap-1.5 md:gap-2', index < 2 ? 'justify-between' : 'justify-start')}>
         {row.skills.map((skill) => {
           const Tag = skill.url ? 'a' : 'div'
           const props = skill.url ? { href: skill.url, target: '_blank', rel: 'noopener noreferrer' } : {}
