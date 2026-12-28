@@ -8,4 +8,6 @@ interface Props {
 const { className } = Astro.props
 ---
 
-<section class={cn('border-b border-line z-[1] relative', className)}></section>
+<section class={cn('border-y border-line z-[1] relative', className)}>
+  <div class="h-1.5 w-full"></div>
+</section>
