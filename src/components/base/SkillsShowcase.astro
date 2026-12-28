@@ -10,11 +10,11 @@ const { skillsData }: Props = Astro.props
 
 ---
 
-<!-- 固定三排、不滚动：整块宽度取最长一排；一、二排两端对齐，第三排靠左 -->
+<!-- 固定三排、不滚动：整块宽度取最长一排，三排都两端对齐 -->
 <div class="skills-container relative left-1/2 w-max -translate-x-1/2 space-y-3 py-2">
   {
-    skillsData.map((row: SkillData, index: number) => (
-      <div class={cn('flex gap-[3px] sm:gap-1.5 md:gap-2', index < 2 ? 'justify-between' : 'justify-start')}>
+    skillsData.map((row: SkillData) => (
+      <div class="flex justify-between gap-[3px] sm:gap-1.5 md:gap-2">
         {row.skills.map((skill) => {
           const Tag = skill.url ? 'a' : 'div'
           const props = skill.url ? { href: skill.url, target: '_blank', rel: 'noopener noreferrer' } : {}
@@ -27,16 +27,16 @@ const { skillsData }: Props = Astro.props
                 {
                   // icon 可以是图标类名、图片路径，也可以直接是一个表情
                   skill.icon.startsWith('/') ? (
-                    <img src={skill.icon} alt="" class="w-3 h-3 sm:w-4 sm:h-4" width="20" height="20" />
+                    <img src={skill.icon} alt="" class="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5" width="20" height="20" />
                   ) : skill.icon.startsWith('icon-') ? (
-                    <span class={cn('w-3 h-3 sm:w-4 sm:h-4 shrink-0 text-foreground', skill.icon)} aria-hidden="true" />
+                    <span class={cn('w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 shrink-0 text-foreground', skill.icon)} aria-hidden="true" />
                   ) : (
                     <span class="flex items-center justify-center w-3 h-3 text-xs leading-none sm:w-4 sm:h-4 sm:text-sm" aria-hidden="true">
                       {skill.icon}
                     </span>
                   )
                 }
-                <span class="font-sans text-[11px] font-medium sm:text-xs md:text-[13px]">{skill.name}</span>
+                <span class="font-sans text-xs font-medium min-[380px]:text-[13px] md:text-sm">{skill.name}</span>
               </Tag>
             </div>
           )

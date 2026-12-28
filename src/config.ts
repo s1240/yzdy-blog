@@ -121,7 +121,6 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
       direction: 'left',
       skills: [
         { name: '厨艺', icon: 'icon-[tabler--chef-hat]' },
-        { name: '宠物', icon: 'icon-[tabler--paw]' },
         { name: '家居', icon: 'icon-[tabler--home]' },
         { name: 'Sports', icon: 'icon-[tabler--run]' },
         { name: '健康', icon: 'icon-[tabler--heartbeat]' },
