@@ -6,9 +6,10 @@ type Props = {
   title: string
   description: string
   image?: string
+  noindex?: boolean
 }
 
-const { title, description, image }: Props = Astro.props
+const { title, description, image, noindex }: Props = Astro.props
 
 // 分享卡片里链接上方的摘要：带上博客名（放前面，避免被截断）
 const shareText = `INA.隐雅博客｜${description}`
@@ -26,6 +27,7 @@ const ogImage = new URL(image || SITE.ogImage, Astro.url)
 <!-- 页面内SEO  On-Page SEO -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <meta name="generator" content={Astro.generator} />
 <meta name="google" content="notranslate" />
 

@@ -26,5 +26,5 @@ export default defineConfig({
     remarkPlugins,
     rehypePlugins,
   },
-  integrations: [expressiveCode(), mdx(), react(), sitemap(), robotsTxt()],
+  integrations: [expressiveCode(), mdx(), react(), sitemap({ filter: (page) => !page.includes('/admin') }), robotsTxt()],
 })

@@ -1,0 +1,38 @@
+---
+import Layout from '~/layouts/Layout.astro'
+import PageTitle from '~/components/base/PageTitle.astro'
+
+// 后台入口：只是一组直达链接，实际操作仍在 Pages CMS（需要登录）
+const CMS = 'https://app.pagescms.org/github/s1240/yzdy-blog/main'
+
+const items = [
+  { name: '写文章', note: '新建一篇', url: `${CMS}/collection/posts/new`, icon: 'icon-[mdi--pencil-plus-outline]' },
+  { name: '全部文章', note: '修改、删除', url: `${CMS}/collection/posts`, icon: 'icon-[mdi--file-document-multiple-outline]' },
+  { name: '相册', note: '添加相册和照片', url: `${CMS}/file/albums`, icon: 'icon-[mdi--image-album]' },
+  { name: '文章图片', note: '查看、上传', url: `${CMS}/media/images`, icon: 'icon-[mdi--image-multiple-outline]' },
+  { name: '相册照片', note: '查看、上传', url: `${CMS}/media/photos`, icon: 'icon-[mdi--camera-outline]' },
+  { name: '视频库', note: '查看、上传', url: `${CMS}/media/videos`, icon: 'icon-[mdi--video-outline]' },
+]
+---
+
+<Layout title="后台" description="博客后台入口" noindex>
+  <div class="px-6 sm:px-8 py-8">
+    <PageTitle title="后台" introduce="点图标直接进入对应页面，需要登录才能操作。" />
+    <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {
+        items.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="flex flex-col items-center gap-1 rounded-xl border border-border px-3 py-5 text-center hover:border-primary"
+          >
+            <span class:list={[item.icon, 'size-9 text-primary']} />
+            <span class="text-sm text-foreground">{item.name}</span>
+            <span class="text-xs text-muted-foreground">{item.note}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

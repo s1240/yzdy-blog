@@ -18,15 +18,16 @@ type Props = {
   description: string
   image?: string
   disableViewTransition?: boolean
+  noindex?: boolean
 }
 
-const { title, description, image, disableViewTransition }: Props = Astro.props
+const { title, description, image, disableViewTransition, noindex }: Props = Astro.props
 ---
 
 <!doctype html>
 <html lang={SITE.lang} transition:name="root" transition:animate={SITE.transition && !disableViewTransition ? 'fade' : 'none'}>
   <head>
-    <Head title={`${title} | ${SITE.title}`} {description} {image} />
+    <Head title={`${title} | ${SITE.title}`} {description} {image} {noindex} />
   </head>
   <body class="flex flex-col">
     <Header />
