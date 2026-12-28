@@ -92,7 +92,10 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         {hasPinnedPosts ? 'Pinned & recent' : 'Recent'}
         {showPosts.length} posts worth reading~
       </p>
-      <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
+      {/* 只有首页：文章标题与摘要同色，悬停时仍变金色 */}
+      <div class="[&_article:not(:hover)_.post-title]:text-muted-foreground/80">
+        <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
+      </div>
     </div>
   </div>
 </Layout>
