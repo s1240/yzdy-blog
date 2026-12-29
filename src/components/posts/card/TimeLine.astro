@@ -10,7 +10,7 @@ const { post, class: className, style }: Props = Astro.props
 const recommendText = POSTS_CONFIG.recommendText
 ---
 
-<article class:list={['group relative flex gap-4 pb-8 last:pb-0', className]} {style}>
+<article class:list={['group relative flex gap-4 pb-8 last:pb-0', post.data.recommend ? 'has-rec' : '', className]} {style}>
   <!-- 左侧大号日期 -->
   <time datetime={post.data.pubDate.toISOString()} class="w-12 shrink-0 text-center">
     <!-- 只有推荐文章的日期用金色，其余随深浅主题黑白反色 -->
