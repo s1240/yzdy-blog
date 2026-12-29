@@ -187,7 +187,9 @@
 </script>
 
 <style is:global>
-  .meet2048 .m-wrap { max-width: 22rem; margin: 1rem auto 0; }
+  /* 棋盘跟着屏幕宽高走：平板、电脑放大；手机横屏按高度缩小，整盘看得见 */
+  .meet2048 .m-wrap { max-width: 22rem; max-width: min(32rem, max(16rem, calc(100vh - 12rem))); margin: 1rem auto 0; }
+  @media (min-width: 640px) and (min-height: 600px) { .meet2048 .m-cell span { font-size: 1rem !important; } }
   .meet2048 .m-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
   .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
   .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }

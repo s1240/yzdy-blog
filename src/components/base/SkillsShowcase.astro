@@ -10,18 +10,18 @@ const { skillsData }: Props = Astro.props
 
 ---
 
-<!-- 固定三排、不滚动：整块宽度取最长一排，三排都两端对齐 -->
-<div class="skills-container relative left-1/2 w-max -translate-x-1/2 space-y-3 py-2">
+<!-- 固定三排、不滚动。手机竖屏：整块取最长一排、两端对齐；平板/电脑/横屏（sm 起）：6 等分铺满栏目宽度 -->
+<div class="skills-container relative left-1/2 w-max -translate-x-1/2 space-y-3 py-2 sm:left-0 sm:w-full sm:translate-x-0">
   {
     skillsData.map((row: SkillData) => (
-      <div class="flex justify-between gap-[3px] sm:gap-1.5 md:gap-2">
+      <div class="flex justify-between gap-[3px] sm:grid sm:grid-cols-6 sm:gap-2.5 md:gap-3">
         {row.skills.map((skill) => {
           const Tag = skill.url ? 'a' : 'div'
           const props = skill.url ? { href: skill.url, target: '_blank', rel: 'noopener noreferrer' } : {}
           return (
             <div class={cn('skill-card', skill.highlight && 'is-lit')}>
               <Tag
-                class="skill-inner group flex items-center gap-[3px] px-1 py-1.5 text-foreground dark:text-muted-foreground sm:gap-1 sm:px-1.5 md:gap-1.5 md:px-2 whitespace-nowrap transition-all duration-200"
+                class="skill-inner group flex items-center gap-[3px] px-[3px] min-[360px]:px-1 py-1.5 text-foreground dark:text-muted-foreground sm:justify-center sm:gap-1.5 sm:px-1.5 sm:py-2 md:py-2.5 whitespace-nowrap transition-all duration-200"
                 {...props}
               >
                 {
@@ -36,7 +36,7 @@ const { skillsData }: Props = Astro.props
                     </span>
                   )
                 }
-                <span class="font-sans text-xs font-normal min-[380px]:text-[13px] md:text-sm">{skill.name}</span>
+                <span class="font-sans text-[11px] font-normal min-[360px]:text-xs min-[380px]:text-[13px] sm:text-sm md:text-base">{skill.name}</span>
               </Tag>
             </div>
           )
