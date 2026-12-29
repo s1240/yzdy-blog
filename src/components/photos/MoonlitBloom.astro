@@ -19,6 +19,8 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
     <h2>Moonlit <em>Bloom</em></h2>
     <p class="cn-title">月光花开 · 让热爱慢慢生长</p>
     <p class="bloom-intro">花会开，也会谢；而喜欢一件事的心，可以一直年轻。</p>
+    <button class="bloom-trigger" type="button" aria-pressed="false">✧ 轻触花园，让花再开一次</button>
+    <p class="bloom-hint" aria-live="polite">点击上方按钮，唤醒这一座月光花园；也可以点选下方照片细细欣赏。</p>
   </div>
   <div class="bloom-art" aria-hidden="true">
     <svg viewBox="0 0 520 260" role="img">
@@ -53,14 +55,53 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   </div>
   <div class="bloom-caption">在自己的节奏里，静静地开花。</div>
   <div class="photo-grid">
-    <figure class="photo photo-lily"><Image src={lily} alt="一束奶白色百合，花瓣舒展，绿叶衬托" /></figure>
-    <figure class="photo photo-chrys"><Image src={chrysanthemum} alt="粉紫、橙红、绿色与黄色的菊花" /></figure>
-    <figure class="photo photo-orange"><Image src={orangeRose} alt="橙粉色渐变玫瑰" /></figure>
-    <figure class="photo photo-red"><Image src={redRose} alt="一束深红玫瑰" /></figure>
-    <figure class="photo photo-pink"><Image src={pinkRose} alt="一束明亮粉色玫瑰" /></figure>
+    <button class="photo photo-lily" type="button" aria-label="放大欣赏奶白色百合"><Image src={lily} alt="一束奶白色百合，花瓣舒展，绿叶衬托" /></button>
+    <button class="photo photo-chrys" type="button" aria-label="放大欣赏缤纷菊花"><Image src={chrysanthemum} alt="粉紫、橙红、绿色与黄色的菊花" /></button>
+    <button class="photo photo-orange" type="button" aria-label="放大欣赏橙粉色玫瑰"><Image src={orangeRose} alt="橙粉色渐变玫瑰" /></button>
+    <button class="photo photo-red" type="button" aria-label="放大欣赏深红玫瑰"><Image src={redRose} alt="一束深红玫瑰" /></button>
+    <button class="photo photo-pink" type="button" aria-label="放大欣赏粉色玫瑰"><Image src={pinkRose} alt="一束明亮粉色玫瑰" /></button>
   </div>
-  <p class="photo-note">五束花，五种颜色。每一张，都是热爱留下的样子。</p>
+  <p class="photo-note">五束花，五种颜色。每一张，都是热爱留下的样子。点击照片可放大欣赏。</p>
+  <dialog class="photo-dialog" aria-label="照片欣赏">
+    <button class="dialog-close" type="button" aria-label="关闭照片">×</button>
+    <img class="dialog-image" alt="" />
+    <p class="dialog-caption"></p>
+  </dialog>
 </section>
+
+<script>
+  document.querySelectorAll('.moonlit-bloom').forEach((garden) => {
+    const trigger = garden.querySelector('.bloom-trigger');
+    const hint = garden.querySelector('.bloom-hint');
+    const dialog = garden.querySelector('.photo-dialog');
+    const enlarged = garden.querySelector('.dialog-image');
+    const caption = garden.querySelector('.dialog-caption');
+    const close = garden.querySelector('.dialog-close');
+
+    trigger?.addEventListener('click', () => {
+      const awake = garden.classList.toggle('is-awake');
+      trigger.setAttribute('aria-pressed', String(awake));
+      trigger.textContent = awake ? '✧ 花园已苏醒 · 再轻触一次' : '✧ 轻触花园，让花再开一次';
+      if (hint) hint.textContent = awake ? '花瓣舒展了，星光也亮了起来。' : '月光静下来，等下一次轻触。';
+    });
+
+    garden.querySelectorAll('.photo').forEach((photo) => {
+      photo.addEventListener('click', () => {
+        const img = photo.querySelector('img');
+        if (!img || !dialog || !enlarged) return;
+        enlarged.src = img.currentSrc || img.src;
+        enlarged.alt = img.alt;
+        if (caption) caption.textContent = img.alt;
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+
+    close?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
 
 <style>
   .moonlit-bloom{--ink:#554a43;--muted:#88796e;--panel:#f8f1e8;--edge:#dfcdb8;--accent:#a8784c;position:relative;overflow:hidden;margin:2rem 0;padding:clamp(1.1rem,4vw,2.5rem);border:1px solid var(--edge);border-radius:24px;background:radial-gradient(ellipse at 50% 5%,#fffdf6 0%,#f6eee4 58%,#eadbcb 100%);color:var(--ink);isolation:isolate}
@@ -78,6 +119,19 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   .bloom-heading h2 em{font-weight:400;color:#b58b69}
   .cn-title{margin:.7rem 0 0;font-size:.92rem;letter-spacing:.18em;color:#8b6f58}
   .bloom-intro{margin:.85rem auto 0;max-width:28rem;font-size:.88rem;line-height:1.9;color:var(--muted)}
+  .bloom-trigger{margin:1.1rem auto .35rem;padding:.68rem 1.15rem;border:1px solid #c7a477;border-radius:999px;background:#fffaf1cc;color:#8b6746;font:inherit;font-size:.82rem;letter-spacing:.06em;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+  .bloom-trigger:hover{transform:translateY(-2px);box-shadow:0 6px 18px #98734a22}
+  .bloom-hint{min-height:1.4em;margin:.35rem 0 0;color:var(--muted);font-size:.72rem}
+  .is-awake .flower .petals{animation:reopen 1.25s cubic-bezier(.2,.8,.2,1) both}
+  .is-awake .flower-main{filter:drop-shadow(0 0 12px #e9c77b99)}
+  .is-awake .firefly{animation-duration:2.2s;box-shadow:0 0 18px 7px #e6bd7188}
+  .is-awake .star{animation-duration:.8s}
+  .photo{appearance:none;width:100%;padding:0;cursor:zoom-in}
+  .photo-dialog{position:fixed;max-width:min(92vw,760px);max-height:90vh;padding:1rem;border:1px solid #c7a477;border-radius:16px;background:#fffaf3;color:#554a43;box-shadow:0 20px 70px #0007}
+  .photo-dialog::backdrop{background:#100d16cc;backdrop-filter:blur(5px)}
+  .dialog-image{display:block;max-width:100%;max-height:72vh;margin:auto;object-fit:contain}
+  .dialog-caption{text-align:center;margin:.7rem 0 .1rem;font-size:.82rem}
+  .dialog-close{position:absolute;top:.35rem;right:.5rem;width:2rem;height:2rem;border:0;border-radius:50%;background:#fffaf1;color:#574638;font-size:1.5rem;line-height:1;cursor:pointer}
   .bloom-art{max-width:520px;margin:-.1rem auto -1rem}
   .bloom-art svg{width:100%;height:auto;overflow:visible}
   .flower .petals{fill:url(#bloom-petal);transform-box:fill-box;transform-origin:center;animation:open 3.4s cubic-bezier(.2,.8,.2,1) both}
@@ -94,12 +148,16 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   .photo:hover{transform:translateY(-5px) rotate(0);box-shadow:0 13px 28px #5c453033}
   .photo-note{text-align:center;margin:1.25rem 0 0;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
   @keyframes open{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes reopen{0%{transform:scale(.35);opacity:.55}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
   @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
   @keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
   @keyframes drift{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(18px,-22px);opacity:1}}
   @keyframes butterfly{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(28px,-18px) rotate(12deg)}}
   @media(max-width:520px){.moonlit-bloom{border-radius:18px;padding:1rem .85rem}.photo-grid{gap:7px}.photo{border-width:4px;border-bottom-width:10px}.photo img{aspect-ratio:3/4}.bloom-art{margin-top:.3rem}.bloom-caption{font-size:.9rem}}
   @media(prefers-reduced-motion:reduce){.moonlit-bloom *, .moonlit-bloom *::before{animation:none!important;transition:none!important}}
+  :global(.dark) .bloom-trigger{border-color:#9f805d;background:#302936;color:#f0d6a9}
+  :global(.dark) .photo-dialog{border-color:#8e704e;background:#211d25;color:#eee2d1}
+  :global(.dark) .dialog-close{background:#3b3336;color:#f2e4d2}
   :global(.dark) .moonlit-bloom{--ink:#e9dfd1;--muted:#b8aa9b;--edge:#4a3b35;--accent:#d4ad79;background:radial-gradient(ellipse at 50% 0%,#342c37 0%,#191820 58%,#101014 100%);color:var(--ink);box-shadow:inset 0 0 70px #0005}
   :global(.dark) .moon{background:#f0dcae;box-shadow:0 0 48px #d8b36b88}
   :global(.dark) .star,:global(.dark) .firefly{background:#f0cf86;box-shadow:0 0 13px 4px #e9c77b88}
