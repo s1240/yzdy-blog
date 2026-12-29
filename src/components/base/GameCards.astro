@@ -1,20 +1,18 @@
 ---
-// 游戏入口卡片：首页和 Now 页共用，加新游戏只改这里
+// 游戏入口：首页和 Now 页共用，加新游戏只改这里（图标画面在下面按网址对应）
 const games = [
-  ['icon-[mdi--view-grid-outline]', '相遇 2048', '/games/2048/'],
-  ['icon-[mdi--heart-multiple-outline]', '星座配对', '/games/match/'],
-  ['icon-[mdi--star-four-points-outline]', '今日星签', '/games/sign/'],
-  ['icon-[mdi--island]', '海岛建造', '/games/mykonos/'],
-  ['icon-[mdi--crystal-ball]', '塔罗牌', '/games/divination/'],
+  ['相遇 2048', '/games/2048/'],
+  ['星座配对', '/games/match/'],
+  ['今日星签', '/games/sign/'],
+  ['海岛建造', '/games/mykonos/'],
+  ['塔罗牌', '/games/divination/'],
 ]
 
-// 首页样式：代表画面做图标、名字在右边，点按时变金色
-const { home = false } = Astro.props
+// 代表画面做图标、名字在右边，点按时变金色
 ---
 
-{home && (
   <div class="home-games grid grid-cols-3 gap-x-1 gap-y-2 sm:gap-3 landscape:grid-cols-5">
-    {games.map(([, name, url]) => (
+    {games.map(([name, url]) => (
       <a href={url}>
         <span class="art">
           {url.includes('2048') && (
@@ -55,21 +53,6 @@ const { home = false } = Astro.props
       </a>
     ))}
   </div>
-)}
-
-{!home && <div class="grid grid-cols-4 gap-2 sm:gap-3 sm:grid-cols-[repeat(auto-fit,minmax(104px,1fr))] landscape:grid-cols-[repeat(auto-fit,minmax(104px,1fr))]">
-  {
-    games.map(([icon, name, url]) => (
-      <a
-        href={url}
-        class="group flex flex-col items-center gap-1 rounded-xl border border-border px-1 py-3 sm:px-2 sm:py-4 transition-colors hover:border-primary"
-      >
-        <span class:list={[icon, 'size-6 min-[380px]:size-7 sm:size-8 text-primary']} />
-        <span class="whitespace-nowrap text-[11px] min-[360px]:text-xs sm:text-sm text-foreground group-hover:text-primary">{name}</span>
-      </a>
-    ))
-  }
-</div>}
 
 <script>
   // 手机上点按时立即点亮选中的游戏（滑动页面时取消）
