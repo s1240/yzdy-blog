@@ -1,0 +1,121 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+import { SIGNS } from '~/lib/zodiac'
+---
+
+<GamePage title="今日星签">
+  <section class="zsign px-6 sm:px-8 py-6">
+    <h2 class="text-2xl text-foreground">今日星签</h2>
+    <p class="mt-1 text-sm text-muted-foreground">选你的星座，再点卡片翻开。每天一签，仅供娱乐。</p>
+    <div class="mt-5 grid grid-cols-4 gap-2 landscape:grid-cols-6">
+      {
+        SIGNS.map(([icon, name, range], i) => (
+          <button type="button" data-sign={i} aria-pressed="false" class="z-pick">
+            <span class="text-xl text-primary">{icon}</span>
+            <span class="text-xs">{name}</span>
+            <span class="text-[10px] text-muted-foreground">{range}</span>
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="z-card mt-6" data-card aria-live="polite">
+      <span class="z-face z-front">
+        <span class="icon-[mdi--star-four-points-outline] size-10 text-primary"></span>
+        <span class="mt-3 text-sm text-muted-foreground" data-hint>先选星座</span>
+      </span>
+      <span class="z-face z-back" hidden>
+        <span class="text-sm text-muted-foreground" data-head></span>
+        <span class="mt-3 text-2xl font-semibold text-primary" data-title></span>
+        <span class="mt-3 text-sm text-foreground" data-text></span>
+        <span class="mt-4 text-xs text-muted-foreground" data-luck></span>
+      </span>
+    </button>
+  </section>
+</GamePage>
+
+<script>
+  import { SIGNS } from '~/lib/zodiac'
+
+  const DRAWS = [
+    ['晴', '想做的事今天就开个头，比想象中顺。'],
+    ['花开', '出门走走，会遇到让你心情变好的小事。'],
+    ['好眠', '早点放下手机，明天的状态会谢谢你。'],
+    ['来信', '想念的人可以主动问候一句。'],
+    ['微风', '别急着下结论，过一晚答案更清楚。'],
+    ['暖茶', '照顾好自己，热的东西慢慢喝。'],
+    ['新芽', '适合学一点新东西，十分钟也算数。'],
+    ['满月', '一件拖了很久的事，今天能收尾。'],
+    ['远山', '目标不必一天到达，往前一步就好。'],
+    ['小满', '眼前拥有的已经不少，记下三件好事。'],
+    ['星光', '你的细心会被看见。'],
+    ['清泉', '整理一下桌面，思路也跟着清爽。'],
+    ['相逢', '一次随意的聊天，可能带来好消息。'],
+    ['松风', '不想答应的事，可以温和地说不。'],
+    ['晨露', '早一点出发，一路都从容。'],
+    ['灯火', '晚上和喜欢的人好好吃顿饭。'],
+    ['流云', '计划有变也没关系，换条路有新风景。'],
+    ['蜜柚', '夸一夸身边的人，也夸一夸自己。'],
+    ['书页', '翻几页书，会读到正好需要的那句话。'],
+    ['橘灯', '钱花在让你长久开心的地方。'],
+    ['初雪', '旧情绪放一放，给今天留点空白。'],
+    ['竹影', '专心做一件事，效率出奇地好。'],
+    ['归舟', '累了就回家，休息不是偷懒。'],
+    ['彩虹', '前两天的小别扭，今天容易和好。'],
+  ]
+  const COLORS = ['月白', '藕荷', '杏黄', '松绿', '黛蓝', '竹青', '海棠红', '鎏金']
+  const KEY = 'zsign'
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.zsign')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!
+    let sign = -1
+
+    function close() {
+      q('.z-back').hidden = true
+      q('.z-front').hidden = false
+    }
+    function choose(i: number) {
+      sign = i
+      root!.querySelectorAll<HTMLElement>('.z-pick').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.sign) === i)))
+      q('[data-hint]').textContent = `点我翻开${SIGNS[i][1]}的今日星签`
+      close()
+      try { localStorage.setItem(KEY, String(i)) } catch {}
+    }
+    root.querySelectorAll<HTMLElement>('.z-pick').forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.sign))))
+
+    q('[data-card]').addEventListener('click', () => {
+      if (sign < 0 || !q('.z-back').hidden) return
+      // 同一天（北京时间）同一星座，结果固定
+      const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
+      let h = 2166136261
+      for (const ch of day + ':' + sign) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0
+      const [title, text] = DRAWS[h % DRAWS.length]
+      q('[data-head]').textContent = `${day} · ${SIGNS[sign][1]}`
+      q('[data-title]').textContent = title
+      q('[data-text]').textContent = text
+      q('[data-luck]').textContent = `幸运色 ${COLORS[(h >>> 8) % COLORS.length]}　幸运数字 ${((h >>> 16) % 9) + 1}`
+      q('.z-front').hidden = true
+      q('.z-back').hidden = false
+      q('[data-card]').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    })
+
+    try {
+      const saved = localStorage.getItem(KEY)
+      if (saved !== null && SIGNS[Number(saved)]) choose(Number(saved))
+    } catch {}
+  }
+  document.addEventListener('astro:page-load', init)
+  init()
+</script>
+
+<style is:global>
+  .zsign .z-pick { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.5rem 0; border: 1px solid hsl(var(--border)); border-radius: 0.6rem; cursor: pointer; }
+  .zsign .z-pick[aria-pressed='true'] { border-color: hsl(var(--primary)); background: hsl(var(--gold) / 0.16); }
+  .zsign .z-card { display: block; width: 100%; max-width: 20rem; min-height: 15rem; margin-left: auto; margin-right: auto; border: 1px solid hsl(var(--primary) / 0.5); border-radius: 1rem; background: hsl(var(--gold) / 0.08); cursor: pointer; }
+  .zsign .z-face { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 15rem; padding: 1.25rem; text-align: center; animation: z-flip 0.45s ease; }
+  .zsign .z-face[hidden] { display: none; }
+  @keyframes z-flip { from { transform: rotateY(90deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .zsign .z-face { animation: none; } }
+</style>

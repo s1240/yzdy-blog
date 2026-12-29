@@ -1,0 +1,76 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+import { SIGNS } from '~/lib/zodiac'
+---
+
+<GamePage title="星座配对">
+  <section class="zmatch px-6 sm:px-8 py-6">
+    <h2 class="text-2xl text-foreground">星座配对</h2>
+    <p class="mt-1 text-sm text-muted-foreground">两边各选一个星座，看看默契有几分。仅供娱乐。</p>
+    {
+      ['我', 'TA'].map((who, side) => (
+        <div class="mt-5">
+          <p class="text-sm font-semibold text-muted-foreground">{who}的星座</p>
+          <div class="mt-2 grid grid-cols-4 gap-2 landscape:grid-cols-6">
+            {SIGNS.map(([icon, name], i) => (
+              <button type="button" data-side={side} data-sign={i} aria-pressed="false" class="z-pick">
+                <span class="text-xl text-primary">{icon}</span>
+                <span class="text-xs">{name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+    <div class="mt-6 rounded-xl border border-border p-5 text-center" data-result aria-live="polite">
+      <p class="text-sm text-muted-foreground" data-pair>选好两个星座就出结果</p>
+      <p class="mt-2 text-4xl font-semibold text-primary" data-score></p>
+      <p class="mt-2 text-sm text-foreground" data-text></p>
+    </div>
+  </section>
+</GamePage>
+
+<script>
+  import { SIGNS } from '~/lib/zodiac'
+
+  // 按两个星座在星盘上相隔几格给基础分和点评
+  const ASPECT: [number, string][] = [
+    [84, '像照镜子，懂彼此的小心思；偶尔也要有人先低头。'],
+    [62, '节奏不太一样，多一点耐心，反而能学到对方的长处。'],
+    [82, '聊得来、玩得到一起，相处轻松又舒服。'],
+    [65, '火花和摩擦都不少，有话直说，别让对方猜。'],
+    [93, '天生合拍，很多话不用说完对方就明白了。'],
+    [58, '差异很大，愿意好奇而不是改变对方，就会很有意思。'],
+    [78, '互相吸引又互补，给彼此一点空间刚刚好。'],
+  ]
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.zmatch')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const picked = [-1, -1]
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('.z-pick')
+      if (!b) return
+      const side = Number(b.dataset.side)
+      picked[side] = Number(b.dataset.sign)
+      root.querySelectorAll(`[data-side="${side}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+      const [a, c] = picked
+      if (a < 0 || c < 0) return
+      const gap = Math.min(Math.abs(a - c), 12 - Math.abs(a - c))
+      const [base, text] = ASPECT[gap]
+      q('[data-pair]').textContent = `${SIGNS[a][1]} × ${SIGNS[c][1]}`
+      q('[data-score]').textContent = `${base + ((a + c) % 5)} 分`
+      q('[data-text]').textContent = text
+      q('[data-result]').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    })
+  }
+  document.addEventListener('astro:page-load', init)
+  init()
+</script>
+
+<style is:global>
+  .zmatch .z-pick { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.5rem 0; border: 1px solid hsl(var(--border)); border-radius: 0.6rem; cursor: pointer; }
+  .zmatch .z-pick[aria-pressed='true'] { border-color: hsl(var(--primary)); background: hsl(var(--gold) / 0.16); color: hsl(var(--primary)); }
+</style>

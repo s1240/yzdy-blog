@@ -2,7 +2,6 @@
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
-import Meet2048 from '~/components/base/Meet2048.astro'
 import StoryStage from '~/components/base/StoryStage.astro'
 
 const admin = [
@@ -12,6 +11,11 @@ const admin = [
   ['icon-[mdi--image-multiple-outline]', '图片库'],
   ['icon-[mdi--video-outline]', '视频库'],
   ['icon-[mdi--comment-text-multiple-outline]', '评论管理'],
+]
+const games = [
+  ['icon-[mdi--view-grid-outline]', '相遇 2048', '/games/2048/'],
+  ['icon-[mdi--heart-multiple-outline]', '星座配对', '/games/match/'],
+  ['icon-[mdi--star-four-points-outline]', '今日星签', '/games/sign/'],
 ]
 const lines = [
   ['记录生活', '收藏时光', '沉淀思想'],
@@ -37,7 +41,16 @@ const lines = [
 
     <div class="-mx-6 sm:-mx-8">
       <h2 class="px-6 sm:px-8 pt-6 text-sm font-semibold text-muted-foreground">2　游戏</h2>
-      <Meet2048 />
+      <div class="grid grid-cols-3 gap-3 px-6 sm:px-8 pt-3 pb-6">
+        {
+          games.map(([icon, name, url]) => (
+            <a href={url} class="group flex flex-col items-center gap-1 rounded-xl border border-border py-4 hover:border-primary">
+              <span class:list={[icon, 'size-8 text-primary']} />
+              <span class="text-sm text-foreground group-hover:text-primary">{name}</span>
+            </a>
+          ))
+        }
+      </div>
       <SectionDivider />
     </div>
 
