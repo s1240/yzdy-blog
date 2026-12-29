@@ -78,7 +78,7 @@ const PolaroidStack: React.FC<Props> = ({ photos, title, description, className 
 
   return (
     <>
-      <motion.div ref={ref} className={cn('relative perspective-1000 ml-4 flex flex-wrap items-center sm:my-4 sm:w-max sm:origin-left sm:scale-[1.4] lg:my-6 lg:scale-[1.6]', className)}>
+      <motion.div ref={ref} className={cn('relative perspective-1000 ml-4 flex flex-wrap items-center ', className)}>
         {photos.map((photo, index) => (
           <div key={typeof photo.src === 'string' ? photo.src : photo.src.src} onClick={() => handlePhotoClick(index)}>
             <PolaroidCard
