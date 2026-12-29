@@ -8,12 +8,15 @@ const games = [
 ]
 ---
 
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="grid grid-cols-4 gap-2 sm:gap-3 sm:grid-cols-[repeat(auto-fit,minmax(104px,1fr))] landscape:grid-cols-[repeat(auto-fit,minmax(104px,1fr))]">
   {
     games.map(([icon, name, url]) => (
-      <a href={url} class="group flex flex-col items-center gap-1 rounded-xl border border-border py-4 hover:border-primary">
-        <span class:list={[icon, 'size-8 text-primary']} />
-        <span class="text-sm text-foreground group-hover:text-primary">{name}</span>
+      <a
+        href={url}
+        class="group flex flex-col items-center gap-1 rounded-xl border border-border px-1 py-3 sm:px-2 sm:py-4 transition-colors hover:border-primary"
+      >
+        <span class:list={[icon, 'size-6 min-[380px]:size-7 sm:size-8 text-primary']} />
+        <span class="whitespace-nowrap text-[11px] min-[360px]:text-xs sm:text-sm text-foreground group-hover:text-primary">{name}</span>
       </a>
     ))
   }
