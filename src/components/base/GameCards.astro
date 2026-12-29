@@ -17,14 +17,38 @@ const { home = false } = Astro.props
     {games.map(([, name, url]) => (
       <a href={url}>
         <span class="art">
-          {url.includes('2048') && <b class="tile">2048</b>}
+          {url.includes('2048') && (
+            // 2048 里的“祈福”方块：华岩寺的塔
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#a5674a" />
+              <g fill="none" stroke="#fdf3ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path fill="#fdf3ea" fill-opacity=".18" d="M17 16h14v9H17zM15 29h18v13H15z" />
+                <path d="M24 5v4M14 16q6-1 10-7 4 6 10 7zM11 29q8-1 13-6 5 5 13 6zM17 16v7M31 16v7M15 29v13M33 29v13M21 42v-6a3 3 0 0 1 6 0v6M8 43h32" />
+              </g>
+            </svg>
+          )}
           {url.includes('match') && (
-            <span class="pair"><i>♌︎</i><i class="heart">♥︎</i><i>♎︎</i></span>
+            // 两颗星星串成的星座，中间一颗心
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#8c3f5c" />
+              <path fill="none" stroke="#fff" stroke-opacity=".55" d="M8 12l8-4 6 8M40 36l-8 4-6-8" />
+              <g fill="#fff">
+                <circle cx="8" cy="12" r="2" /><circle cx="16" cy="8" r="1.6" /><circle cx="22" cy="16" r="1.6" />
+                <circle cx="40" cy="36" r="2" /><circle cx="32" cy="40" r="1.6" /><circle cx="26" cy="32" r="1.6" />
+              </g>
+              <path fill="#ffe3e0" d="M24 34C8 25 14 13 24 20c10-7 16 5 0 14z" />
+            </svg>
           )}
           {url.includes('sign') && (
-            <span class="card"><span class="icon-[mdi--star-four-points] size-4" /></span>
+            // 夜空、弯月和一颗签星
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#2f3d66" />
+              <path fill="#ffe7a8" d="M20 8a15 15 0 1 0 17 22 13 13 0 0 1-17-22z" />
+              <path fill="#fff" d="M34 8l2.2 6.8L43 17l-6.8 2.2L34 26l-2.2-6.8L25 17l6.8-2.2z" />
+              <g fill="#fff"><circle cx="9" cy="10" r="1.2" /><circle cx="42" cy="38" r="1.4" /><circle cx="8" cy="40" r="1" /></g>
+            </svg>
           )}
-          {url.includes('mykonos') && <img src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
+          {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
           {url.includes('divination') && <img class="tarot" src="/games/divination/tarot/cards/00.webp" alt="" loading="lazy" />}
         </span>
         <span class="name">{name}</span>
@@ -47,17 +71,25 @@ const { home = false } = Astro.props
   }
 </div>}
 
+<script>
+  // 手机上点按时立即点亮选中的游戏（滑动页面时取消）
+  const clear = () => document.querySelectorAll('.home-games a.on').forEach((a) => a.classList.remove('on'))
+  document.addEventListener('pointerdown', (e) => {
+    clear()
+    ;(e.target as Element).closest?.('.home-games a')?.classList.add('on')
+  })
+  document.addEventListener('pointercancel', clear)
+  window.addEventListener('pageshow', clear)
+</script>
+
 <style is:global>
-  .home-games a { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.5rem 0.6rem; border: 1px solid hsl(var(--border)); border-radius: 0.75rem; color: hsl(var(--muted-foreground)); transition: color 0.2s, border-color 0.2s; }
-  .home-games .art { display: flex; flex: none; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; }
+  .home-games a { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.3rem 0; color: hsl(var(--muted-foreground)); transition: color 0.2s; }
+  /* 所有图标同一尺寸的圆角方块，不带边框 */
+  .home-games .art { display: block; flex: none; width: 2.75rem; height: 2.75rem; overflow: hidden; border-radius: 0.7rem; opacity: 0.5; transition: opacity 0.2s; }
+  .home-games .art svg, .home-games .art img { display: block; width: 100%; height: 100%; }
+  .home-games img.island { object-fit: contain; padding: 0.15rem; background: #7fb2d6; }
+  .home-games img.tarot { object-fit: cover; object-position: 50% 30%; }
   .home-games .name { white-space: nowrap; font-size: 0.875rem; }
-  .home-games img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); transition: filter 0.2s; }
-  .home-games img.tarot { width: auto; border-radius: 3px; }
-  .home-games .tile { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 0.5rem; border: 2px solid currentColor; font-size: 0.75rem; line-height: 1; }
-  .home-games .pair { display: flex; align-items: flex-end; justify-content: center; position: relative; width: 100%; height: 100%; padding-bottom: 0.35rem; }
-  .home-games .pair i { font-style: normal; font-size: 1.2rem; line-height: 1; }
-  .home-games .pair i.heart { position: absolute; top: 0.2rem; left: 50%; transform: translateX(-50%); font-size: 0.85rem; }
-  .home-games .card { display: flex; width: 1.75rem; height: 2.5rem; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 0.3rem; }
-  .home-games a:hover, .home-games a:active, .home-games a:focus-visible { color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
-  .home-games a:hover img, .home-games a:active img, .home-games a:focus-visible img { filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(-8deg); }
+  .home-games a:hover, .home-games a:active, .home-games a:focus-visible, .home-games a.on { color: hsl(var(--primary)); }
+  .home-games a:hover .art, .home-games a:active .art, .home-games a:focus-visible .art, .home-games a.on .art { opacity: 1; }
 </style>
