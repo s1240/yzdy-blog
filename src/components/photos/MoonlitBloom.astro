@@ -1,7 +1,5 @@
 ---
 import { Image } from 'astro:assets'
-import lily from '~/assets/photos/5355544198e796a9a6866016.jpeg'
-import chrysanthemum from '~/assets/photos/f850fce69c1555270e35c3f5.jpeg'
 import orangeRose from '~/assets/photos/1640dc54131da35a29dae46b.jpeg'
 import redRose from '~/assets/photos/150015db77b636f4cca957a0.jpeg'
 import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
@@ -55,13 +53,11 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   </div>
   <div class="bloom-caption">在自己的节奏里，静静地开花。</div>
   <div class="photo-grid">
-    <button class="photo photo-lily" type="button" aria-label="放大欣赏奶白色百合"><Image src={lily} alt="一束奶白色百合，花瓣舒展，绿叶衬托" /></button>
-    <button class="photo photo-chrys" type="button" aria-label="放大欣赏缤纷菊花"><Image src={chrysanthemum} alt="粉紫、橙红、绿色与黄色的菊花" /></button>
     <button class="photo photo-orange" type="button" aria-label="放大欣赏橙粉色玫瑰"><Image src={orangeRose} alt="橙粉色渐变玫瑰" /></button>
     <button class="photo photo-red" type="button" aria-label="放大欣赏深红玫瑰"><Image src={redRose} alt="一束深红玫瑰" /></button>
     <button class="photo photo-pink" type="button" aria-label="放大欣赏粉色玫瑰"><Image src={pinkRose} alt="一束明亮粉色玫瑰" /></button>
   </div>
-  <p class="photo-note">五束花，五种颜色。每一张，都是热爱留下的样子。点击照片可放大欣赏。</p>
+  <p class="photo-note">留下三朵玫瑰，三种颜色。每一张，都是热爱留下的样子。点击照片可放大欣赏。</p>
   <dialog class="photo-dialog" aria-label="照片欣赏">
     <button class="dialog-close" type="button" aria-label="关闭照片">×</button>
     <img class="dialog-image" alt="" />
@@ -140,11 +136,11 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   .flower-left,.flower-right{transform-box:fill-box;transform-origin:center;animation:sway 6s ease-in-out 3.6s infinite}
   .leaves{transform-origin:260px 210px;animation:sway 6s ease-in-out infinite}
   .bloom-caption{text-align:center;margin:.2rem 0 1.6rem;font-family:Georgia,serif;font-size:1.02rem;font-style:italic;letter-spacing:.06em;color:#9a795d}
-  .photo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:stretch}
+  .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
   .photo{margin:0;overflow:hidden;border:5px solid #fffaf3;border-bottom-width:13px;border-radius:4px;background:#fffaf3;box-shadow:0 7px 20px #5c45301c;transition:transform .45s ease,box-shadow .45s ease}
   .photo img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-  .photo-lily,.photo-chrys{grid-column:span 3}.photo-orange,.photo-red,.photo-pink{grid-column:span 2}
-  .photo-lily{transform:rotate(-2deg)}.photo-chrys{transform:rotate(2deg)}.photo-orange{transform:rotate(-1.5deg)}.photo-red{transform:rotate(1deg)}.photo-pink{transform:rotate(-1deg)}
+  .photo-orange,.photo-red,.photo-pink{grid-column:span 1}
+  .photo-orange{transform:rotate(-1.5deg)}.photo-red{transform:rotate(1deg)}.photo-pink{transform:rotate(-1deg)}
   .photo:hover{transform:translateY(-5px) rotate(0);box-shadow:0 13px 28px #5c453033}
   .photo-note{text-align:center;margin:1.25rem 0 0;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
   @keyframes open{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
