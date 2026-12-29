@@ -74,7 +74,10 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         {hasPinnedPosts ? 'Pinned & recent' : 'Recent'}
         {showPosts.length} posts worth reading~
       </p>
-      <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
+      {/* 只有首页：日期、标题与摘要同色同亮度；点击或悬停时一起变金色 */}
+      <div class="[&_article_.post-title]:text-muted-foreground/80 [&_article:hover_.post-title]:text-primary [&_article_.post-day]:text-muted-foreground/80 [&_article:hover_.post-day]:text-primary [&_article_.post-month]:text-muted-foreground/80 [&_article:hover_.post-month]:text-primary dark:[&_article_.post-title]:text-muted-foreground/80 dark:[&_article:hover_.post-title]:text-primary dark:[&_article_.post-day]:text-muted-foreground/80 dark:[&_article:hover_.post-day]:text-primary dark:[&_article_.post-month]:text-muted-foreground/80 dark:[&_article:hover_.post-month]:text-primary [&_[title='Recommended_post']]:opacity-85 dark:[&_[title='Recommended_post']]:opacity-70 [&_article:hover_[title='Recommended_post']]:opacity-100 dark:[&_article:hover_[title='Recommended_post']]:opacity-100">
+        <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
+      </div>
     </div>
   </div>
 </Layout>
