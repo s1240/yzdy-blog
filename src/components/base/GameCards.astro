@@ -1,0 +1,19 @@
+---
+// 游戏入口卡片：首页和 Now 页共用，加新游戏只改这里
+const games = [
+  ['icon-[mdi--view-grid-outline]', '相遇 2048', '/games/2048/'],
+  ['icon-[mdi--heart-multiple-outline]', '星座配对', '/games/match/'],
+  ['icon-[mdi--star-four-points-outline]', '今日星签', '/games/sign/'],
+]
+---
+
+<div class="grid grid-cols-3 gap-3">
+  {
+    games.map(([icon, name, url]) => (
+      <a href={url} class="group flex flex-col items-center gap-1 rounded-xl border border-border py-4 hover:border-primary">
+        <span class:list={[icon, 'size-8 text-primary']} />
+        <span class="text-sm text-foreground group-hover:text-primary">{name}</span>
+      </a>
+    ))
+  }
+</div>
