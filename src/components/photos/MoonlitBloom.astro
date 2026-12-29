@@ -17,7 +17,7 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
     <h2>Moonlit <em>Bloom</em></h2>
     <p class="cn-title">月光花开 · 让热爱慢慢生长</p>
     <p class="bloom-intro">花会开，也会谢；而喜欢一件事的心，可以一直年轻。</p>
-    <button class="bloom-trigger" type="button" aria-pressed="false">✧ 轻触花园，让花再开一次</button>
+    <button class="bloom-trigger" type="button">✧ 轻触花园，让花再开一次</button>
     <p class="bloom-hint" aria-live="polite">点击上方按钮，唤醒这一座月光花园；也可以点选下方照片细细欣赏。</p>
   </div>
   <div class="bloom-art" aria-hidden="true">
@@ -81,10 +81,11 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
     const close = garden.querySelector('.dialog-close');
 
     trigger?.addEventListener('click', () => {
-      const awake = garden.classList.toggle('is-awake');
-      trigger.setAttribute('aria-pressed', String(awake));
-      trigger.textContent = awake ? '✧ 花园已苏醒 · 再轻触一次' : '✧ 轻触花园，让花再开一次';
-      if (hint) hint.textContent = awake ? '花瓣舒展了，星光也亮了起来。' : '月光静下来，等下一次轻触。';
+      // Remove and re-add the class so every tap restarts the bloom animation.
+      garden.classList.remove('is-awake');
+      void garden.offsetWidth;
+      garden.classList.add('is-awake');
+      if (hint) hint.textContent = '花瓣舒展了，星光也亮了起来。';
     });
 
     garden.querySelectorAll('.photo').forEach((photo) => {
