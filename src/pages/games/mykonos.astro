@@ -1,0 +1,143 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+
+const gameUrl = '/mykonos/index.html'
+---
+
+<GamePage title="海岛建造">
+  <section class="island-page px-6 sm:px-8 pt-4">
+    <h1 class="text-2xl text-foreground">海岛建造</h1>
+    <p class="mt-1 text-sm text-muted-foreground">
+      白墙蓝顶、橄榄树与三角梅。自由铺设属于你的地中海小岛，进度自动保存在当前浏览器。
+    </p>
+
+    <div class="ib-wrap mt-4" data-ib-root>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-muted-foreground">
+        <span class="hidden sm:inline">点击放置 · 右键擦除 · Shift+拖拽平移 · 滚轮缩放</span>
+        <span class="sm:hidden">点按放置 · 长按擦除 · 双指缩放/平移</span>
+        <button
+          type="button"
+          data-ib-fullscreen
+          class="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs sm:text-sm text-foreground cursor-pointer hover:border-primary/50 hover:text-primary transition-colors"
+        >
+          <span class="ib-icon-enter icon-[mdi--fullscreen] size-4"></span>
+          <span class="ib-icon-exit icon-[mdi--fullscreen-exit] size-4"></span>
+          <span data-ib-fs-label>全屏建造</span>
+        </button>
+      </div>
+
+      <div class="ib-stage mt-2 rounded-xl border border-border overflow-hidden bg-[#f4ede0]" data-ib-stage>
+        <button
+          type="button"
+          data-ib-exit-overlay
+          class="ib-exit-btn hidden items-center gap-1 rounded-lg border border-[#d9d0bd] bg-[#fbf6ec]/95 px-3 py-1.5 text-sm text-[#2b2a26] shadow cursor-pointer"
+        >
+          <span class="icon-[mdi--fullscreen-exit] size-4"></span>
+          <span>退出全屏</span>
+        </button>
+        <iframe
+          src={gameUrl}
+          title="米科诺斯海岛建造"
+          allow="fullscreen"
+          class="block w-full h-[65dvh] min-h-[460px] max-h-[720px] border-0"
+        ></iframe>
+      </div>
+
+      <p class="mt-2.5 text-center text-xs text-muted-foreground">
+        基于开源项目 mykonos-island-voxels（MIT License）本地托管运行，素材已压缩为 WebP。
+      </p>
+    </div>
+  </section>
+</GamePage>
+
+<script>
+  function initIslandPage() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-ib-root]')
+    roots.forEach((root) => {
+      if (root.dataset.ready) return
+      root.dataset.ready = '1'
+      const stage = root.querySelector<HTMLElement>('[data-ib-stage]')
+      const fsBtn = root.querySelector<HTMLButtonElement>('[data-ib-fullscreen]')
+      const fsLabel = root.querySelector<HTMLElement>('[data-ib-fs-label]')
+      const exitBtn = root.querySelector<HTMLButtonElement>('[data-ib-exit-overlay]')
+      if (!stage || !fsBtn || !fsLabel || !exitBtn) return
+
+      const setPseudoFs = (active: boolean) => {
+        stage.classList.toggle('is-fullscreen', active)
+        fsBtn.classList.toggle('is-active', active)
+        document.documentElement.classList.toggle('overflow-hidden', active)
+        fsLabel.textContent = active ? '退出全屏' : '全屏建造'
+      }
+
+      const toggleFullscreen = async () => {
+        const isNative = document.fullscreenElement === stage
+        const isPseudo = stage.classList.contains('is-fullscreen')
+        if (isNative) {
+          await document.exitFullscreen().catch(() => {})
+          return
+        }
+        if (isPseudo) {
+          setPseudoFs(false)
+          return
+        }
+        if (stage.requestFullscreen) {
+          try {
+            await stage.requestFullscreen()
+            return
+          } catch {
+            // 浏览器不支持或拒绝原生全屏时回退为页面内全屏层
+          }
+        }
+        setPseudoFs(true)
+      }
+
+      fsBtn.addEventListener('click', toggleFullscreen)
+      exitBtn.addEventListener('click', toggleFullscreen)
+      document.addEventListener('fullscreenchange', () => {
+        const active = document.fullscreenElement === stage
+        stage.classList.toggle('is-fullscreen', active)
+        fsBtn.classList.toggle('is-active', active)
+        fsLabel.textContent = active ? '退出全屏' : '全屏建造'
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stage.classList.contains('is-fullscreen') && !document.fullscreenElement) {
+          setPseudoFs(false)
+        }
+      })
+    })
+  }
+
+  document.addEventListener('astro:page-load', initIslandPage)
+  initIslandPage()
+</script>
+
+<style is:global>
+  .island-page .ib-icon-exit,
+  .island-page [data-ib-fullscreen].is-active .ib-icon-enter {
+    display: none;
+  }
+  .island-page [data-ib-fullscreen].is-active .ib-icon-exit {
+    display: inline-block;
+  }
+  .island-page .ib-stage.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    height: 100dvh;
+    width: 100vw;
+  }
+  .island-page .ib-stage.is-fullscreen iframe {
+    height: 100%;
+    max-height: none;
+  }
+  .island-page .ib-stage.is-fullscreen .ib-exit-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    display: inline-flex;
+  }
+</style>

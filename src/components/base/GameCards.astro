@@ -4,10 +4,11 @@ const games = [
   ['icon-[mdi--view-grid-outline]', '相遇 2048', '/games/2048/'],
   ['icon-[mdi--heart-multiple-outline]', '星座配对', '/games/match/'],
   ['icon-[mdi--star-four-points-outline]', '今日星签', '/games/sign/'],
+  ['icon-[mdi--island]', '海岛建造', '/games/mykonos/'],
 ]
 ---
 
-<div class="grid grid-cols-3 gap-3">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
   {
     games.map(([icon, name, url]) => (
       <a href={url} class="group flex flex-col items-center gap-1 rounded-xl border border-border py-4 hover:border-primary">
