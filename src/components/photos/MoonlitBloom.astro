@@ -72,11 +72,11 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
 </section>
 
 <script>
-  document.querySelectorAll('.moonlit-bloom').forEach((garden) => {
+  document.querySelectorAll<HTMLElement>('.moonlit-bloom').forEach((garden) => {
     const trigger = garden.querySelector('.bloom-trigger');
     const hint = garden.querySelector('.bloom-hint');
-    const dialog = garden.querySelector('.photo-dialog');
-    const enlarged = garden.querySelector('.dialog-image');
+    const dialog = garden.querySelector<HTMLDialogElement>('.photo-dialog');
+    const enlarged = garden.querySelector<HTMLImageElement>('.dialog-image');
     const caption = garden.querySelector('.dialog-caption');
     const close = garden.querySelector('.dialog-close');
 
@@ -90,7 +90,7 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
 
     garden.querySelectorAll('.photo').forEach((photo) => {
       photo.addEventListener('click', () => {
-        const img = photo.querySelector('img');
+        const img = photo.querySelector<HTMLImageElement>('img');
         if (!img || !dialog || !enlarged) return;
         enlarged.src = img.currentSrc || img.src;
         enlarged.alt = img.alt;

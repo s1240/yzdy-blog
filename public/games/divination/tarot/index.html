@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>塔罗牌线上抽牌：单张、三张，附牌义图鉴</title>
+<meta name="description" content="从七十八张伟特牌抽一张或三张，附正逆位牌义。结果和提问可以一键复制，贴给 AI 帮忙解读。免费，不用注册。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='1' width='16' height='22' rx='3' fill='%234fa577'/%3E%3Cpath fill='%23fff' d='M12 6l1.7 4.3L18 12l-4.3 1.7L12 18l-1.7-4.3L6 12l4.3-1.7z'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f3; --bg2: #e8eff3; --line: #b0bec3; --fg: #22303a; --muted: #55636b;
+  --btn: #2c6e49; --track: #dfe6ea; --btn-fg: #fff;  /* 主色：森林 */
+}
+:root.dark { --bg: #141c22; --bg2: #0d1a26; --line: #3f515c; --fg: #eef2f3; --muted: #a7b4ba; --btn: #8ccb9b; --track: #22303a; --btn-fg: #0d2417; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: linear-gradient(var(--bg), var(--bg2)) no-repeat var(--bg2); color: var(--fg);  /* 山间的雾到海面的蓝 */
+  font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  position: relative; min-height: 100vh; min-height: 100svh;
+  max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+h1 { font-size: 1.125rem; text-align: center; letter-spacing: .15em; }
+.home {  /* 上下留白撑出好按的范围，不占版面高度 */
+  position: absolute; left: 4px; top: max(12px, env(safe-area-inset-top)); margin-top: -10px;
+  padding: 12px; font-size: .875rem; line-height: 20px; color: var(--muted); text-decoration: none;
+}
+.home.right { left: auto; right: 4px; }
+.home:focus-visible { outline: 3px solid var(--fg); outline-offset: -3px; }
+.guide { margin-top: 8px; text-align: center; color: var(--muted); }
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px; padding: 12px 0; }
+@media (max-height: 600px) { main { gap: 6px; padding: 3px 0; } }
+#play { display: contents; }
+#play[hidden] { display: none; }
+h1:focus { outline: none; }
+.spread { display: flex; justify-content: center; gap: 8px; margin-top: 12px; padding: 0; border: 0; transition: opacity .2s; }
+.spread:disabled { opacity: .5; }
+.spread[hidden] { display: none; }
+.spread label {
+  position: relative; display: grid; place-items: center; min-width: 96px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 12px; color: var(--muted); cursor: pointer;
+}
+.spread label:has(:checked) { border: 2px solid var(--btn); color: var(--btn); font-weight: 700; }
+.spread label:has(:focus-visible) { outline: 3px solid var(--fg); outline-offset: 3px; }
+.spread input { position: absolute; opacity: 0; pointer-events: none; }
+.cards { display: flex; justify-content: center; gap: 12px; text-align: center; }
+.slot { flex: 1; max-width: clamp(120px, (100svh - 380px) * 400 / 686, 200px); min-width: 0; }  /* 依萤幕高度缩小，翻牌按钮不用卷动就看得到 */
+.label { min-height: 1.5em; margin-bottom: 4px; line-height: 1.5; font-size: .875rem; color: var(--muted); }
+.name { min-height: 1.5em; margin-top: 8px; line-height: 1.5; font-size: 1.125rem; font-weight: 700; }
+.way { min-height: 1.5em; line-height: 1.5; font-size: .875rem; color: var(--muted); }
+.rev { color: var(--fg); font-weight: 700; }
+.enlarge { min-height: 1.5em; line-height: 1.5; font-size: .875rem; text-align: center; color: var(--muted); }
+.output { margin-bottom: 24px; }
+.text { padding-bottom: 8px; white-space: pre-line; font-size: .875rem; line-height: 1.5; -webkit-user-select: text; user-select: text; }
+.after { margin-top: 8px; text-align: center; text-wrap: balance; font-size: .875rem; line-height: 1.5; }  /* 复制之后才出现 */
+.after .private { margin-top: 4px; color: var(--muted); }
+.peek { margin: 0; text-align: center; }
+.peek summary { min-height: 36px; padding: 8px 0 0; color: var(--btn); font-size: .875rem; line-height: 20px; cursor: pointer; }
+.peek .text { margin-top: 8px; text-align: left; }
+.reading { margin-bottom: 24px; line-height: 1.7; }
+.pause { margin-bottom: 4px; text-align: center; font-size: .875rem; color: var(--muted); }
+.pause.off { visibility: hidden; }
+.reading h2 { font-size: 1.25rem; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.reading h2:first-child { margin-top: 0; }
+.words { font-weight: 700; }
+.think { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.think strong { display: block; }
+details { margin-top: 4px; }
+summary { min-height: 44px; padding: 8px 0; color: var(--btn); cursor: pointer; }
+summary:focus-visible, #gallery a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+h3 { margin-top: 12px; font-size: .875rem; font-weight: 400; color: var(--muted); }
+details h3:first-of-type { margin-top: 0; }
+#gallery { margin-top: 16px; line-height: 1.7; }
+#gallery h2 { margin-top: 32px; font-size: 1.25rem; color: var(--btn); }
+#gallery a { color: var(--btn); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; margin-top: 12px; }
+.grid a { min-width: 0; text-align: center; font-size: .875rem; line-height: 1.5; text-decoration: none; }
+.grid img, .big img { display: block; width: 100%; aspect-ratio: 400 / 686; border-radius: 6px; background: var(--bg2); box-shadow: 0 0 0 1px var(--line); }
+#gallery .grid a { color: var(--fg); }
+.grid small { display: block; font-size: .8125rem; color: var(--muted); }
+.sorts { display: flex; margin-bottom: 16px; padding: 3px; border-radius: 23px; background: var(--track); box-shadow: inset 0 0 0 1px var(--line); }  /* 和结果框相同的样子 */
+.sorts a { flex: 1; padding: 6px 0; border-radius: 20px; font-weight: 700; text-align: center; text-decoration: none; }
+#gallery .sorts a[aria-current] { background: var(--btn); color: var(--btn-fg); box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+table { width: 100%; margin: 12px 0; border-collapse: collapse; font-size: .875rem; text-align: center; }
+th, table td { padding: 8px 2px; border: 1px solid var(--line); }
+#gallery button.big { display: block; width: 200px; min-height: 0; margin: 0 auto; padding: 0; background: none; }
+#gallery .side-name { margin-top: 24px; }
+.pages { display: flex; justify-content: space-between; margin-top: 24px; }
+.pages a { padding: 12px 0; }
+.note { margin-top: 24px; font-size: .875rem; color: var(--muted); }
+button {
+  width: 100%; min-height: 56px; border: 0; border-radius: 16px;
+  background: var(--btn); color: var(--btn-fg);
+  font: inherit; font-size: 1.25rem; font-weight: 700; letter-spacing: .1em;
+  cursor: pointer; touch-action: manipulation;
+}
+button.next {  /* 翻完后缩小成外框按钮，减少误触；上下 margin 补足高度，版面不跳动 */
+  width: auto; min-height: 44px; margin: 6px auto; padding: 0 24px;
+  background: none; color: var(--btn); border: 2px solid; font-size: 1rem;
+}
+button.copy {  /* 完成后的主要动作 */
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 1.0625rem; letter-spacing: 0;
+}
+.copy::before {
+  content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain; mask: var(--icon) center / contain;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='5.5' y='5.5' width='8.5' height='8.5' rx='1.5'/%3E%3Cpath d='M10.5 5.5V3.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2'/%3E%3C/svg%3E");
+}
+button.card {
+  display: block; min-height: 0; aspect-ratio: 400 / 686; padding: 0; border-radius: 8px; background: none; perspective: 900px;
+}
+button.card:disabled { cursor: default; }
+.flip { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.flip.up { transform: rotateY(180deg); }
+.side {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 8px; background: var(--bg2); box-shadow: 0 0 0 1px var(--line);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.side + .side { transform: rotateY(180deg); }
+.side img { display: block; width: 100%; height: 100%; object-fit: cover; }
+img.turned { transform: rotate(180deg); }
+dialog { margin: auto; padding: 0; border: 0; background: none; max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(0 0 0 / .8); }
+dialog button { width: auto; min-height: 0; padding: 0; border-radius: 12px; background: none; }
+dialog img { display: block; width: min(90vw, 400px, 85vh * 400 / 686); aspect-ratio: 400 / 686; border-radius: 12px; }
+button[aria-disabled=true] { opacity: .6; }
+button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.version { margin-top: 8px; font-size: .75rem; line-height: 16px; text-align: center; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.className=d?'dark':'light'})()
+</script>
+<style>
+/* INA.隐雅博客配色，深浅色跟随博客的切换按钮 */
+:root { color-scheme: light; --bg:#ffffff; --bg2:#ffffff; --line:#e4e4e7; --fg:#18181b; --muted:#60606a; --btn:#98661f; --btn-fg:#fff; --track:#f4f4f5; --empty:#e4e4e7; }
+:root.dark { color-scheme: dark; --bg:#09090b; --bg2:#09090b; --line:#3f3a33; --fg:#fafafa; --muted:#a1a1aa; --btn:#deb568; --btn-fg:#1c1406; --track:#1c1c1f; --empty:#2a2a2e; }
+.version { display:none; }
+</style>
+</head>
+<body>
+<a class="home" href="/games/divination/">‹ 返回</a>
+<a class="home right" href="#all">牌卡图鉴</a>
+<h1 tabindex="-1">塔罗牌</h1>
+<div id="play">
+<p class="guide">先在心里想好一个问题，再翻牌</p>
+<fieldset class="spread" aria-label="牌阵">
+<label><input type="radio" name="spread" value="1" checked>单张</label>
+<label><input type="radio" name="spread" value="3">三张</label>
+</fieldset>
+<main><div class="cards"></div><p class="enlarge"></p></main>
+<div class="output" hidden>
+<button type="button" class="copy">复制提问，拿去问 AI</button>
+<div class="after" hidden>
+<p class="told"><span class="how"></span>贴到 AI 后，在最后写上<strong>你的问题</strong>和<strong>目前的情况</strong>。</p>
+<p class="private">不用写姓名、电话等个人资料。</p>
+</div>
+<details class="peek"><summary>看看会复制什么</summary><p class="text"></p></details>
+</div>
+<section class="reading" hidden></section>
+<p class="pause">例如：和同事意见不合，我可以先做什么？</p>
+<button type="button" id="draw">翻牌</button>
+</div>
+<section id="gallery" hidden></section>
+<p class="version">版本 2026.12.24-10</p>
+<p class="sr" role="status"></p>
+<dialog aria-label="放大的牌面"><button type="button" aria-label="关闭"><img alt=""></button></dialog>
+
+<script src="cards.js"></script>
+<script src="learn.js"></script>
+<!-- 纯资料与计算，不碰 DOM；test.mjs 会直接取出这一段来测 -->
+<script id="logic">
+const CARDS = TEXTS.split('\n').filter(Boolean).map((row, i) => {
+  const [name, ...rest] = row.split('|'), [look, why] = LOOKS.split('\n').filter(Boolean)[i].split('|');
+  const suit = i < 22 ? null : name.slice(0, 2), rank = suit && name.slice(2);  // 大牌没有花色
+  return {
+    name, look, why, suit, rank,
+    image: `cards/${String(i).padStart(2, '0')}.webp`,
+    upright: { words: rest[0], text: rest[1] },
+    reversed: { words: rest[2], text: rest[3] },
+  };
+});
+// 牌阵：张数对应各张牌的位置；单张不分位置
+const SPREADS = { 1: [''], 3: ['现况', '阻碍', '建议'] };
+
+// 0 到 n-1 均匀乱数（n 不超过 256）：超过 n 的最大倍数就重抽，所以取余数没有偏差
+function below(n) {
+  const b = new Uint8Array(1), limit = 256 - 256 % n;
+  do crypto.getRandomValues(b); while (b[0] >= limit);
+  return b[0] % n;
+}
+// 依牌阵抽牌，抽过的不放回；每张正位、逆位各半
+function draw(count) {
+  const deck = [...CARDS];
+  return SPREADS[count].map(place => {
+    const [card] = deck.splice(below(deck.length), 1), reversed = below(2) === 1;
+    return { place, card, reversed, title: `${card.name}（${reversed ? '逆位' : '正位'}）`, ...(reversed ? card.reversed : card.upright) };
+  });
+}
+// 牌的占星对应：行星、星座或元素，stars 是有的那几个
+const signs = Object.keys(SIGNS), elementOf = sign => Object.keys(ELEMENTS)[signs.indexOf(sign) % 4];
+const STAR_OF = Object.fromEntries(STARS.split('\n').filter(Boolean).map(row => {
+  const [name, stars, why, modern] = row.split('|');
+  return [name, { stars: stars.split('、'), why, modern }];
+}));
+function astrology(card) {
+  const { stars, why, modern } = STAR_OF[card.name] ?? {
+    stars: [SUIT_ELEMENT[card.suit]],
+    why: `${card.suit}属${SUIT_ELEMENT[card.suit]}，${signs.filter(s => elementOf(s) === SUIT_ELEMENT[card.suit]).join('、')}都在这个花色里。`
+      + (card.rank === '一' ? '「一」是整个元素的起点，不分星座。' : '人物牌对应哪个星座，各家说法不同，这里只看元素。'),
+  };
+  const words = { ...PLANETS, ...SIGNS, ...ELEMENTS }, star = stars[0];
+  return {
+    planet: PLANETS[star] && star, sign: stars.find(s => SIGNS[s]), element: ELEMENTS[star] && star, why, modern,
+    title: stars.length > 1 ? stars.join('在') : ELEMENTS[star] ? `${star}元素` : star,
+    words: stars.map(s => `${s}是${words[s]}`).join('；') + '。',
+  };
+}
+// 依占星分组：十二星座各一张大牌加三张小牌（照星座的前、中、后段），再来是对应行星的大牌，最后是只看元素的牌
+const STAR_GROUPS = [
+  ...signs.map(sign => [sign, `${elementOf(sign)}象。${SIGNS[sign]}。`, CARDS.filter(c => astrology(c).sign === sign)]),
+  ['行星', '这七张大牌各对应一颗行星。', CARDS.filter(c => !astrology(c).sign && astrology(c).planet)],
+  ...Object.keys(ELEMENTS).map(e => [`${e}元素`, `${ELEMENTS[e]}。`, CARDS.filter(c => astrology(c).element === e)]),
+];
+const label = ({ place, title }) => (place && `${place}：`) + title;
+// 给 AI 的提问，最后留给使用者补上问题
+const prompt = hand => `我用伟特塔罗牌抽了${hand.length === 1 ? '一' : '三'}张牌，请用繁体中文帮我解读。
+
+${hand.map(h => `${label(h)}，${h.words}`).join('\n')}
+
+` +
+  `请以上面的关键字为主，${hand.length === 1 ? '用一小段话说明这张牌' : '每张牌用两三句话说明，再用一段话整体来看'}，最后给我一两个可以做的小步骤。不用附图。
+这是用来整理想法，请不要预言或下定论。
+如果下面没有写问题，或情况不够清楚，请先问我，不要自己猜。
+
+我的问题：
+目前的情况：`;
+
+// 一张牌怎么看：看图、拆结构，每步是 [标题, 说明]
+function explain(card) {
+  const parts = card.suit
+    ? `${card.suit}谈${SUITS[card.suit]}；「${card.rank}」是${RANKS[card.rank]}。`
+    : `大牌第 ${CARDS.indexOf(card)} 号，谈的是人生的重要主题。`;
+  return [['看图', card.look], ['拆结构', parts + card.why]];
+}
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+const main = $('main'), button = $('#draw'), output = $('.output'), pause = $('.pause'), after = $('.after'), told = $('.told'), how = $('.how'), peek = $('.peek'), copyText = $('.text'), copy = $('.copy'), status = $('[role=status]'), guide = $('.guide'), spread = $('.spread'), table = $('.cards'), enlarge = $('.enlarge'), reading = $('.reading'), dialog = $('dialog');
+const PROMPT = guide.textContent;
+// 按钮上方的一行字：开始前给例子，占卜时留白，结束后提醒先停一下
+const EXAMPLE = pause.textContent, REST = '先想想这次的结果，不急着问下一题。';
+const tell = line => { pause.textContent = line || EXAMPLE; pause.classList.toggle('off', !line); };
+
+let hand = [], shown = 0, busy = false, lockedUntil = 0;
+const lock = () => { lockedUntil = performance.now() + 600; };  // 换画面后短暂不收点击，避免连点直接重抽
+const places = () => SPREADS[$('.spread :checked').value];
+const next = () => places()[shown] ? `翻开「${places()[shown]}」` : '翻牌';
+
+// 把牌盖回桌上，回到还没抽牌的样子
+function reset() {
+  hand = [];
+  shown = 0;
+  output.hidden = reading.hidden = true;
+  tell(EXAMPLE);
+  main.style.minHeight = enlarge.textContent = '';
+  spread.disabled = spread.hidden = false;
+  table.innerHTML = places().map(place => `<div class="slot"><p class="label">${place}</p>
+    <button type="button" class="card" disabled aria-label="${place}还没翻开"><span class="flip"><span class="side"><img src="cards/back.webp" alt=""></span><span class="side"><img alt=""></span></span></button>
+    <p class="name"></p><p class="way"></p></div>`).join('');
+  guide.textContent = PROMPT;
+  button.textContent = next();
+  button.classList.remove('next');
+}
+reset();
+spread.addEventListener('change', reset);
+
+const face = i => table.children[i].querySelector('.side + .side img');
+// 等牌面图载入再翻；载入失败或超过 5 秒就直接翻，牌名和牌义仍会显示
+const ready = img => Promise.race([img.decode().catch(() => {}), new Promise(done => setTimeout(done, 5000))]);
+
+// 先决定结果，动画只是翻到那一面
+async function turn(i) {
+  const { card, reversed, title } = hand[i], slot = table.children[i], flip = slot.querySelector('.flip');
+  await ready(face(i));
+  flip.classList.add('up');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    await flip.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(180deg)' }], { duration: 600, easing: 'ease-in-out' }).finished;
+  slot.querySelector('.name').textContent = card.name;
+  const way = slot.querySelector('.way');
+  way.textContent = reversed ? '逆位' : '正位';
+  way.classList.toggle('rev', reversed);
+  const open = slot.querySelector('.card');
+  open.disabled = false;
+  open.setAttribute('aria-label', `放大${title}`);
+}
+
+const list = items => items.map(([title, text]) => `<h3>${title}</h3><p>${text}</p>`).join('');
+
+function finish() {
+  offer(prompt(hand));
+  output.hidden = false;
+  reading.innerHTML = hand.map(h => `<h2>${label(h)}</h2><p class="words">${h.words}</p><p>${h.text}</p>
+    <details><summary>这张牌怎么看</summary>${list(explain(h.card))}</details>`).join('')
+    + `<p class="think"><strong>哪一${hand.length > 1 ? '张' : '个字'}让你想到自己的问题？</strong>那就是可以先想的地方。</p>`;
+  reading.hidden = false;
+  tell(REST);
+  guide.textContent = '这是你抽到的牌';
+  button.textContent = '问下一个问题';
+  button.classList.add('next');
+  spread.hidden = true;
+  main.style.minHeight = `${main.offsetHeight}px`;  // 固定高度，展开文字时牌面不跳动
+}
+
+// 流程：引导 → 逐张翻牌 → 结果 → 按「问下一个问题」回到引导
+button.addEventListener('click', async () => {
+  if (busy || performance.now() < lockedUntil) return;
+  if (hand.length && shown === hand.length) {
+    reset();
+    scrollTo(0, 0);
+    status.textContent = PROMPT;
+    return lock();
+  }
+  if (!hand.length) {  // 第一次按就抽好全部的牌，顺便先载入图
+    hand = draw($('.spread :checked').value);
+    spread.disabled = true;
+    tell('');
+    hand.forEach(({ card, reversed }, i) => { face(i).src = card.image; face(i).classList.toggle('turned', reversed); });
+  }
+  busy = true;
+  button.setAttribute('aria-disabled', 'true');
+  status.textContent = '';
+  await turn(shown);
+  busy = false;
+  button.removeAttribute('aria-disabled');
+  const { words, text } = hand[shown], said = `${label(hand[shown])}：${words}。${text}`;
+  shown++;
+  enlarge.textContent = '点牌可以放大';
+  if (shown < hand.length) {
+    guide.textContent = words;
+    button.textContent = next();
+  } else {
+    finish();
+    lock();
+  }
+  status.textContent = said;
+});
+
+table.addEventListener('click', e => {
+  const card = e.target.closest('.card'), i = [...table.children].indexOf(card?.parentElement);
+  if (i < 0 || i >= shown) return;
+  zoom(hand[i].card.image, hand[i].title, hand[i].reversed);
+});
+function zoom(src, alt, reversed) {
+  const img = dialog.querySelector('img');
+  img.src = src;
+  img.alt = alt;
+  img.classList.toggle('turned', reversed);
+  dialog.showModal();
+}
+dialog.addEventListener('click', () => dialog.close());
+
+// 给 AI 的提问：按一下复制，之后才提醒要补的两行
+function offer(question) {
+  copyText.textContent = question;
+  after.hidden = true;
+  peek.open = false;
+}
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(copyText.textContent);
+    copy.textContent = '已复制';
+    how.textContent = '';
+  } catch {  // 浏览器不允许时，改为选取文字，让使用者自己复制
+    peek.open = true;
+    getSelection().selectAllChildren(copyText);
+    how.textContent = '无法自动复制，请长按下方选取的文字来复制。';
+  }
+  after.hidden = false;
+  after.scrollIntoView({ block: 'nearest' });
+  status.textContent = `${copy.textContent === '已复制' ? '已复制。' : ''}${told.textContent}`;
+  setTimeout(() => { copy.textContent = '复制提问，拿去问 AI'; }, 2000);
+});
+
+// 牌卡图鉴：网址 #all 是依牌组排列，#stars 是依星座排列，#card-7 是其中一张，其他都是抽牌；切换时抽到一半的牌会留着
+const TITLE = document.title, play = $('#play'), gallery = $('#gallery'), heading = $('h1'), back = $('.home'), toAll = $('.right');
+const GROUPS = [['大牌', '人生的重要主题', CARDS.slice(0, 22)], ...Object.entries(SUITS).map(([suit, about]) => [suit, about, CARDS.filter(c => c.suit === suit)])];
+const lists = [['all', '依牌组'], ['stars', '依星座']];
+const sorts = now => `<nav class="sorts" aria-label="排列方式">${lists.map(([id, name]) => `<a href="#${id}"${id === now ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
+const thumb = (c, extra = '') => `<a href="#card-${CARDS.indexOf(c)}"><img src="${c.image}" alt="" loading="lazy">${c.name}${extra && `<small>${extra}</small>`}</a>`;
+const all = () => `${sorts('all')}<p>七十八张牌分成二十二张大牌，和四种花色各十四张的小牌。小牌的意思大多可以用「花色＋数字」推出来，不用硬背。</p>
+  <details><summary>数字与人物代表什么</summary><dl>${Object.entries(RANKS).map(([rank, about]) => `<dt>${rank}</dt><dd>${about}</dd>`).join('')}</dl></details>
+  ${GROUPS.map(([name, about, cards]) => `<h2>${name}</h2><p>${about}</p><div class="grid">${cards.map(c => thumb(c)).join('')}</div>`).join('')}`;
+const SOURCE = '占星对应采十九世纪末黄金黎明会的系统，是塔罗出现几百年后才加上的，各家说法不同，当成延伸阅读就好。';
+// 花色配数字，查得到是哪个星座
+const RULE = [['二到四', 0], ['五到七', 1], ['八到十', 2]];
+const stars = () => `${sorts('stars')}<p>熟悉星座的话，可以从这里认牌。小牌二到十是一张星座表：花色决定元素，数字决定是哪个星座。</p>
+  <table><thead><tr><td></td>${RULE.map(([ranks]) => `<th scope="col">${ranks}</th>`).join('')}</tr></thead><tbody>${Object.entries(SUIT_ELEMENT).map(([suit, e]) =>
+    `<tr><th scope="row">${suit}・${e}</th>${RULE.map(([, n]) => `<td>${astrology(CARDS.find(c => c.name === suit + '二五八'[n])).sign}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p>每个星座再分成前、中、后三段，各有一颗行星，就是牌名下面写的那颗。行星不用背，看到再理解就好。</p>
+  ${STAR_GROUPS.map(([name, about, cards]) => `<h2>${name}</h2><p>${about}</p><div class="grid">${cards.map(c =>
+    thumb(c, astrology(c).planet ?? (c.suit ? '' : '大牌'))).join('')}</div>`).join('')}
+  <p class="note">${SOURCE}</p>`;
+// 单张牌的「从占星看」
+function starlight(card) {
+  const { title, words, why, modern, sign } = astrology(card), family = CARDS.filter(c => sign && c !== card && astrology(c).sign === sign);
+  return `<h2 class="side-name">从占星看</h2><p class="words">${title}</p><p>${words}</p><p>${why}</p>
+  ${modern ? `<p>现代也有人把它对应到${modern}。</p>` : ''}
+  ${family.length ? `<p>同样是${sign}：${family.map(c => `<a href="#card-${CARDS.indexOf(c)}">${c.name}</a>`).join('、')}</p>` : ''}`;
+}
+const one = i => `<button type="button" class="big" aria-label="放大${CARDS[i].name}"><img src="${CARDS[i].image}" alt=""></button>
+  ${list(explain(CARDS[i]))}
+  ${starlight(CARDS[i])}
+  ${['upright', 'reversed'].map(side => `<h2 class="side-name">${side === 'upright' ? '正位' : '逆位'}</h2><p class="words">${CARDS[i][side].words}</p><p>${CARDS[i][side].text}</p>`).join('')}
+  <p class="note">${REVERSED}</p>
+  <p class="note">${SOURCE}</p>
+  <nav class="pages" aria-label="上一张与下一张">${[[i - 1, '‹ '], [i + 1, '']].map(([n, arrow]) => CARDS[n] ? `<a href="#card-${n}">${arrow}${CARDS[n].name}${arrow ? '' : ' ›'}</a>` : '<span></span>').join('')}</nav>`;
+
+let view = '', lastList = 'all';  // 看完单张牌要回到哪一种排列
+const scrolls = {};  // 各画面离开时的卷动位置，回来时还原
+history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { scrolls[view] = scrollY; });
+function route() {
+  const n = location.hash.match(/^#card-(\d+)$/)?.[1], card = CARDS[n];
+  const previous = view;
+  view = card ? 'card' : lists.find(([id]) => location.hash === `#${id}`)?.[0] ?? '';
+  if (view === previous && !card) return;
+  if (view && !card) lastList = view;
+  play.hidden = !!view;
+  gallery.hidden = !view;
+  toAll.hidden = !!view;
+  gallery.innerHTML = card ? one(+n) : view === 'stars' ? stars() : view ? all() : '';
+  heading.textContent = card ? card.name : view ? '牌卡图鉴' : '塔罗牌';
+  document.title = view ? `${heading.textContent}｜塔罗牌` : TITLE;
+  [back.href, back.textContent] = card ? [`#${lastList}`, '‹ 图鉴'] : view ? ['#draw-cards', '‹ 抽牌'] : ['/games/divination/', '‹ 返回'];
+  status.textContent = '';
+  heading.focus({ preventScroll: true });
+  scrollTo(0, card ? 0 : scrolls[view] ?? 0);
+}
+addEventListener('hashchange', route);
+if (location.hash) route();
+gallery.addEventListener('click', e => {
+  const n = location.hash.slice(6);
+  if (e.target.closest('.big')) zoom(CARDS[n].image, CARDS[n].name, false);
+});
+</script>
+</body>
+</html>

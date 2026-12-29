@@ -1,0 +1,32 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+
+const tools = [
+  ['icon-[mdi--cards-outline]', '塔罗牌', '抽牌与牌卡图鉴', '/games/divination/tarot/'],
+  ['icon-[mdi--dice-d12-outline]', '占星骰子', '行星、星座、宫位', '/games/divination/astro-dice/'],
+  ['icon-[mdi--yin-yang]', '周易卜卦', '起卦看卦辞', '/games/divination/iching/'],
+]
+---
+
+<GamePage title="占卜小工具">
+  <section class="px-6 sm:px-8 py-6">
+    <h2 class="text-2xl text-foreground">占卜小工具</h2>
+    <p class="mt-1 text-sm text-muted-foreground">占卜不替你做决定，只是陪你把问题想清楚。仅供娱乐。</p>
+    <div class="mt-5 grid gap-3 landscape:grid-cols-3">
+      {
+        tools.map(([icon, name, text, url]) => (
+          <a href={url} data-astro-reload class="group flex items-center gap-4 rounded-xl border border-border p-4 hover:border-primary">
+            <span class:list={[icon, 'size-9 shrink-0 text-primary']} />
+            <span class="flex flex-col">
+              <span class="text-base text-foreground group-hover:text-primary">{name}</span>
+              <span class="text-xs text-muted-foreground">{text}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-xs text-muted-foreground">
+      改编自开源项目 divination（作者 kylelin2000，<a href="/games/divination/LICENSE" data-astro-reload class="underline">MIT 授权</a>）；塔罗牌面为公有领域的 1909 年版伟特牌。
+    </p>
+  </section>
+</GamePage>
