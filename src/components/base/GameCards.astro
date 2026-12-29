@@ -13,7 +13,7 @@ const { home = false } = Astro.props
 ---
 
 {home && (
-  <div class="home-games grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-[repeat(auto-fill,156px)] landscape:grid-cols-[repeat(auto-fill,156px)]">
+  <div class="home-games grid grid-cols-3 gap-x-1 gap-y-2 sm:gap-3 landscape:grid-cols-5">
     {games.map(([, name, url]) => (
       <a href={url}>
         <span class="art">
@@ -83,13 +83,18 @@ const { home = false } = Astro.props
 </script>
 
 <style is:global>
-  .home-games a { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.3rem 0; color: hsl(var(--muted-foreground)); transition: color 0.2s; }
+  .home-games a { display: flex; align-items: center; gap: clamp(0.2rem, 1.6vw, 0.6rem); min-width: 0; padding: 0.3rem 0; color: hsl(var(--muted-foreground)); transition: color 0.2s; }
   /* 所有图标同一尺寸的圆角方块，不带边框 */
-  .home-games .art { display: block; flex: none; width: 2.75rem; height: 2.75rem; overflow: hidden; border-radius: 0.7rem; opacity: 0.5; transition: opacity 0.2s; }
+  .home-games .art { display: block; flex: none; width: clamp(1.75rem, 9vw, 2.75rem); height: clamp(1.75rem, 9vw, 2.75rem); overflow: hidden; border-radius: 25%; opacity: 0.5; transition: opacity 0.2s; }
   .home-games .art svg, .home-games .art img { display: block; width: 100%; height: 100%; }
   .home-games img.island { object-fit: contain; padding: 0.15rem; background: #7fb2d6; }
   .home-games img.tarot { object-fit: cover; object-position: 50% 30%; transform: scale(1.18); }
-  .home-games .name { white-space: nowrap; font-size: 0.875rem; }
+  .home-games .name { white-space: nowrap; font-size: clamp(11px, 3.1vw, 0.875rem); }
+  @media (orientation: landscape) and (max-width: 760px) {
+    .home-games a { gap: 0.3rem; }
+    .home-games .art { width: 2rem; height: 2rem; }
+    .home-games .name { font-size: 11px; }
+  }
   .home-games a:hover, .home-games a:active, .home-games a:focus-visible, .home-games a.on { color: hsl(var(--primary)); }
   .home-games a:hover .art, .home-games a:active .art, .home-games a:focus-visible .art, .home-games a.on .art { opacity: 1; }
 </style>
