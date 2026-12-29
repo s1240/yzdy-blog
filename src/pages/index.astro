@@ -2,33 +2,19 @@
 import Banner from '~/components/base/Banner.astro'
 import StoryStage from '~/components/base/StoryStage.astro'
 import PhotoHighlights from '~/components/base/PhotoHighlights.astro'
-import { SITE, SKILLSSHOWCASE_CONFIG } from '~/config.ts'
-import { getAllPosts } from '~/lib/data'
+import { SITE } from '~/config.ts'
 import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ActivityGrid from '~/components/base/ActivityGrid.tsx'
 import { getActivity, RANGE_END, RANGE_START } from '~/lib/activity'
 import List from '~/components/posts/card/List.astro'
-import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
+import GameCards from '~/components/base/GameCards.astro'
 import { getNumPosts, getPinnedPosts } from '~/lib/data'
 
 const { ENABLED, TOOLTIP_ENABLED } = GITHUB_CONFIG
 const activity = await getActivity()
 const { size, type } = POSTS_CONFIG.homePageConfig
-const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
-
-// Interests 点亮最近发表的 1 篇文章用到的标签
-const recentTags = new Set(
-  (await getAllPosts())
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 1)
-    .flatMap((post) => post.data.tags ?? [])
-)
-const interests = SKILLS_DATA.map((row) => ({
-  ...row,
-  skills: row.skills.map((skill) => ({ ...skill, highlight: recentTags.has(skill.name) })),
-}))
 
 let showPosts = []
 const pinnedPosts = await getPinnedPosts()
@@ -69,21 +55,17 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         </>
       )
     }
-    {
-      SKILLS_ENABLED && SKILLS_DATA.length > 0 && (
-        <>
-          <SectionDivider />
-          <div class="py-8 px-6">
-            <div class="px-2 max-md:px-0">
-              <h2 class="text-2xl sm:text-3xl tracking-tight">Interests</h2>
-              <p class="text-muted-foreground mb-6 mt-1">Not just skills, but a way of living.</p>
-            </div>
-            <SkillsShowcase skillsData={interests} />
-            <PhotoHighlights />
-          </div>
-        </>
-      )
-    }
+    <SectionDivider />
+    <div class="py-8 px-6">
+      <div class="px-2 max-md:px-0">
+        <h2 class="text-2xl sm:text-3xl tracking-tight">Interests &amp; Games</h2>
+        <p class="text-muted-foreground mb-6 mt-1">Little joys, played with heart.</p>
+      </div>
+      <div class="px-2 max-md:px-0 mb-4">
+        <GameCards />
+      </div>
+      <PhotoHighlights />
+    </div>
     <SectionDivider />
 
     <div class="py-8 px-6 sm:px-8">
