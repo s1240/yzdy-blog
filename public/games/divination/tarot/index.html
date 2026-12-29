@@ -146,7 +146,7 @@ document.documentElement.className=d?'dark':'light'})()
 </style>
 </head>
 <body>
-<a class="home" href="/games/divination/">‹ 返回</a>
+<a class="home" href="/now/">‹ 返回</a>
 <a class="home right" href="#all">牌卡图鉴</a>
 <h1 tabindex="-1">塔罗牌</h1>
 <div id="play">
@@ -440,7 +440,7 @@ function route() {
   gallery.innerHTML = card ? one(+n) : view === 'stars' ? stars() : view ? all() : '';
   heading.textContent = card ? card.name : view ? '牌卡图鉴' : '塔罗牌';
   document.title = view ? `${heading.textContent}｜塔罗牌` : TITLE;
-  [back.href, back.textContent] = card ? [`#${lastList}`, '‹ 图鉴'] : view ? ['#draw-cards', '‹ 抽牌'] : ['/games/divination/', '‹ 返回'];
+  [back.href, back.textContent] = card ? [`#${lastList}`, '‹ 图鉴'] : view ? ['#draw-cards', '‹ 抽牌'] : ['/now/', '‹ 返回'];
   status.textContent = '';
   heading.focus({ preventScroll: true });
   scrollTo(0, card ? 0 : scrolls[view] ?? 0);
