@@ -61,9 +61,9 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         <h2 class="text-2xl sm:text-3xl tracking-tight">Interests &amp; Games</h2>
         <p class="text-muted-foreground mb-6 mt-1">Little joys, played with heart.</p>
       </div>
-      {/* 首页：游戏图标和文字、相片边框都用副标题同一个颜色，不用金色 */}
-      <div class="px-2 max-md:px-0 mb-4 [&_a_span]:text-muted-foreground [&_a:hover_span]:text-foreground [&_a:hover]:border-muted-foreground">
-        <GameCards />
+      {/* 首页：游戏图标平时用副标题颜色、点按变金色；相片边框用副标题颜色 */}
+      <div class="px-2 max-md:px-0 mb-4">
+        <GameCards home />
       </div>
       <div class="[&_.polaroid]:bg-muted-foreground [&_.polaroid]:border-muted-foreground">
         <PhotoHighlights />
