@@ -35,19 +35,27 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
         <path d="M252 205 Q208 169 190 181 Q209 212 252 205Z"/><path d="M267 191 Q309 153 333 166 Q312 197 267 191Z"/>
         <path d="M252 229 Q217 207 202 219 Q225 243 252 229Z"/>
       </g>
-      <g class="flower flower-main" transform="translate(260 76)">
+      <g class="flower-main-sway">
+        <g class="flower flower-main" transform="translate(260 76)">
         <g class="petals">
           <ellipse cx="0" cy="-36" rx="17" ry="36"/><ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(45)"/>
           <ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(90)"/><ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(135)"/>
           <ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(180)"/><ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(225)"/>
           <ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(270)"/><ellipse cx="0" cy="-36" rx="17" ry="36" transform="rotate(315)"/>
         </g><circle r="13" fill="url(#bloom-center)"/>
+        </g>
       </g>
-      <g class="flower flower-left" transform="translate(174 119) scale(.58)">
+      <g class="flower-left-sway">
+        <g class="flower flower-left" transform="translate(174 119) scale(.58)">
         <g class="petals"><ellipse cx="0" cy="-30" rx="14" ry="30"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(60)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(120)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(240)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(300)"/></g><circle r="11" fill="url(#bloom-center)"/>
+        </g>
+        </g>
       </g>
-      <g class="flower flower-right" transform="translate(354 114) scale(.48)">
+      <g class="flower-right-sway">
+        <g class="flower flower-right" transform="translate(354 114) scale(.48)">
         <g class="petals"><ellipse cx="0" cy="-30" rx="14" ry="30"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(60)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(120)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(240)"/><ellipse cx="0" cy="-30" rx="14" ry="30" transform="rotate(300)"/></g><circle r="11" fill="url(#bloom-center)"/>
+        </g>
+        </g>
       </g>
     </svg>
   </div>
@@ -132,8 +140,9 @@ import pinkRose from '~/assets/photos/65fbc72f3fc5e01f69fec960.jpeg'
   .bloom-art svg{width:100%;height:auto;overflow:visible}
   .flower .petals{fill:url(#bloom-petal);transform-box:fill-box;transform-origin:center;animation:open 3.4s cubic-bezier(.2,.8,.2,1) both}
   .flower-left .petals{animation-delay:.45s;fill:#e6c4c9}.flower-right .petals{animation-delay:.85s;fill:#ead2a7}
-  .flower-main{transform-origin:260px 76px;animation:sway 5s ease-in-out 3.4s infinite}
-  .flower-left,.flower-right{transform-box:fill-box;transform-origin:center;animation:sway 6s ease-in-out 3.6s infinite}
+  .flower-main-sway{transform-origin:260px 76px;animation:sway 5s ease-in-out 3.4s infinite}
+  .flower-left-sway{transform-origin:174px 119px;animation:sway 6s ease-in-out 3.6s infinite}
+  .flower-right-sway{transform-origin:354px 114px;animation:sway 6s ease-in-out 3.6s infinite}
   .leaves{transform-origin:260px 210px;animation:sway 6s ease-in-out infinite}
   .bloom-caption{text-align:center;margin:.2rem 0 1.6rem;font-family:Georgia,serif;font-size:1.02rem;font-style:italic;letter-spacing:.06em;color:#9a795d}
   .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
