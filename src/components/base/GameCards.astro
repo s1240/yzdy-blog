@@ -1,1 +1,111 @@
-PLACEHOLDER
+---
+// 游戏入口：首页和 Now 页共用，加新游戏只改这里（图标画面在下面按网址对应）
+const games = [
+  ['相遇 2048', '/games/2048/'],
+  ['星座配对', '/games/match/'],
+  ['今日星签', '/games/sign/'],
+  ['海岛建造', '/games/mykonos/'],
+  ['塔罗牌', '/games/divination/tarot/'],
+  ['合成鲜花', '/games/flowers/'],
+  ['电子捏捏', '/games/squishy/'],
+]
+
+// 代表画面做图标、名字在右边，点按时变金色
+---
+
+  <div class="home-games grid grid-cols-3 gap-x-1 gap-y-2 sm:gap-3 landscape:grid-cols-6 landscape:gap-x-1">
+    {games.map(([name, url]) => (
+      <a href={url}>
+        <span class="art">
+          {url.includes('2048') && (
+            // 2048 里的“祈福”方块：华岩寺的塔
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#a5674a" />
+              <g fill="none" stroke="#fdf3ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path fill="#fdf3ea" fill-opacity=".18" d="M17 16h14v9H17zM15 29h18v13H15z" />
+                <path d="M24 5v4M14 16q6-1 10-7 4 6 10 7zM11 29q8-1 13-6 5 5 13 6zM17 16v7M31 16v7M15 29v13M33 29v13M21 42v-6a3 3 0 0 1 6 0v6M8 43h32" />
+              </g>
+            </svg>
+          )}
+          {url.includes('match') && (
+            // 两颗星星串成的星座，中间一颗心
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#8c3f5c" />
+              <path fill="none" stroke="#fff" stroke-opacity=".55" d="M8 12l8-4 6 8M40 36l-8 4-6-8" />
+              <g fill="#fff">
+                <circle cx="8" cy="12" r="2" /><circle cx="16" cy="8" r="1.6" /><circle cx="22" cy="16" r="1.6" />
+                <circle cx="40" cy="36" r="2" /><circle cx="32" cy="40" r="1.6" /><circle cx="26" cy="32" r="1.6" />
+              </g>
+              <path fill="#ffe3e0" d="M24 34C8 25 14 13 24 20c10-7 16 5 0 14z" />
+            </svg>
+          )}
+          {url.includes('sign') && (
+            // 夜空、弯月和一颗签星
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#2f3d66" />
+              <path fill="#ffe7a8" d="M20 8a15 15 0 1 0 17 22 13 13 0 0 1-17-22z" />
+              <path fill="#fff" d="M34 8l2.2 6.8L43 17l-6.8 2.2L34 26l-2.2-6.8L25 17l6.8-2.2z" />
+              <g fill="#fff"><circle cx="9" cy="10" r="1.2" /><circle cx="42" cy="38" r="1.4" /><circle cx="8" cy="40" r="1" /></g>
+            </svg>
+          )}
+          {url.includes('flowers') && (
+            // 一朵盛开的花
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#2f6b4f" />
+              <g fill="#ff9fb8">
+                {[0, 72, 144, 216, 288].map((r) => <ellipse cx="24" cy="13" rx="7.5" ry="10" transform={`rotate(${r} 24 24)`} />)}
+              </g>
+              <circle cx="24" cy="24" r="6" fill="#ffd36b" />
+            </svg>
+          )}
+          {url.includes('squishy') && (
+            // 软软的粉色捏捏
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#f7c4d8" />
+              <ellipse cx="24" cy="26" rx="16" ry="14" fill="#ff8fab" />
+              <ellipse cx="24" cy="24" rx="13" ry="11" fill="#ffb3c6" />
+              <circle cx="18" cy="22" r="2.2" fill="#5b4660" />
+              <circle cx="30" cy="22" r="2.2" fill="#5b4660" />
+              <path d="M19 28q5 4 10 0" fill="none" stroke="#5b4660" stroke-width="1.8" stroke-linecap="round" />
+              <ellipse cx="14" cy="18" rx="3" ry="2" fill="#fff" fill-opacity=".55" />
+            </svg>
+          )}
+          {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
+          {url.includes('divination') && <img class="tarot" src="/games/divination/tarot/cards/00.webp" alt="" loading="lazy" />}
+        </span>
+        <span class="name">{name}</span>
+      </a>
+    ))}
+  </div>
+
+<script>
+  // 手机上点按时立即点亮选中的游戏（滑动页面时取消）
+  const clear = () => document.querySelectorAll('.home-games a.on').forEach((a) => a.classList.remove('on'))
+  document.addEventListener('pointerdown', (e) => {
+    clear()
+    ;(e.target as Element).closest?.('.home-games a')?.classList.add('on')
+  })
+  document.addEventListener('pointercancel', clear)
+  window.addEventListener('pageshow', clear)
+</script>
+
+<style is:global>
+  .home-games a { display: flex; align-items: center; gap: clamp(0.2rem, 1.6vw, 0.6rem); min-width: 0; padding: 0.3rem 0; color: hsl(var(--muted-foreground)); transition: color 0.2s; }
+  /* 所有图标同一尺寸的圆角方块，不带边框 */
+  .home-games .art { display: block; flex: none; width: clamp(1.75rem, 9vw, 2.75rem); height: clamp(1.75rem, 9vw, 2.75rem); overflow: hidden; border-radius: 25%; opacity: 0.5; transition: opacity 0.2s; }
+  .home-games .art svg, .home-games .art img { display: block; width: 100%; height: 100%; }
+  .home-games img.island { object-fit: contain; padding: 0.15rem; background: #7fb2d6; }
+  .home-games img.tarot { object-fit: cover; object-position: 50% 30%; transform: scale(1.18); }
+  .home-games .name { white-space: nowrap; font-size: clamp(11px, 3.1vw, 0.875rem); }
+  /* 横屏一排 6 个，图标和字收小一点 */
+  @media (orientation: landscape) {
+    .home-games a { gap: 0.3rem; }
+    .home-games .art { width: 2rem; height: 2rem; }
+    .home-games .name { font-size: 12px; }
+  }
+  @media (orientation: landscape) and (max-width: 760px) {
+    .home-games .name { font-size: 11px; }
+  }
+  .home-games a:hover, .home-games a:active, .home-games a:focus-visible, .home-games a.on { color: hsl(var(--primary)); }
+  .home-games a:hover .art, .home-games a:active .art, .home-games a:focus-visible .art, .home-games a.on .art { opacity: 1; }
+</style>
