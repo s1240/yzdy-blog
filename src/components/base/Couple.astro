@@ -91,15 +91,15 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
     const pair = q('[data-pair]')
     const say = q('[data-say]')
     const bench = pet.querySelector<SVGElement>('[data-bench]')!
-    // 长椅中心在舞台上的位置
-    const seatX = () => Math.max(8, pet.clientWidth * 0.66 - pair.offsetWidth / 2)
+    // 长椅放在舞台中间偏右，窄屏时保证整张椅子露出来
+    const seatX = () => Math.max(8, Math.min(pet.clientWidth * 0.7, pet.clientWidth - 60) - pair.offsetWidth / 2)
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     let x = 8
     let dir = 1
     let restUntil = 0
     let last = 0
     let timer = 0
-    let walked = 0
+    let longWalk = false // 走到右头又折回左头，才算走了很远
     let sitting = calm
     if (calm) x = seatX()
     const talk = (who: 'a' | 'b') => {
@@ -133,17 +133,16 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       if (sitting && !calm && t > restUntil) {
         // 休息好了，起身继续走
         sitting = false
-        walked = 0
+        longWalk = false
         pair.classList.remove('sit', 'love')
       }
       const walking = !sitting && !calm && t > restUntil
       if (walking) {
-        walked += dt
-        const tired = walked > 12000
         const goal = seatX()
-        if (tired) dir = goal > x ? 1 : -1
-        x += dir * dt * 0.022
-        if (tired && Math.abs(goal - x) < 1.5) {
+        // 宽屏走快一些，一个来回不至于太久
+        x += dir * dt * Math.max(0.022, pet.clientWidth * 0.000055)
+        // 走完一个来回后，往右走到长椅跟前才坐下
+        if (longWalk && dir === 1 && x >= goal) {
           x = goal
           sitting = true
           restUntil = t + 9000
@@ -151,8 +150,9 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
         } else if (x >= max || x <= 8) {
           x = Math.min(max, Math.max(8, x))
           dir = -dir
+          if (dir === 1) longWalk = true
           restUntil = t + 2500
-        } else if (!tired && Math.random() < dt / 14000) {
+        } else if (Math.random() < dt / 14000) {
           // 偶尔停下来牵手
           restUntil = t + 3500
           pair.classList.add('love')
@@ -184,7 +184,7 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
   .dark .pet-grass .g2 { fill: #2f5438; }
   .dark .pet-grass .g2-line { stroke: #3f6b45; }
   .dark .pet-grass circle { opacity: 0.8; }
-  .pet-bench { position: absolute; bottom: 0; width: 6.5rem; height: 3rem; transform: translateX(-50%); pointer-events: none; }
+  .pet-bench { position: absolute; bottom: 0; left: 70%; width: 6.5rem; height: 3rem; transform: translateX(-50%); pointer-events: none; }
   .dark .pet-bench { filter: brightness(0.8); }
   .pet .knee { opacity: 0; }
   .pet-pair.sit .knee { opacity: 1; }
