@@ -81,9 +81,7 @@
         d.className = 'm-cell' + (v ? ' v' + Math.min(v, STORY.length) : '') + (fresh.includes(i) ? ' pop' : '')
         if (v) {
           const [name, art] = STORY[Math.min(v, STORY.length) - 1]
-          d.innerHTML = name === '牵手'
-            ? '<img src="/games/meet2048/holding.webp" alt="牵手" draggable="false">'
-            : '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
+          d.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
         }
         grid.appendChild(d)
       })
@@ -196,7 +194,6 @@
   .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
   .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
   .meet2048 .m-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; border-radius: 0.6rem; background: rgba(128, 128, 128, 0.09); line-height: 1.2; }
-  .meet2048 .m-cell img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
   .meet2048 .m-over img { width: 70%; height: auto; border-radius: 0.75rem; }
   .meet2048 .m-over img[hidden] { display: none; }
   .meet2048 .m-cell svg { width: 62%; height: 62%; }
