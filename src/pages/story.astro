@@ -66,7 +66,7 @@ let n = 0
             return (
               <figure class="cm-panel">
                 <button type="button" class="cm-pic" aria-label={`放大第 ${n} 格：${place}`}>
-                  <img src={`/comic/${id}.webp${id === '04' ? '?v=3' : ''}`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
+                  <img src={`/comic/${id}.webp${id === '04' ? '?v=4' : ''}`} width="1440" height={id === '04' ? 543 : 612} alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
                 </button>
                 <div class="cm-talk" aria-hidden="true">
                   {lines.map((l, i) => (
