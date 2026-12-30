@@ -11,6 +11,14 @@ import { SITE } from './src/config'
 export default defineConfig({
   site: SITE.website,
   base: SITE.base,
+  // 允许文章封面和正文从这些来源加载远程图片
+  image: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'storage.ghost.io' },
+      { protocol: 'https', hostname: 'eltonlabs.org' },
+      { protocol: 'https', hostname: 'www.ssp.sh' },
+    ],
+  },
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',
