@@ -1,1 +1,47 @@
-PLACEHOLDER
+---
+import GamePage from '~/components/base/GamePage.astro'
+---
+
+<GamePage title="合成鲜花">
+  <section class="fg px-4 sm:px-8 py-4">
+    <header class="fg-head">
+      <div>
+        <h2 class="text-2xl text-foreground">合成鲜花</h2>
+        <p class="text-sm text-muted-foreground"><span data-rank></span> · <span data-count></span></p>
+      </div>
+      <div class="fg-tools">
+        <button type="button" data-hint>提示</button>
+        <button type="button" data-book aria-pressed="false">图鉴</button>
+        <button type="button" data-sound></button>
+        <button type="button" data-reset>重来</button>
+      </div>
+    </header>
+    <div class="fg-bar"><i data-bar></i></div>
+
+    <div class="fg-main">
+      <div class="fg-stage" data-stage>
+        <div class="fg-sky" aria-hidden="true"><span class="orb"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="stars"></span></div>
+        <div class="fg-fly" aria-hidden="true"><i></i><i></i><i></i></div>
+        <svg class="fg-hills" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="h1" d="M0 55 Q70 15 160 48 T400 32 V100 H0Z" />
+          <path class="h2" d="M0 72 Q110 45 220 72 T400 66 V100 H0Z" />
+        </svg>
+        <div class="fg-garden" data-garden aria-hidden="true"></div>
+        <div class="fg-alt">
+          <button type="button" class="fg-slot" data-slot="0" aria-label="第一样，点一下拿掉"></button>
+          <div class="fg-pot" data-pot><span data-out>✨</span></div>
+          <button type="button" class="fg-slot" data-slot="1" aria-label="第二样，点一下拿掉"></button>
+        </div>
+        <button type="button" class="fg-go" data-go disabled>合成</button>
+        <p class="fg-msg" data-msg aria-live="polite"></p>
+        <div class="fg-fx" data-fx aria-hidden="true"></div>
+        <div class="fg-card" data-card hidden></div>
+      </div>
+
+      <div class="fg-side">
+        <div class="fg-list" data-list></div>
+        <div class="fg-list fg-book" data-bookview hidden></div>
+      </div>
+    </div>
+  </section>
+</GamePage>
