@@ -6,9 +6,14 @@ tags:
   - "数字生活"
   - "阅读"
   - "思考"
+cover: "https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/size/w1200/2024/06/01.png"
 draft: false
 recommend: false
 ---
+
+![个人知识管理主题封面：几何罗盘图案](https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/size/w1200/2024/06/01.png)
+
+<small>图片来源：Sébastien Dubois，原文《Overview of my Personal Knowledge Management System》。</small>
 
 我们大概都有这样的经历：看到一篇好文章，点一下收藏；遇到一个实用工具，保存链接；刷到一段有启发的话，截图留着。时间久了，收藏夹越来越长，真正重新打开的却没几条。
 
@@ -33,6 +38,14 @@ recommend: false
 5. **输出：** 把积累的材料变成一篇文章、一份清单，或一次实际行动。
 
 工具只是容器。真正重要的是这套流程能不能长期坚持。
+
+## 信息如何一步步变成自己的知识
+
+下面这张流程图来自原文，展示了从信息来源、筛选与收集，到记录、整理、连接，最后再利用和分享的过程。
+
+![个人知识管理系统流程图](https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/2024/08/image-22.png)
+
+<small>流程图来源：Sébastien Dubois，原文《Overview of my Personal Knowledge Management System》。点击图片可查看原图。</small>
 
 ## 从记录走向表达
 
