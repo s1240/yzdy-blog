@@ -512,3 +512,106 @@ input[type='search']::-moz-search-cancel-button {
 .twikoo .tk-avatar img[src*='d=initials'] {
   visibility: hidden;
 }
+
+/* ===== 预览：金色单色调 ===== */
+:root {
+  --gold: 38 66% 45%;
+  --skill-bg: 41 45% 91%;
+  --background: 43 56% 97%;
+  --foreground: 35 48% 17%;
+  --accent: 41 55% 90%;
+  --accent-foreground: 35 70% 29%;
+  --primary: 36 74% 33%;
+  --primary-foreground: 43 60% 97%;
+  --muted: 41 45% 91%;
+  --muted-foreground: 36 34% 36%;
+  --border: 40 44% 84%;
+  --line: 39 40% 74%;
+  --ring: 38 66% 45%;
+  --tag-bg: 41 50% 93%;
+  --tag-bg-hover: 41 50% 84%;
+  --tag-border: 40 44% 84%;
+  --tag-text: 35 48% 30%;
+  --scrollbar: 38 50% 60%;
+  --scrollbar-bg: 41 45% 93%;
+}
+.dark {
+  --gold: 40 66% 58%;
+  --skill-bg: 37 24% 15%;
+  --background: 36 28% 6%;
+  --foreground: 43 58% 88%;
+  --accent: 37 30% 15%;
+  --accent-foreground: 42 74% 68%;
+  --primary: 41 72% 62%;
+  --primary-foreground: 36 28% 8%;
+  --muted: 37 22% 14%;
+  --muted-foreground: 40 32% 62%;
+  --border: 39 28% 18%;
+  --line: 39 26% 27%;
+  --ring: 40 66% 58%;
+  --tag-bg: 37 26% 12%;
+  --tag-bg-hover: 37 28% 22%;
+  --tag-border: 39 28% 22%;
+  --tag-text: 42 45% 80%;
+  --scrollbar: 39 40% 38%;
+  --scrollbar-bg: 37 22% 10%;
+}
+/* 文章正文跟随主题色 */
+.prose {
+  --tw-prose-body: hsl(var(--foreground));
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-lead: hsl(var(--muted-foreground));
+  --tw-prose-links: hsl(var(--primary));
+  --tw-prose-bold: hsl(var(--foreground));
+  --tw-prose-counters: hsl(var(--muted-foreground));
+  --tw-prose-bullets: hsl(var(--gold));
+  --tw-prose-hr: hsl(var(--border));
+  --tw-prose-quotes: hsl(var(--foreground));
+  --tw-prose-quote-borders: hsl(var(--gold));
+  --tw-prose-captions: hsl(var(--muted-foreground));
+  --tw-prose-code: hsl(var(--primary));
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+  --tw-prose-invert-body: hsl(var(--foreground));
+  --tw-prose-invert-headings: hsl(var(--foreground));
+  --tw-prose-invert-links: hsl(var(--primary));
+  --tw-prose-invert-bold: hsl(var(--foreground));
+  --tw-prose-invert-bullets: hsl(var(--gold));
+  --tw-prose-invert-quotes: hsl(var(--foreground));
+  --tw-prose-invert-code: hsl(var(--primary));
+}
+/* 插画和图标也染成同一套金色；照片和漫画保持原色 */
+.home-games svg,
+.home-games img,
+.pet-grass,
+.pet-bench,
+.pet-one svg,
+.pet-water,
+.pick-tube svg {
+  filter: grayscale(1) sepia(1) saturate(1.7) hue-rotate(-4deg);
+}
+.pet-heart {
+  color: hsl(var(--gold));
+}
+.pet-say,
+.pet-say.b {
+  background: #fbf3df;
+  color: #4a3410;
+}
+/* 文章正文里写死的灰色也换成金色系 */
+:root {
+  --color-text-primary: light-dark(#3f2c10, #efe3c4) !important;
+  --color-text-secondary: light-dark(#5e4a26, #c9b88f) !important;
+  --color-text-muted: light-dark(#7a6436, #a8956a) !important;
+  --color-heading: light-dark(#3f2c10, #f3e6c2) !important;
+  --color-link: light-dark(#8a5c12, #e8c46a) !important;
+  --color-bg-inline-code: light-dark(#f4ead2, #241d10) !important;
+  --color-text-inline-code: light-dark(#6b4c14, #e6cf98) !important;
+  --color-border-light: light-dark(#eadfc2, #352b17) !important;
+}
+.bg-\[\#e4e4e7\] {
+  background-color: #ece0c0;
+}
+.dark .dark\:bg-\[\#3f3f46\] {
+  background-color: #3b3019;
+}
