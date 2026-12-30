@@ -6,9 +6,14 @@ tags:
   - "数字生活"
   - "生活方式"
   - "思考"
+cover: "https://eltonlabs.org/l10n/en/0.-files/2.-images/ep_14_09.webp"
 draft: false
 recommend: false
 ---
+
+![灰色按钮与简化手机桌面示意图](https://eltonlabs.org/l10n/en/0.-files/2.-images/ep_14_09.webp)
+
+<small>图片来源：Elton Labs，原文《Digital minimalism: a complete guide to setting up a mindful digital environment》。图片展示作者提出的“Grey buttons”手机桌面整理方法。</small>
 
 手机让生活方便了许多，也让我们很容易在不知不觉中，把一段完整的时间切成无数碎片。
 
@@ -54,5 +59,4 @@ recommend: false
 技术应该服务于生活，而不是让生活围着屏幕转。
 
 **参考阅读：**
-- [Digital Minimalist — Blog](https://www.digitalminimalist.com/blog)
-- [Digital minimalism: a complete guide to setting up a mindful digital environment](https://eltonlabs.ru/en/base/tsifrovoy-minimalizm-%E2%80%94-kak-povysit-fokus-na-rabote)
+- [Digital minimalism: a complete guide to setting up a mindful digital environment — Elton Labs](https://eltonlabs.org/en/base/tsifrovoy-minimalizm-%E2%80%94-kak-povysit-fokus-na-rabote)
