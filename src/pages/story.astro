@@ -1,0 +1,167 @@
+---
+import Layout from '~/layouts/Layout.astro'
+
+// 漫画“我们的四季故事”：每格一张图 + 一句旁白；对话另排一份，手机上看得清
+// who: a = 他，b = 她
+const chapters = [
+  {
+    title: '我们的四季故事',
+    sub: '第一话 · 初遇与冬日微光',
+    fx: '❄',
+    panels: [
+      ['初识', '隔着屏幕的问候，像阳台里悄然盛开的百合。', 'a:好久没遇到这么聊得来的人了', 'b:你看我养的百合今天开花啦！'],
+      ['观音桥见面', '人来人往的广场上，第一杯热奶茶刚刚好。', 'a:你好呀～比照片里更爱笑', 'b:嗨！给你带了热奶茶哦'],
+      ['天街圣诞树', '冬夜的白色灯树下，悄悄许下同一个愿望。', 'b:哇，这棵白色的圣诞树好浪漫！', 'a:以后的冬天都一起看吧'],
+    ],
+  },
+  {
+    title: '烟火与晚风',
+    sub: '第二话 · 一顿热锅与一场电影',
+    fx: '✦',
+    panels: [
+      ['一起吃火锅', '窗外灯火渐起，屋内红汤滚沸。', 'a:别烫着，我先帮你捞毛肚', 'b:红汤好香！干杯～'],
+      ['电影院', '大银幕光影闪烁，偷偷牵紧的手很温暖。', 'b:有点紧张…牵着我嘛', 'a:别怕，我一直都在'],
+      ['江边散步', '江风拂过桥影，脚步忍不住放得很慢。', 'a:吹着江风真的好舒服', 'b:慢慢走，不想太快回家'],
+    ],
+  },
+  {
+    title: '山林与余生',
+    sub: '第三话 · 初秋山野、祈福与天鹅',
+    fx: '🍂',
+    panels: [
+      ['半山崖线', '沿 S 型栈道望去，满山翠意间藏着一点初秋。', 'a:这条栈道风景真绝了！', 'b:山风里都是秋天的味道'],
+      ['华岩寺祈福', '香烟袅袅，红墙古塔前许下朴素的心愿。', 'b:愿我们平安顺遂岁岁常相见', 'a:都会实现的'],
+      ['公园湖畔', '连湖面的两只天鹅，都替我们比出了爱心。', 'b:快看那两只天鹅像不像爱心！', 'a:余生还长我们慢慢看'],
+    ],
+  },
+]
+let n = 0
+---
+
+{/* 暂不放进导航栏和站点地图，等通知再加 */}
+<Layout title="Story" description="我们的四季故事" noindex>
+  <div class="cm relative z-[1] px-3 sm:px-8 pt-6 pb-10">
+    {chapters.map((c, ci) => (
+      <section class="cm-chapter">
+        <div class="cm-fx" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span style={`left:${(i * 83) % 100}%;animation-delay:-${(i * 1.7) % 11}s;animation-duration:${9 + (i % 5)}s;font-size:${10 + (i % 4) * 3}px`}>{c.fx}</span>
+          ))}
+        </div>
+        <header class="cm-title">
+          <h2>{c.title}</h2>
+          <p>{c.sub}</p>
+        </header>
+        {c.panels.map(([place, note, ...lines]) => {
+          const id = String(++n).padStart(2, '0')
+          return (
+            <figure class="cm-panel">
+              <button type="button" class="cm-pic" aria-label={`放大第 ${n} 格：${place}`}>
+                <img src={`/comic/${id}.webp`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
+              </button>
+              <div class="cm-talk" aria-hidden="true">
+                {lines.map((l, i) => (
+                  <p class={l[0] === 'a' ? 'him' : 'her'} style={`transition-delay:${0.35 + i * 0.55}s`}>{l.slice(2)}</p>
+                ))}
+              </div>
+              <figcaption>{note}</figcaption>
+            </figure>
+          )
+        })}
+        <p class="cm-page">0{ci + 1} / 03</p>
+      </section>
+    ))}
+    <p class="cm-end">未完待续 ♥</p>
+    <dialog class="cm-zoom">
+      <div><img alt="" /></div>
+      <form method="dialog"><button>关闭</button></form>
+    </dialog>
+  </div>
+</Layout>
+
+<script>
+  function init() {
+    const root = document.querySelector<HTMLElement>('.cm')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    // 滑到哪一格，哪一格浮现
+    const panels = root.querySelectorAll('.cm-panel')
+    if ('IntersectionObserver' in window) {
+      root.classList.add('anim')
+      const io = new IntersectionObserver(
+        (list) =>
+          list.forEach((e) => {
+            if (!e.isIntersecting) return
+            e.target.classList.add('show')
+            io.unobserve(e.target)
+          }),
+        { threshold: 0.25 },
+      )
+      panels.forEach((p) => io.observe(p))
+    }
+    const dlg = root.querySelector<HTMLDialogElement>('.cm-zoom')!
+    const big = dlg.querySelector<HTMLImageElement>('img')!
+    root.querySelectorAll<HTMLButtonElement>('.cm-pic').forEach((b) =>
+      b.addEventListener('click', () => {
+        const img = b.querySelector<HTMLImageElement>('img')!
+        big.src = img.src
+        big.alt = img.alt
+        dlg.showModal()
+        // 竖屏时大图可以左右滑，先停在中间
+        const box = big.parentElement!
+        requestAnimationFrame(() => (box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2))
+      }),
+    )
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target === big) dlg.close()
+    })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>
+
+<style is:global>
+  .cm { display: flex; flex-direction: column; gap: 2rem; }
+  .cm-chapter { position: relative; overflow: hidden; padding: 1.25rem clamp(0.6rem, 3vw, 1.5rem); border-radius: 1rem; background: #faf6ee; color: #3b332c; }
+  .dark .cm-chapter { background: #25211e; color: #e9e1d6; }
+  .cm-title { text-align: center; padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(128, 110, 90, 0.3); font-family: 'Songti SC', 'Noto Serif SC', SimSun, serif; }
+  .cm-title h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; }
+  .cm-title p { font-size: 0.875rem; opacity: 0.65; }
+  .cm-panel { margin: 0 0 1.5rem; }
+  .cm-pic { display: block; width: 100%; cursor: zoom-in; overflow: hidden; border: 1px solid #6d6258; border-radius: 0.35rem; }
+  .cm-pic img { display: block; width: 100%; height: auto; }
+  .cm-panel figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.9rem; opacity: 0.7; font-family: 'Songti SC', 'Noto Serif SC', SimSun, serif; }
+  .cm-talk { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.6rem; }
+  .cm-talk p { max-width: 82%; padding: 0.35rem 0.75rem; border: 1px solid rgba(128, 110, 90, 0.35); border-radius: 1rem; font-size: 0.875rem; }
+  .cm-talk .him { align-self: flex-start; border-bottom-left-radius: 0.25rem; background: #fff; color: #3b332c; }
+  .cm-talk .her { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: #ffe3e6; color: #3b332c; }
+  /* 宽屏时图里的字看得清，不重复排对话 */
+  @media (min-width: 700px) { .cm-talk { display: none; } }
+
+  .cm.anim .cm-panel .cm-pic { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  .cm.anim .cm-panel .cm-pic img { transform: scale(1.08); transition: transform 5s ease-out; }
+  .cm.anim .cm-panel figcaption { opacity: 0; transition: opacity 1s 0.8s; }
+  .cm.anim .cm-talk p { opacity: 0; transform: scale(0.5); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+  .cm.anim .cm-panel.show .cm-pic, .cm.anim .cm-panel.show .cm-talk p { opacity: 1; transform: none; }
+  .cm.anim .cm-panel.show .cm-pic img { transform: none; }
+  .cm.anim .cm-panel.show figcaption { opacity: 0.7; }
+
+  .cm-fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .cm-fx span { position: absolute; top: -2rem; color: #c99a4b; opacity: 0.55; animation: cm-fall linear infinite; }
+  .cm-chapter:first-child .cm-fx span { color: #8fb7d8; }
+  @keyframes cm-fall { from { top: -3%; transform: translateX(0) rotate(0); } to { top: 103%; transform: translateX(40px) rotate(300deg); } }
+
+  .cm-page { text-align: center; font-size: 0.75rem; opacity: 0.5; }
+  .cm-end { text-align: center; color: hsl(var(--muted-foreground)); }
+
+  .cm-zoom { width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: rgba(10, 8, 8, 0.95); }
+  .cm-zoom[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cm-zoom > div { width: 100%; overflow-x: auto; }
+  .cm-zoom img { display: block; width: auto; height: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; }
+  @media (orientation: portrait) { .cm-zoom img { height: 55vh; max-width: none; } }
+  .cm-zoom form button { margin-top: 1rem; padding: 0.4rem 2rem; border: 1px solid #fff; border-radius: 999px; color: #fff; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    .cm-fx { display: none; }
+    .cm.anim .cm-panel * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
