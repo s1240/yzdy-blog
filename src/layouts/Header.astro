@@ -21,7 +21,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
       <nav class="site-nav flex items-center whitespace-nowrap sm:gap-1">
         {
           HEADER_LINKS.map((link) => (
-            <HeaderLink href={link.url} background class="px-1.5 sm:px-4 max-[374px]:px-1">
+            <HeaderLink href={link.url} background class="px-1 sm:px-4 max-[374px]:px-0.5">
               {link.name}
             </HeaderLink>
           ))
@@ -90,13 +90,29 @@ import logoDark from '~/assets/logo-dark.svg?url'
   .menu-row:hover {
     color: hsl(var(--primary));
   }
+  /* 手机上导航有五项，收紧留白保证不和右侧图标重叠 */
+  @media (max-width: 639px) {
+    .header-row {
+      padding-inline: 0.75rem;
+    }
+    .header-left {
+      gap: 0.5rem;
+    }
+    .menu-row {
+      padding-inline: 0;
+    }
+  }
   /* 特别窄的手机再收紧一点，保证仍是一行 */
   @media (max-width: 359px) {
     .header-row {
       padding-inline: 0.75rem;
     }
     .header-left {
-      gap: 0.5rem;
+      gap: 0.25rem;
+    }
+    .header-left img {
+      width: 1.875rem;
+      height: 1.875rem;
     }
     .site-nav :global(a) {
       font-size: 0.6875rem;

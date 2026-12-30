@@ -1,12 +1,14 @@
 ---
 import Layout from '~/layouts/Layout.astro'
+import PageTitle from '~/components/base/PageTitle.astro'
+import SectionDivider from '~/components/base/SectionDivider.astro'
 
 // 漫画“我们的四季故事”：每格一张图 + 一句旁白；对话另排一份，手机上看得清
 // who: a = 他，b = 她
 const chapters = [
   {
-    title: '我们的四季故事',
-    sub: '第一话 · 初遇与冬日微光',
+    title: '初遇与冬日微光',
+    sub: '第一话 · 一束百合与一棵圣诞树',
     fx: '❄',
     panels: [
       ['初识', '隔着屏幕的问候，像阳台里悄然盛开的百合。', 'a:好久没遇到这么聊得来的人了', 'b:你看我养的百合今天开花啦！'],
@@ -38,40 +40,52 @@ const chapters = [
 let n = 0
 ---
 
-{/* 暂不放进导航栏和站点地图，等通知再加 */}
-<Layout title="Story" description="我们的四季故事" noindex>
-  <div class="cm relative z-[1] px-3 sm:px-8 pt-6 pb-10">
+<Layout title="Story" description="我们的四季故事">
+  <div class="cm relative z-[1] pt-8 pb-10">
+    <div class="px-6 sm:px-8 pb-6">
+      <PageTitle title="Story" introduce="Four seasons of us, told in nine frames." />
+    </div>
+    <SectionDivider />
     {chapters.map((c, ci) => (
-      <section class="cm-chapter">
-        <div class="cm-fx" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => (
-            <span style={`left:${(i * 83) % 100}%;animation-delay:-${(i * 1.7) % 11}s;animation-duration:${9 + (i % 5)}s;font-size:${10 + (i % 4) * 3}px`}>{c.fx}</span>
-          ))}
-        </div>
-        <header class="cm-title">
-          <h2>{c.title}</h2>
-          <p>{c.sub}</p>
-        </header>
-        {c.panels.map(([place, note, ...lines]) => {
-          const id = String(++n).padStart(2, '0')
-          return (
-            <figure class="cm-panel">
-              <button type="button" class="cm-pic" aria-label={`放大第 ${n} 格：${place}`}>
-                <img src={`/comic/${id}.webp`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
-              </button>
-              <div class="cm-talk" aria-hidden="true">
-                {lines.map((l, i) => (
-                  <p class={l[0] === 'a' ? 'him' : 'her'} style={`transition-delay:${0.35 + i * 0.55}s`}>{l.slice(2)}</p>
-                ))}
-              </div>
-              <figcaption>{note}</figcaption>
-            </figure>
-          )
-        })}
-        <p class="cm-page">0{ci + 1} / 03</p>
-      </section>
+      <>
+        <section class="cm-chapter px-4 sm:px-8 pt-6 pb-4">
+          <div class="cm-fx" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <span style={`left:${(i * 83 + 7) % 100}%;animation-delay:-${(i * 1.7) % 11}s;animation-duration:${10 + (i % 5)}s;font-size:${9 + (i % 4) * 2}px`}>{c.fx}</span>
+            ))}
+          </div>
+          <header class="mb-5 px-2 sm:px-0">
+            <p class="text-sm font-semibold text-primary">0{ci + 1}</p>
+            <h2 class="text-2xl tracking-tight">{c.title}</h2>
+            <p class="text-muted-foreground mt-1 text-sm">{c.sub}</p>
+          </header>
+          {c.panels.map(([place, note, ...lines]) => {
+            const id = String(++n).padStart(2, '0')
+            return (
+              <figure class="cm-panel">
+                <button type="button" class="cm-pic" aria-label={`放大第 ${n} 格：${place}`}>
+                  <img src={`/comic/${id}.webp`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
+                </button>
+                <div class="cm-talk" aria-hidden="true">
+                  {lines.map((l, i) => (
+                    <p class={l[0] === 'a' ? 'him' : 'her'} style={`transition-delay:${0.35 + i * 0.55}s`}>{l.slice(2)}</p>
+                  ))}
+                </div>
+                <figcaption>
+                  <b>{place}</b>
+                  <span>{note}</span>
+                </figcaption>
+              </figure>
+            )
+          })}
+        </section>
+        <SectionDivider />
+      </>
     ))}
-    <p class="cm-end">未完待续 ♥</p>
+    <div class="pt-10 text-center">
+      <div class="mx-auto mb-5 h-px w-16 bg-gold/50"></div>
+      <p class="text-muted-foreground">未完待续 <span class="text-primary">♥</span></p>
+    </div>
     <dialog class="cm-zoom">
       <div><img alt="" /></div>
       <form method="dialog"><button>关闭</button></form>
@@ -121,20 +135,18 @@ let n = 0
 </script>
 
 <style is:global>
-  .cm { display: flex; flex-direction: column; gap: 2rem; }
-  .cm-chapter { position: relative; overflow: hidden; padding: 1.25rem clamp(0.6rem, 3vw, 1.5rem); border-radius: 1rem; background: #faf6ee; color: #3b332c; }
-  .dark .cm-chapter { background: #25211e; color: #e9e1d6; }
-  .cm-title { text-align: center; padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(128, 110, 90, 0.3); font-family: 'Songti SC', 'Noto Serif SC', SimSun, serif; }
-  .cm-title h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; }
-  .cm-title p { font-size: 0.875rem; opacity: 0.65; }
-  .cm-panel { margin: 0 0 1.5rem; }
-  .cm-pic { display: block; width: 100%; cursor: zoom-in; overflow: hidden; border: 1px solid #6d6258; border-radius: 0.35rem; }
+  .cm-chapter { position: relative; overflow: hidden; }
+  .cm-panel { margin: 0 0 1.25rem; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 0.75rem; transition: border-color 0.3s; }
+  .cm-panel:hover { border-color: hsl(var(--primary)); }
+  .cm-pic { display: block; width: 100%; cursor: zoom-in; overflow: hidden; }
   .cm-pic img { display: block; width: 100%; height: auto; }
-  .cm-panel figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.9rem; opacity: 0.7; font-family: 'Songti SC', 'Noto Serif SC', SimSun, serif; }
-  .cm-talk { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.6rem; }
-  .cm-talk p { max-width: 82%; padding: 0.35rem 0.75rem; border: 1px solid rgba(128, 110, 90, 0.35); border-radius: 1rem; font-size: 0.875rem; }
-  .cm-talk .him { align-self: flex-start; border-bottom-left-radius: 0.25rem; background: #fff; color: #3b332c; }
-  .cm-talk .her { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: #ffe3e6; color: #3b332c; }
+  .cm-panel figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem; padding: 0.6rem 0.85rem; font-size: 0.875rem; }
+  .cm-panel figcaption b { font-weight: 600; color: hsl(var(--primary)); }
+  .cm-panel figcaption span { color: hsl(var(--muted-foreground)); }
+  .cm-talk { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.75rem 0; }
+  .cm-talk p { max-width: 85%; padding: 0.35rem 0.75rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; font-size: 0.875rem; color: hsl(var(--foreground)); }
+  .cm-talk .him { align-self: flex-start; border-bottom-left-radius: 0.25rem; }
+  .cm-talk .her { align-self: flex-end; border-color: hsl(var(--primary)); border-bottom-right-radius: 0.25rem; }
   /* 宽屏时图里的字看得清，不重复排对话 */
   @media (min-width: 700px) { .cm-talk { display: none; } }
 
@@ -144,15 +156,11 @@ let n = 0
   .cm.anim .cm-talk p { opacity: 0; transform: scale(0.5); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
   .cm.anim .cm-panel.show .cm-pic, .cm.anim .cm-panel.show .cm-talk p { opacity: 1; transform: none; }
   .cm.anim .cm-panel.show .cm-pic img { transform: none; }
-  .cm.anim .cm-panel.show figcaption { opacity: 0.7; }
+  .cm.anim .cm-panel.show figcaption { opacity: 1; }
 
   .cm-fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-  .cm-fx span { position: absolute; top: -2rem; color: #c99a4b; opacity: 0.55; animation: cm-fall linear infinite; }
-  .cm-chapter:first-child .cm-fx span { color: #8fb7d8; }
+  .cm-fx span { position: absolute; top: -2rem; color: hsl(var(--primary)); opacity: 0.4; animation: cm-fall linear infinite; }
   @keyframes cm-fall { from { top: -3%; transform: translateX(0) rotate(0); } to { top: 103%; transform: translateX(40px) rotate(300deg); } }
-
-  .cm-page { text-align: center; font-size: 0.75rem; opacity: 0.5; }
-  .cm-end { text-align: center; color: hsl(var(--muted-foreground)); }
 
   .cm-zoom { width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: rgba(10, 8, 8, 0.95); }
   .cm-zoom[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
