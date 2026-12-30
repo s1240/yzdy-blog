@@ -172,14 +172,14 @@ import GamePage from '~/components/base/GamePage.astro'
     const randomBtn = root.querySelector<HTMLButtonElement>('[data-hd-random]')!
 
     notice.textContent = '词库加载中…'
-    let data: HandleData
-    try {
-      const res = await fetch('/handle/data.json')
-      data = await res.json()
-    } catch {
+    const loadedData = await fetch('/handle/data.json')
+      .then((res) => (res.ok ? (res.json() as Promise<HandleData>) : null))
+      .catch(() => null)
+    if (!loadedData || !loadedData.answers?.length) {
       notice.textContent = '词库加载失败，请刷新重试。'
       return
     }
+    const data: HandleData = loadedData
 
     const parseWord = (word: string, ansWord?: string): ParsedChar[] => {
       const own = data.idioms[word]?.split(' ')

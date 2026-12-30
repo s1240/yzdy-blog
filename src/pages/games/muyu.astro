@@ -193,10 +193,11 @@ const phrases = ['功德 +1', '烦恼 -1', '平安喜乐', '万事胜意', '清�
       loadingAudio = true
       try {
         const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-        audioCtx = new Ctx()
+        const ctx = new Ctx()
+        audioCtx = ctx
         fetch('/muyu/muyu.mp3')
           .then((r) => r.arrayBuffer())
-          .then((b) => audioCtx!.decodeAudioData(b))
+          .then((b) => ctx.decodeAudioData(b))
           .then((buf) => {
             audioBuffer = buf
           })
