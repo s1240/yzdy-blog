@@ -23,32 +23,36 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
   </svg>
   <svg class="pet-bench" data-bench viewBox="0 0 104 48" aria-hidden="true">
     <g fill="#8a5a36">
-      <rect x="11" y="8" width="4" height="40" rx="1" />
-      <rect x="89" y="8" width="4" height="40" rx="1" />
+      <rect x="11" y="12" width="4" height="36" rx="1" />
+      <rect x="89" y="12" width="4" height="36" rx="1" />
     </g>
     <g fill="#b98152">
-      <rect x="6" y="10" width="92" height="6" rx="3" />
-      <rect x="6" y="20" width="92" height="6" rx="3" />
-      <rect x="2" y="31" width="100" height="7" rx="3" />
+      <rect x="6" y="14" width="92" height="6" rx="3" />
+      <rect x="6" y="24" width="92" height="6" rx="3" />
+      <rect x="2" y="37" width="100" height="6" rx="3" />
     </g>
-    <rect x="2" y="36" width="100" height="2" rx="1" fill="#8a5a36" />
+    <rect x="2" y="41" width="100" height="2" rx="1" fill="#8a5a36" />
   </svg>
   <div class="pet-pair" data-pair>
     <button type="button" class="pet-one him" data-who="a" aria-label="点他说句话">
       <span class="pet-face">
         <svg viewBox="0 0 48 66" aria-hidden="true">
-          <g class="leg l1"><path d="M19 48v13" stroke="#2b2b31" stroke-width="6" stroke-linecap="round" /><ellipse cx="18" cy="63" rx="5" ry="2.6" fill="#141416" /></g>
-          <g class="leg l2"><path d="M29 48v13" stroke="#2b2b31" stroke-width="6" stroke-linecap="round" /><ellipse cx="30" cy="63" rx="5" ry="2.6" fill="#141416" /></g>
-          <path d="M13 36q11-7 22 0l2 15H11z" fill="#33343c" />
-          <path d="M20 33h8l-4 7z" fill="#777b86" />
-          <path d="M24 40v11" stroke="#8b8f99" stroke-width="1" />
-          <circle cx="24" cy="20" r="15" fill="#f4c7a1" />
-          <path d="M9 20C7 3 24 1 31 4q11 3 8 17l-4-8q-12 1-18-3-2 5-8 10z" fill="#211a18" />
-          <g fill="#2a1e1a"><circle cx="18" cy="22" r="1.9" /><circle cx="30" cy="22" r="1.9" /></g>
-          <path d="M20 28q4 3 8 0" fill="none" stroke="#8d4a3b" stroke-width="1.4" stroke-linecap="round" />
-          <g fill="#f08f86" opacity=".5"><circle cx="14" cy="26" r="2.4" /><circle cx="34" cy="26" r="2.4" /></g>
-          <g class="knee" fill="#3c3c45"><circle cx="19" cy="52" r="4.2" /><circle cx="29" cy="52" r="4.2" /></g>
-          <g class="hand"><path d="M34 40l13 7" stroke="#33343c" stroke-width="4.5" stroke-linecap="round" /><circle cx="48" cy="48" r="2.6" fill="#f4c7a1" /></g>
+          <g class="leg l1"><path d="M20.5 44v17" stroke="#2b2b31" stroke-width="5" stroke-linecap="round" /><ellipse cx="19.5" cy="63" rx="3.8" ry="2.2" fill="#141416" /></g>
+          <g class="leg l2"><path d="M27.5 44v17" stroke="#2b2b31" stroke-width="5" stroke-linecap="round" /><ellipse cx="28.5" cy="63" rx="3.8" ry="2.2" fill="#141416" /></g>
+          <g class="upper">
+            <path class="arm-out" d="M18 31l-3.5 13" stroke="#33343c" stroke-width="3.8" stroke-linecap="round" />
+            <path class="arm-in" d="M30 31l3.5 13" stroke="#33343c" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M17 30q7-4 14 0l-.5 16h-13z" fill="#33343c" />
+            <path d="M21 28h6l-3 6z" fill="#777b86" />
+            <path d="M24 34v12" stroke="#8b8f99" stroke-width=".8" />
+            <circle cx="24" cy="18" r="11" fill="#f4c7a1" />
+            <path d="M12.8 18C11 6 23 4 29 7q9 2 6.5 12l-3-6q-9 1-13-2.5-2 4-6 7.500z" fill="#211a18" />
+            <g fill="#2a1e1a"><circle cx="19.8" cy="20" r="1.5" /><circle cx="28.2" cy="20" r="1.5" /></g>
+            <path d="M21 24.5q3 2.2 6 0" fill="none" stroke="#8d4a3b" stroke-width="1.2" stroke-linecap="round" />
+            <g fill="#f08f86" opacity=".5"><circle cx="17" cy="23" r="1.8" /><circle cx="31" cy="23" r="1.8" /></g>
+            <g class="hand"><path d="M30 32l17 12" stroke="#33343c" stroke-width="3.6" stroke-linecap="round" /><circle cx="48" cy="45" r="2.2" fill="#f4c7a1" /></g>
+          </g>
+          <g class="knee" fill="#3c3c45"><circle cx="20" cy="56" r="3.3" /><circle cx="28" cy="56" r="3.3" /></g>
         </svg>
       </span>
     </button>
@@ -56,21 +60,25 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
     <button type="button" class="pet-one her" data-who="b" aria-label="点她说句话">
       <span class="pet-face">
         <svg viewBox="0 0 48 66" aria-hidden="true">
-          <g class="leg l1"><path d="M20 49v12" stroke="#e9ddc6" stroke-width="5.5" stroke-linecap="round" /><ellipse cx="19" cy="63" rx="4.6" ry="2.5" fill="#a8743f" /></g>
-          <g class="leg l2"><path d="M28 49v12" stroke="#e9ddc6" stroke-width="5.5" stroke-linecap="round" /><ellipse cx="29" cy="63" rx="4.6" ry="2.5" fill="#a8743f" /></g>
-          <path d="M8 24C4 2 44 2 40 24q2 11-4 14l-24 0q-6-3-4-14z" fill="#3a241c" />
-          <path d="M14 36q10-6 20 0l2 14H12z" fill="#9a5630" />
-          <path d="M20 34h8l-4 9z" fill="#e8d9c4" />
-          <path d="M15 37l18 10" stroke="#4a2c1c" stroke-width="1.4" />
-          <rect x="31" y="45" width="9" height="7" rx="2" fill="#5b3822" />
-          <circle cx="24" cy="21" r="13.5" fill="#f8d2b2" />
-          <path d="M10 21C8 5 40 4 39 20q-8-2-13-9-4 8-16 10z" fill="#3a241c" />
-          <g fill="#2a1e1a"><circle cx="19" cy="23" r="2" /><circle cx="29" cy="23" r="2" /></g>
-          <g fill="none" stroke="#5a4038" stroke-width="1"><circle cx="19" cy="23" r="4.4" /><circle cx="29" cy="23" r="4.4" /><path d="M23.4 22.5h1.2" /></g>
-          <path d="M21 29q3 3 6 0" fill="none" stroke="#c0504d" stroke-width="1.4" stroke-linecap="round" />
-          <g fill="#f4858c" opacity=".55"><circle cx="14.5" cy="28" r="2.3" /><circle cx="33.5" cy="28" r="2.3" /></g>
-          <g class="knee" fill="#f4ead6"><circle cx="20" cy="52" r="3.9" /><circle cx="28" cy="52" r="3.9" /></g>
-          <g class="hand"><path d="M15 40L3 47" stroke="#9a5630" stroke-width="4.2" stroke-linecap="round" /><circle cx="2" cy="48" r="2.4" fill="#f8d2b2" /></g>
+          <g class="leg l1"><path d="M21 44v17" stroke="#e9ddc6" stroke-width="4.4" stroke-linecap="round" /><ellipse cx="20" cy="63" rx="3.8" ry="2.2" fill="#a8743f" /></g>
+          <g class="leg l2"><path d="M27 44v17" stroke="#e9ddc6" stroke-width="4.4" stroke-linecap="round" /><ellipse cx="28" cy="63" rx="3.8" ry="2.2" fill="#a8743f" /></g>
+          <g class="upper">
+            <path d="M12.500 22C9 4 39 4 35.500 22q1.500 9-3 11.500h-17q-4.500-2.500-3-11.500z" fill="#3a241c" />
+            <path class="arm-in" d="M19 33l-3.500 11" stroke="#9a5630" stroke-width="3.4" stroke-linecap="round" />
+            <path class="arm-out" d="M29 33l3.500 11" stroke="#9a5630" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M18 32q6-4 12 0l1 14H17z" fill="#9a5630" />
+            <path d="M21 30.500h6l-3 7z" fill="#e8d9c4" />
+            <path d="M18.500 32l12 11" stroke="#4a2c1c" stroke-width="1.1" />
+            <rect x="28.500" y="41" width="7" height="5.500" rx="1.500" fill="#5b3822" />
+            <circle cx="24" cy="20" r="10" fill="#f8d2b2" />
+            <path d="M13.500 20C12 6 36 5 35 19q-6-2-10-7-3 6-11.500 8z" fill="#3a241c" />
+            <g fill="#2a1e1a"><circle cx="20" cy="22" r="1.5" /><circle cx="28" cy="22" r="1.5" /></g>
+            <g fill="none" stroke="#5a4038" stroke-width=".8"><circle cx="20" cy="22" r="3.4" /><circle cx="28" cy="22" r="3.4" /><path d="M23.400 21.500h1.200" /></g>
+            <path d="M21.800 26.500q2.200 2.200 4.400 0" fill="none" stroke="#c0504d" stroke-width="1.1" stroke-linecap="round" />
+            <g fill="#f4858c" opacity=".55"><circle cx="16.500" cy="25.500" r="1.7" /><circle cx="31.500" cy="25.500" r="1.7" /></g>
+            <g class="hand"><path d="M19 34L3 44" stroke="#9a5630" stroke-width="3.2" stroke-linecap="round" /><circle cx="2" cy="45" r="2" fill="#f8d2b2" /></g>
+          </g>
+          <g class="knee" fill="#f4ead6"><circle cx="20.5" cy="56" r="3" /><circle cx="27.5" cy="56" r="3" /></g>
         </svg>
       </span>
     </button>
@@ -99,6 +107,7 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
     let restUntil = 0
     let last = 0
     let timer = 0
+    let satAt = 0
     let longWalk = false // 走到右头又折回左头，才算走了很远
     let sitting = calm
     if (calm) x = seatX()
@@ -134,10 +143,14 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
         // 休息好了，起身继续走
         sitting = false
         longWalk = false
-        pair.classList.remove('sit', 'love')
+        pair.classList.remove('sit')
+        pair.classList.add('rise')
+        restUntil = t + 1400 // 等起身动作做完再走
+        speak(Math.random() < 0.5 ? 'a' : 'b', '歇好啦，走吧')
       }
       const walking = !sitting && !calm && t > restUntil
       if (walking) {
+        if (pair.classList.contains('rise')) pair.classList.remove('rise', 'love')
         const goal = seatX()
         // 宽屏走快一些，一个来回不至于太久
         x += dir * dt * Math.max(0.022, pet.clientWidth * 0.000055)
@@ -145,6 +158,8 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
         if (longWalk && dir === 1 && x >= goal) {
           x = goal
           sitting = true
+          satAt = t
+          pair.classList.remove('love', 'rise')
           restUntil = t + 9000
           speak(Math.random() < 0.5 ? 'a' : 'b', '走累啦，坐一会儿')
         } else if (x >= max || x <= 8) {
@@ -161,7 +176,8 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       }
       if (sitting) x = seatX() // 屏幕旋转后仍坐在椅子上
       pair.classList.toggle('sit', sitting)
-      if (sitting) pair.classList.add('love')
+      // 坐稳了再牵手
+      if (sitting && (calm || t > satAt + 1500)) pair.classList.add('love')
       bench.style.left = `${seatX() + pair.offsetWidth / 2}px`
       pair.classList.toggle('walk', walking)
       pair.style.transform = `translateX(${x}px)`
@@ -187,19 +203,35 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
   .pet-bench { position: absolute; bottom: 0; left: 70%; width: 6.5rem; height: 3rem; transform: translateX(-50%); pointer-events: none; }
   .dark .pet-bench { filter: brightness(0.8); }
   .pet .knee { opacity: 0; }
-  .pet-pair.sit .knee { opacity: 1; }
+  .pet .leg { transform-box: fill-box; transform-origin: 50% 100%; }
+  /* 坐下：上半身下沉到椅面，腿弯起来露出膝盖；她比他慢一拍 */
+  .pet-pair.sit .upper { transform: translateY(7px); animation: pet-sit-down 1s ease-in-out both; }
+  .pet-pair.sit .leg { transform: scaleY(0.62); animation: pet-bend 1s ease-in-out both; }
+  .pet-pair.sit .knee { opacity: 1; animation: pet-knee 1s ease-in both; }
+  /* 起身：先往前一沉蓄力，再站起来 */
+  .pet-pair.rise .upper { animation: pet-stand-up 1s ease-in-out both; }
+  .pet-pair.rise .leg { animation: pet-straighten 1s ease-in-out both; }
+  .pet-pair.rise .knee { animation: pet-knee-off 1s ease-out both; }
+  .pet-pair.sit .her :is(.upper, .leg, .knee), .pet-pair.rise .her :is(.upper, .leg, .knee) { animation-delay: 0.3s; }
+  @keyframes pet-sit-down { 0% { transform: translateY(0); } 25% { transform: translateY(-2px); } 70% { transform: translateY(9.5px); } 85% { transform: translateY(6px); } 100% { transform: translateY(7px); } }
+  @keyframes pet-bend { 0%, 25% { transform: scaleY(1); } 70% { transform: scaleY(0.55); } 100% { transform: scaleY(0.62); } }
+  @keyframes pet-knee { 0%, 40% { opacity: 0; } 70%, 100% { opacity: 1; } }
+  @keyframes pet-stand-up { 0% { transform: translateY(7px); } 30% { transform: translateY(10px); } 75% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+  @keyframes pet-straighten { 0%, 30% { transform: scaleY(0.62); } 75%, 100% { transform: scaleY(1); } }
+  @keyframes pet-knee-off { 0%, 30% { opacity: 1; } 60%, 100% { opacity: 0; } }
   .pet-pair { position: absolute; bottom: 0; left: 0; display: flex; align-items: flex-end; }
   .pet button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .pet-one { display: block; width: 2.3rem; }
-  .pet-one.her { width: 2.15rem; margin-left: -0.2rem; }
+  .pet-one { display: block; width: 2.5rem; }
+  .pet-one.her { width: 2.35rem; margin-left: -0.2rem; }
   .pet .hand { opacity: 0; }
   .pet-pair.love .hand { opacity: 1; }
+  .pet-pair.love .arm-in { opacity: 0; }
   .pet-one svg { display: block; overflow: visible; width: 100%; height: auto; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
   .dark .pet-one svg { filter: drop-shadow(0 0 3px rgba(255, 236, 200, 0.45)); }
   .pet-pair.walk .pet-face { display: block; animation: pet-bob 0.5s ease-in-out infinite; }
   .pet-pair.walk .leg { transform-box: fill-box; transform-origin: 50% 0; animation: pet-leg 0.5s ease-in-out infinite alternate; }
   .pet-pair.walk .leg.l2 { animation-direction: alternate-reverse; }
-  .pet-heart { position: absolute; bottom: 3.2rem; left: 1.75rem; color: #ff6f91; opacity: 0; }
+  .pet-heart { position: absolute; bottom: 3.2rem; left: 1.95rem; color: #ff6f91; opacity: 0; }
   .pet-pair.love .pet-heart { animation: pet-rise 1.4s ease-out infinite; }
   .pet-say { position: absolute; bottom: 4.3rem; left: 0; width: max-content; max-width: min(13rem, 60vw); padding: 0.35rem 0.7rem; border-radius: 0.9rem; background: #fff; color: #3b332c; font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
   .pet-say.b { background: #ffe3e6; }
