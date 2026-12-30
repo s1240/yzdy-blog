@@ -40,7 +40,8 @@ const posts = defineCollection({
         tags: z.preprocess(cleanTags, z.array(z.string()).optional()),
         updatedDate: z.date().optional(),
         author: z.string().default(POSTS_CONFIG.author),
-        cover: z.preprocess(blankToUndefined, image().optional()),
+        // 支持项目内图片，也支持经 astro.config.ts 授权的远程图片 URL
+        cover: z.preprocess(blankToUndefined, z.union([image(), z.string().url()]).optional()),
         ogImage: image().optional(),
         recommend: toggle,
         postType: z.custom<PostType>().optional(),
