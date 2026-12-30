@@ -13,6 +13,7 @@
     <div class="m-board" tabindex="0" role="application" aria-label="相遇版 2048，可滑动或用方向键">
       <div class="m-grid" data-grid></div>
       <div class="m-over" data-over hidden>
+        <img data-pic src="/games/meet2048/holding.webp" alt="两个人靠在一起" loading="lazy" hidden />
         <p data-msg></p>
         <button type="button" data-next></button>
       </div>
@@ -80,14 +81,17 @@
         d.className = 'm-cell' + (v ? ' v' + Math.min(v, STORY.length) : '') + (fresh.includes(i) ? ' pop' : '')
         if (v) {
           const [name, art] = STORY[Math.min(v, STORY.length) - 1]
-          d.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
+          d.innerHTML = name === '牵手'
+            ? '<img src="/games/meet2048/holding.webp" alt="牵手" draggable="false">'
+            : '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + art + '</svg><span>' + name + '</span>'
         }
         grid.appendChild(d)
       })
       status.textContent = '走到：' + STORY[Math.min(Math.max(...cells), STORY.length) - 1][0]
     }
 
-    function show(text: string, button: string, action: () => void) {
+    function show(text: string, button: string, action: () => void, pic = false) {
+      q('[data-pic]').hidden = !pic
       msg.textContent = text
       next.textContent = button
       next.onclick = action
@@ -129,7 +133,7 @@
       draw(); save()
       if (first) {
         party()
-        show('牵手啦！往后的每个四季，都一起走。', '继续走下去', () => { over.hidden = true })
+        show('牵手啦！往后的每个四季，都一起走。', '继续走下去', () => { over.hidden = true }, true)
       } else if (stuck()) {
         show('格子满了，再相遇一次吧。', '重新开始', start)
       }
@@ -192,6 +196,9 @@
   .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
   .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
   .meet2048 .m-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; border-radius: 0.6rem; background: rgba(128, 128, 128, 0.09); line-height: 1.2; }
+  .meet2048 .m-cell img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .meet2048 .m-over img { width: 70%; height: auto; border-radius: 0.75rem; }
+  .meet2048 .m-over img[hidden] { display: none; }
   .meet2048 .m-cell svg { width: 62%; height: 62%; }
   .meet2048 .m-cell span { font-size: 0.75rem; letter-spacing: 0.15em; padding-left: 0.15em; font-family: 'Songti SC', 'Noto Serif CJK SC', STSong, serif; }
   /* 传统色：月白、藕荷、杏黄、松绿、黛蓝、竹青、赭石、朱砂、海棠、鎏金 */
