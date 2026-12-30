@@ -1,0 +1,108 @@
+---
+// “今天做什么”抽签筒
+---
+
+<div class="pick px-6 sm:px-8">
+  <h2 class="text-2xl sm:text-3xl tracking-tight">Today’s Pick</h2>
+  <p class="text-muted-foreground mb-5 mt-1">One shake, and today has a plan.</p>
+  <div class="pick-box">
+    <button type="button" class="pick-tube" data-shake aria-label="抽一签">
+      <svg viewBox="0 0 80 96" aria-hidden="true">
+        <g stroke="#e9c58a" stroke-width="5" stroke-linecap="round">
+          <path d="M27 40L20 9" /><path d="M36 40L34 4" /><path d="M45 40L49 7" /><path d="M53 40L62 13" />
+        </g>
+        <g fill="#d6455a"><circle cx="20" cy="9" r="3" /><circle cx="34" cy="4" r="3" /><circle cx="49" cy="7" r="3" /><circle cx="62" cy="13" r="3" /></g>
+        <path d="M16 34h48l-5 56q-19 7-38 0z" fill="#b4433c" />
+        <ellipse cx="40" cy="34" rx="24" ry="5" fill="#8e302b" />
+        <rect x="29" y="47" width="22" height="30" rx="3" fill="#fdf3e3" />
+        <text x="40" y="68" text-anchor="middle" font-size="16" fill="#b4433c">签</text>
+      </svg>
+      <span>抽一签</span>
+    </button>
+    <div class="pick-card" data-card aria-live="polite">
+      <p class="t" data-title>今天做什么？</p>
+      <p class="d" data-desc>点签筒，让运气来安排。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PICKS = [
+    ['去吃火锅', '他负责捞毛肚，她负责喊好香。'],
+    ['喝一杯热奶茶', '像第一次在观音桥见面那样。'],
+    ['江边散步', '慢慢走，不急着回家。'],
+    ['看一场电影', '紧张的时候记得牵手。'],
+    ['走半山崖线', '沿着步道看看这个季节的山。'],
+    ['去华岩寺', '许一个朴素的心愿。'],
+    ['公园看天鹅', '看它们比不比得出爱心。'],
+    ['逛天街看灯', '找一棵最亮的树合张影。'],
+    ['拍一张合照', '不许修图，笑得丑也要留下。'],
+    ['给对方写三句话', '写完当面念出来。'],
+    ['一起做顿饭', '一个切菜，一个尝味道。'],
+    ['逛花市', '挑一盆能一起养的花。'],
+    ['交换歌单', '各推荐三首，路上一起听。'],
+    ['早点睡', '互道晚安，手机放下。'],
+    ['去没去过的街区', '随便走，遇到好吃的就停。'],
+    ['翻翻旧照片', '说说那天各自在想什么。'],
+    ['合成鲜花比赛', '看谁先种出玫瑰。'],
+    ['他请客', '今天的签说了算。'],
+    ['她点单', '今天她想吃什么就吃什么。'],
+    ['抱一下', '就现在，时间长一点。'],
+  ]
+  function init() {
+    const root = document.querySelector<HTMLElement>('.pick')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!
+    const tube = q('[data-shake]') as HTMLButtonElement
+    const card = q('[data-card]')
+    const render = (i: number) => {
+      q('[data-title]').textContent = PICKS[i][0]
+      q('[data-desc]').textContent = PICKS[i][1]
+      card.classList.add('got')
+    }
+    const today = new Date().toDateString()
+    let last = -1
+    try {
+      const s = JSON.parse(localStorage.getItem('daily-pick') || 'null')
+      if (s?.day === today && PICKS[s.i]) render((last = s.i))
+    } catch {}
+    tube.addEventListener('click', () => {
+      if (tube.disabled) return
+      tube.disabled = true
+      tube.classList.add('shake')
+      card.classList.remove('got')
+      setTimeout(
+        () => {
+          let i = Math.floor(Math.random() * PICKS.length)
+          if (i === last) i = (i + 1) % PICKS.length
+          last = i
+          tube.classList.remove('shake')
+          tube.disabled = false
+          render(i)
+          try {
+            localStorage.setItem('daily-pick', JSON.stringify({ day: today, i }))
+          } catch {}
+        },
+        matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900,
+      )
+    })
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>
+
+<style is:global>
+  .pick-box { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .pick-tube { display: flex; flex: none; flex-direction: column; align-items: center; gap: 0.2rem; width: 5rem; cursor: pointer; font-size: 0.875rem; color: hsl(var(--muted-foreground)); -webkit-tap-highlight-color: transparent; }
+  .pick-tube:hover, .pick-tube:active { color: hsl(var(--primary)); }
+  .pick-tube svg { width: 4.5rem; height: auto; transform-origin: 50% 90%; }
+  .pick-tube.shake svg { animation: pick-shake 0.22s linear infinite; }
+  .pick-card { display: flex; flex: 1; min-width: 0; max-width: 24rem; min-height: 5.5rem; flex-direction: column; justify-content: center; padding: 0.75rem 1rem; border: 1px dashed hsl(var(--border)); border-radius: 0.9rem; }
+  .pick-card .t { font-size: 1.05rem; color: hsl(var(--foreground)); }
+  .pick-card .d { font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
+  .pick-card.got { border-style: solid; border-color: hsl(var(--primary)); animation: pick-pop 0.45s cubic-bezier(0.2, 1.7, 0.4, 1); }
+  .pick-card.got .t { color: hsl(var(--primary)); }
+  @keyframes pick-shake { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+  @keyframes pick-pop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
