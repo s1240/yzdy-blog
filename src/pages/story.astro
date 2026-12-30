@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
+import Couple from '~/components/base/Couple.astro'
 
 // 漫画“我们的四季故事”：每格一张图 + 一句旁白；对话另排一份，手机上看得清
 // who: a = 他，b = 她
@@ -42,9 +43,10 @@ let n = 0
 
 <Layout title="Story" description="我们的四季故事">
   <div class="cm relative z-[1] pt-8 pb-10">
-    <div class="px-6 sm:px-8 pb-6">
+    <div class="px-6 sm:px-8">
       <PageTitle title="Story" introduce="Four seasons of us, told in nine frames." />
     </div>
+    <Couple />
     <SectionDivider />
     {chapters.map((c, ci) => (
       <>

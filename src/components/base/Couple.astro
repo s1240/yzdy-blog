@@ -1,8 +1,8 @@
 ---
-// 页面底部散步的两个 Q 版小人，点一下会说话
+// Story 页副标题下的横线是舞台：两个 Q 版小人在上面走，点一下会说话
 ---
 
-<div class="pet" data-pet transition:persist="couple" data-pagefind-ignore>
+<div class="pet" data-pet data-pagefind-ignore>
   <div class="pet-pair" data-pair>
     <button type="button" class="pet-one him" data-who="a" aria-label="点他说句话">
       <span class="pet-face">
@@ -43,7 +43,6 @@
       </span>
     </button>
     <p class="pet-say" data-say aria-live="polite" hidden></p>
-    <button type="button" class="pet-toggle" data-toggle aria-label="收起或叫出小情侣">×</button>
   </div>
 </div>
 
@@ -59,28 +58,19 @@
     const q = (s: string) => pet.querySelector<HTMLElement>(s)!
     const pair = q('[data-pair]')
     const say = q('[data-say]')
-    const toggle = q('[data-toggle]')
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let off = false
-    try {
-      off = localStorage.getItem('couple-off') === '1'
-    } catch {}
     let x = 8
     let dir = 1
     let restUntil = 0
     let last = 0
     let timer = 0
-    const show = () => {
-      pet.classList.toggle('off', off)
-      toggle.textContent = off ? '♥' : '×'
-    }
     const talk = (who: 'a' | 'b') => {
       const list = LINES[who]
       say.textContent = list[Math.floor(Math.random() * list.length)]
       say.className = `pet-say ${who}`
       say.hidden = false
-      // 靠近屏幕右边时气泡向左展开
-      say.classList.toggle('flip', x > innerWidth / 2)
+      // 走到右半边时气泡向左展开
+      say.classList.toggle('flip', x > pet.clientWidth / 2)
       pair.classList.add('love')
       restUntil = performance.now() + 3200
       clearTimeout(timer)
@@ -90,19 +80,12 @@
       }, 3000)
     }
     pet.querySelectorAll<HTMLElement>('[data-who]').forEach((b) => b.addEventListener('click', () => talk(b.dataset.who as 'a' | 'b')))
-    toggle.addEventListener('click', () => {
-      off = !off
-      try {
-        localStorage.setItem('couple-off', off ? '1' : '0')
-      } catch {}
-      show()
-    })
     const step = (t: number) => {
       const dt = Math.min(t - last, 100)
       last = t
-      const walking = !off && !calm && t > restUntil
+      const walking = !calm && t > restUntil
       if (walking) {
-        const max = Math.max(8, innerWidth - pair.offsetWidth - 80)
+        const max = Math.max(8, pet.clientWidth - pair.offsetWidth - 8)
         x += dir * dt * 0.022
         if (x >= max || x <= 8) {
           x = Math.min(max, Math.max(8, x))
@@ -117,9 +100,9 @@
       }
       pair.classList.toggle('walk', walking)
       pair.style.transform = `translateX(${x}px)`
-      requestAnimationFrame(step)
+      // 离开页面后停止
+      if (pet.isConnected) requestAnimationFrame(step)
     }
-    show()
     requestAnimationFrame(step)
   }
   init()
@@ -127,9 +110,9 @@
 </script>
 
 <style is:global>
-  .pet { position: fixed; bottom: 0.2rem; left: 0; z-index: 60; width: 100%; height: 0; pointer-events: none; }
+  .pet { position: relative; z-index: 2; height: 6.5rem; }
   .pet-pair { position: absolute; bottom: 0; left: 0; display: flex; align-items: flex-end; }
-  .pet button { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pet button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .pet-one { display: block; width: 2.3rem; }
   .pet-one.her { width: 2.15rem; margin-left: -0.2rem; }
   .pet .hand { opacity: 0; }
@@ -145,13 +128,6 @@
   .pet-say.b { background: #ffe3e6; }
   .pet-say.flip { right: 0; left: auto; }
   .pet-say[hidden] { display: none; }
-  .pet-toggle { position: absolute; top: -0.4rem; right: -0.9rem; width: 1.1rem; height: 1.1rem; border: 1px solid hsl(var(--border)); border-radius: 50%; background: hsl(var(--background)); color: hsl(var(--muted-foreground)); font-size: 0.7rem; line-height: 1; opacity: 0; }
-  .pet-pair:hover .pet-toggle, .pet-toggle:focus-visible { opacity: 0.9; }
-  @media (hover: none) { .pet-toggle { opacity: 0.45; } }
-  .pet.off .pet-pair { transform: none !important; }
-  .pet.off .pet-one, .pet.off .pet-heart, .pet.off .pet-say { display: none; }
-  .pet.off .pet-toggle { position: static; width: 1.5rem; height: 1.5rem; margin: 0 0 0.3rem 0.4rem; color: #ff6f91; font-size: 0.8rem; opacity: 0.8; }
-  @media print { .pet { display: none; } }
   @keyframes pet-bob { 50% { transform: translateY(-2px); } }
   @keyframes pet-leg { from { transform: rotate(18deg); } to { transform: rotate(-18deg); } }
   @keyframes pet-rise { from { opacity: 1; transform: translateY(0) scale(0.8); } to { opacity: 0; transform: translateY(-1.4rem) scale(1.3); } }
