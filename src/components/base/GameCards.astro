@@ -7,6 +7,7 @@ const games = [
   ['海岛建造', '/games/mykonos/'],
   ['塔罗牌', '/games/divination/tarot/'],
   ['合成鲜花', '/games/flowers/'],
+  ['MOMO 捏捏', '/games/momo/'],
 ]
 
 // 代表画面做图标、名字在右边，点按时变金色
@@ -59,6 +60,18 @@ const games = [
           )}
           {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
           {url.includes('divination') && <img class="tarot" src="/games/divination/tarot/cards/00.webp" alt="" loading="lazy" />}
+          {url.includes('/momo') && (
+            // 软乎乎小软球图标
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#f0e6d8" />
+              <ellipse cx="24" cy="26" rx="14" ry="13" fill="#f5d0c0" />
+              <ellipse cx="24" cy="24" rx="12.5" ry="11.5" fill="#f8ddd0" />
+              <ellipse cx="20" cy="21" rx="3.2" ry="2.2" fill="#fff" fill-opacity=".55" />
+              <circle cx="19.5" cy="24.5" r="1.6" fill="#5c4033" />
+              <circle cx="28.5" cy="24.5" r="1.6" fill="#5c4033" />
+              <path d="M21 29.5c1.2 1.4 4.8 1.4 6 0" fill="none" stroke="#c48b7a" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          )}
         </span>
         <span class="name">{name}</span>
       </a>
