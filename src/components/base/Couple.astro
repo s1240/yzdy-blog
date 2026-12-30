@@ -57,6 +57,11 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       </span>
     </button>
     <span class="pet-heart" aria-hidden="true">♥</span>
+    <svg class="pet-water" viewBox="0 0 8 18" aria-hidden="true">
+      <rect x="2.5" y="0" width="3" height="2.5" rx=".6" fill="#2f7fd0" />
+      <path d="M2.8 2.5h2.4v1.6l1.8 2v10.4q0 1-1 1H2q-1 0-1-1V6.100l1.8-2z" fill="#bfe6fb" stroke="#4a97c9" stroke-width=".8" />
+      <rect x="1.4" y="8.500" width="5.200" height="4" fill="#3b8fd6" />
+    </svg>
     <button type="button" class="pet-one her" data-who="b" aria-label="点她说句话">
       <span class="pet-face">
         <svg viewBox="0 0 48 66" aria-hidden="true">
@@ -89,7 +94,7 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
 <script>
   const LINES = {
     a: ['以后的冬天都一起看吧', '快尝尝蘑菇炒肉', '别怕，我一直都在', '余生还长，我们慢慢看', '你好呀～比照片里更爱笑', '都会实现的', '今天也想你了', '累了就靠一会儿', '晚上吃什么？听你的'],
-    b: ['你看我养的百合开花啦！', '给你带了热奶茶哦', '云南菜太香啦！', '牵着我嘛', '慢慢走，不想太快回家', '愿我们岁岁常相见', '快看那两只天鹅！', '你是不是偷偷在看我', '再走一会儿好不好'],
+    b: ['你看我养的百合开花啦！', '给你带了热奶茶哦', '云南菜太香啦！', '牵着我嘛', '慢慢走，不想太快回家', '愿我们岁岁常相见', '快看那两只天鹅！', '你是不是偷偷在看我', '再走一会儿好不好', '我抹一下唇膏'],
   }
   function init() {
     const pet = document.querySelector<HTMLElement>('[data-pet]')
@@ -108,6 +113,7 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
     let last = 0
     let timer = 0
     let satAt = 0
+    let watered = false
     let longWalk = false // 走到右头又折回左头，才算走了很远
     let sitting = calm
     if (calm) x = seatX()
@@ -159,8 +165,9 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
           x = goal
           sitting = true
           satAt = t
+          watered = false
           pair.classList.remove('love', 'rise')
-          restUntil = t + 9000
+          restUntil = t + 11000
           speak(Math.random() < 0.5 ? 'a' : 'b', '走累啦，坐一会儿')
         } else if (x >= max || x <= 8) {
           x = Math.min(max, Math.max(8, x))
@@ -176,8 +183,17 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       }
       if (sitting) x = seatX() // 屏幕旋转后仍坐在椅子上
       pair.classList.toggle('sit', sitting)
-      // 坐稳了再牵手
-      if (sitting && (calm || t > satAt + 1500)) pair.classList.add('love')
+      // 坐稳后他递水，她接过来喝，喝完再牵手
+      const rested = t - satAt
+      const giving = sitting && !calm && rested > 2000 && rested < 4200
+      const drinking = sitting && !calm && rested >= 4200 && rested < 7200
+      pair.classList.toggle('give', giving)
+      pair.classList.toggle('drink', drinking)
+      if (giving && !watered) {
+        watered = true
+        speak('a', '喝点水吧。')
+      }
+      if (sitting && (calm || rested >= 7200)) pair.classList.add('love')
       bench.style.left = `${seatX() + pair.offsetWidth / 2}px`
       pair.classList.toggle('walk', walking)
       pair.style.transform = `translateX(${x}px)`
@@ -226,6 +242,13 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
   .pet .hand { opacity: 0; }
   .pet-pair.love .hand { opacity: 1; }
   .pet-pair.love .arm-in { opacity: 0; }
+  /* 递水：他伸手递过去，她接过来送到嘴边 */
+  .pet-pair.give .him .hand { opacity: 1; }
+  .pet-pair.give .him .arm-in { opacity: 0; }
+  .pet-water { position: absolute; z-index: 1; bottom: 0.55rem; left: 2.35rem; width: 0.5rem; height: 1.1rem; opacity: 0; pointer-events: none; transition: left 0.6s, bottom 0.6s, transform 0.6s; }
+  .pet-pair.give .pet-water { opacity: 1; animation: pet-hand-over 0.5s ease-out both; }
+  .pet-pair.drink .pet-water { opacity: 1; bottom: 0.62rem; left: 3.5rem; transform: rotate(-35deg); }
+  @keyframes pet-hand-over { from { opacity: 0; transform: translateX(-0.5rem); } to { opacity: 1; transform: none; } }
   .pet-one svg { display: block; overflow: visible; width: 100%; height: auto; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
   .dark .pet-one svg { filter: drop-shadow(0 0 3px rgba(255, 236, 200, 0.45)); }
   .pet-pair.walk .pet-face { display: block; animation: pet-bob 0.5s ease-in-out infinite; }
