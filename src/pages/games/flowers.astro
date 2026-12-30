@@ -2,10 +2,10 @@
 import GamePage from '~/components/base/GamePage.astro'
 ---
 
-<GamePage title="万物合成">
+<GamePage title="合成鲜花">
   <section class="alc px-6 sm:px-8 py-6">
-    <h2 class="text-2xl text-foreground">万物合成</h2>
-    <p class="mt-1 text-sm text-muted-foreground">点两样东西合成新事物，从水、火、土、风开始。</p>
+    <h2 class="text-2xl text-foreground">合成鲜花</h2>
+    <p class="mt-1 text-sm text-muted-foreground">点两样东西合成，从种子、泥土、雨水、阳光开始，种出你的花园。</p>
     <div class="alc-bench mt-4">
       <span data-slot="0">？</span><b>+</b><span data-slot="1">？</span><b>=</b><span data-slot="2">？</span>
     </div>
@@ -24,70 +24,54 @@ import GamePage from '~/components/base/GamePage.astro'
 <script>
   // 配方是本站自编的：每行 “图标 名称 = 材料+材料 | 另一种配方”
   const DATA = `
-💧水
-🔥火
-🪨土
-🌬️风
-♨️蒸汽=水+火
-🟤泥=水+土
-🌋岩浆=火+土
-🌫️尘土=土+风
-🌊波浪=水+风
-⚡能量=火+风
-🌧️雨=水+蒸汽|水+云
-☁️云=蒸汽+风
-⛰️石头=岩浆+水|岩浆+风
-🏔️山=土+土
-🌍大地=山+土
-🌅大海=水+水
-🏖️沙滩=沙+大海
-⏳沙=石头+风|石头+波浪
-🧱砖=泥+火
-🏺陶器=泥+能量
-🪟玻璃=沙+火
-⛈️雷雨=云+能量
-🌈彩虹=雨+太阳
-☀️太阳=能量+云|火+火
-🌙月亮=太阳+石头
-⭐星星=月亮+能量
-🌌星空=星星+星星
-🌱生命=泥+能量|大海+雷雨
-🌿草=生命+土
-🌳树=草+土|草+草
-🌲森林=树+树
-🌸花=草+太阳
-🌹玫瑰=花+生命
-💐花束=花+花
-🍎果实=树+太阳
-🌾麦子=草+沙
-🍞面包=麦子+火
-🪵木头=树+能量
-🏠房子=砖+木头|砖+砖
-🏙️城市=房子+房子
-🐟鱼=生命+大海|生命+水
-🐦鸟=生命+风
-🐾动物=生命+大地|生命+森林
-🥚蛋=鸟+鸟
-👤人=生命+陶器
-💞爱情=人+人
-💍戒指=爱情+金属
-💒婚礼=爱情+花束
-👪家=爱情+房子
-⚙️金属=石头+火
-🔧工具=金属+人
-⛵船=木头+大海
-🐱猫=动物+房子
-🐶狗=动物+人
-🦋蝴蝶=动物+花
-🍯蜂蜜=花+动物
-❄️雪=雨+风
-⛄雪人=雪+人
-📜纸=木头+水
-📖书=纸+人
-🎵音乐=鸟+人
-💌情书=纸+爱情
-🕯️蜡烛=蜂蜜+火
-🎂蛋糕=面包+蜂蜜
+🌰种子
+🟤泥土
+💧雨水
+☀️阳光
+🌱嫩芽=种子+泥土|种子+雨水
+🌿青草=嫩芽+阳光
+🌳树苗=嫩芽+泥土
+🍃清风=青草+阳光
+🌈彩虹=雨水+阳光
+🌫️晨露=雨水+青草
+🪷池塘=雨水+泥土
+🌙月光=阳光+池塘
+❄️霜雪=雨水+清风
+🌸花苞=嫩芽+嫩芽|嫩芽+晨露
+🌼小雏菊=花苞+阳光
+🌻向日葵=小雏菊+阳光
+🌷郁金香=花苞+泥土
+🌺月季=花苞+雨水
+🌹玫瑰=月季+阳光
+🤍白玫瑰=玫瑰+月光
+💙蓝色妖姬=白玫瑰+彩虹
+🪷荷花=花苞+池塘
+🪷睡莲=荷花+月光
+🌼蒲公英=小雏菊+清风
+🍀四叶草=青草+彩虹
+🪻薰衣草=青草+花苞
+🪻风信子=郁金香+清风
+🪻鸢尾=郁金香+彩虹
+🪻紫藤=树苗+薰衣草
+🌸桃花=树苗+花苞
+🌸樱花=桃花+清风
+💮梨花=树苗+霜雪|桃花+霜雪
+❄️梅花=花苞+霜雪
+💮水仙=霜雪+池塘
+🌼菊花=小雏菊+霜雪
+💮茉莉=花苞+月光
+🌙昙花=茉莉+月光
+💮栀子花=茉莉+雨水
+🌼桂花=树苗+月光
+🌺牡丹=月季+泥土
+🌺山茶=月季+霜雪
+🌺木槿=月季+树苗
+💮百合=郁金香+晨露
+🌷康乃馨=郁金香+月季
+🌸绣球=花苞+彩虹
+💐花束=玫瑰+百合|玫瑰+康乃馨
+🧺花篮=花束+青草
+🏡花园=花篮+树苗
 `
   type El = { icon: string; name: string; from: string[][] }
   const ELS: El[] = DATA.trim().split('\n').map((line) => {
@@ -100,7 +84,7 @@ import GamePage from '~/components/base/GamePage.astro'
   const recipes = new Map<string, El[]>()
   ELS.forEach((e) => e.from.forEach(([a, b]) => recipes.set(key(a, b), [...(recipes.get(key(a, b)) || []), e])))
   const BASE = ELS.filter((e) => !e.from.length).map((e) => e.name)
-  const STORE = 'alchemy-found'
+  const STORE = 'flower-found'
 
   function init() {
     const root = document.querySelector<HTMLElement>('.alc')
@@ -146,7 +130,7 @@ import GamePage from '~/components/base/GamePage.astro'
       const fresh = out.map((e) => e.name).filter((n) => !found.includes(n))
       found.push(...fresh)
       bench(first, name, fresh[0] || out[0]?.name || '')
-      q('[data-msg]').textContent = fresh.length ? `发现新事物：${fresh.map(label).join('、')}` : out.length ? '这个已经发现过了' : '什么也没发生，换一个试试'
+      q('[data-msg]').textContent = fresh.length ? `新发现：${fresh.map(label).join('、')}` : out.length ? '这种已经发现过了' : '什么也没发生，换一个试试'
       first = ''
       save()
       draw(fresh)
@@ -164,7 +148,7 @@ import GamePage from '~/components/base/GamePage.astro'
       q('[data-msg]').textContent = '全部发现完了！'
     })
     q('[data-reset]').addEventListener('click', () => {
-      if (!confirm('清空已发现的事物，从头开始？')) return
+      if (!confirm('清空已发现的花，从头开始？')) return
       found = [...BASE]
       first = ''
       save()

@@ -6,7 +6,7 @@ const games = [
   ['今日星签', '/games/sign/'],
   ['海岛建造', '/games/mykonos/'],
   ['塔罗牌', '/games/divination/tarot/'],
-  ['万物合成', '/games/alchemy/'],
+  ['合成鲜花', '/games/flowers/'],
 ]
 
 // 代表画面做图标、名字在右边，点按时变金色
@@ -47,13 +47,14 @@ const games = [
               <g fill="#fff"><circle cx="9" cy="10" r="1.2" /><circle cx="42" cy="38" r="1.4" /><circle cx="8" cy="40" r="1" /></g>
             </svg>
           )}
-          {url.includes('alchemy') && (
-            // 合成瓶和气泡
+          {url.includes('flowers') && (
+            // 一朵盛开的花
             <svg viewBox="0 0 48 48" aria-hidden="true">
-              <rect width="48" height="48" fill="#2f6b62" />
-              <path fill="#ffd36b" d="M15 30h18l4 8q1 4-3 4H14q-4 0-3-4z" />
-              <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M19 8h10M21 8v12L11 38q-1 4 3 4h20q4 0 3-4L27 20V8" />
-              <g fill="#fff"><circle cx="23" cy="26" r="1.8" /><circle cx="35" cy="14" r="2.5" /><circle cx="39" cy="23" r="1.5" /></g>
+              <rect width="48" height="48" fill="#2f6b4f" />
+              <g fill="#ff9fb8">
+                {[0, 72, 144, 216, 288].map((r) => <ellipse cx="24" cy="13" rx="7.5" ry="10" transform={`rotate(${r} 24 24)`} />)}
+              </g>
+              <circle cx="24" cy="24" r="6" fill="#ffd36b" />
             </svg>
           )}
           {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
