@@ -1,0 +1,187 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+---
+
+<GamePage title="万物合成">
+  <section class="alc px-6 sm:px-8 py-6">
+    <h2 class="text-2xl text-foreground">万物合成</h2>
+    <p class="mt-1 text-sm text-muted-foreground">点两样东西合成新事物，从水、火、土、风开始。</p>
+    <div class="alc-bench mt-4">
+      <span data-slot="0">？</span><b>+</b><span data-slot="1">？</span><b>=</b><span data-slot="2">？</span>
+    </div>
+    <p class="mt-2 min-h-5 text-center text-sm text-primary" data-msg aria-live="polite"></p>
+    <div class="mt-2 flex items-center justify-between text-sm text-muted-foreground">
+      <span data-count></span>
+      <span class="flex gap-4">
+        <button type="button" data-hint class="cursor-pointer hover:text-primary">提示</button>
+        <button type="button" data-reset class="cursor-pointer hover:text-primary">重新开始</button>
+      </span>
+    </div>
+    <div class="alc-list mt-3" data-list></div>
+  </section>
+</GamePage>
+
+<script>
+  // 配方是本站自编的：每行 “图标 名称 = 材料+材料 | 另一种配方”
+  const DATA = `
+💧水
+🔥火
+🪨土
+🌬️风
+♨️蒸汽=水+火
+🟤泥=水+土
+🌋岩浆=火+土
+🌫️尘土=土+风
+🌊波浪=水+风
+⚡能量=火+风
+🌧️雨=水+蒸汽|水+云
+☁️云=蒸汽+风
+⛰️石头=岩浆+水|岩浆+风
+🏔️山=土+土
+🌍大地=山+土
+🌅大海=水+水
+🏖️沙滩=沙+大海
+⏳沙=石头+风|石头+波浪
+🧱砖=泥+火
+🏺陶器=泥+能量
+🪟玻璃=沙+火
+⛈️雷雨=云+能量
+🌈彩虹=雨+太阳
+☀️太阳=能量+云|火+火
+🌙月亮=太阳+石头
+⭐星星=月亮+能量
+🌌星空=星星+星星
+🌱生命=泥+能量|大海+雷雨
+🌿草=生命+土
+🌳树=草+土|草+草
+🌲森林=树+树
+🌸花=草+太阳
+🌹玫瑰=花+生命
+💐花束=花+花
+🍎果实=树+太阳
+🌾麦子=草+沙
+🍞面包=麦子+火
+🪵木头=树+能量
+🏠房子=砖+木头|砖+砖
+🏙️城市=房子+房子
+🐟鱼=生命+大海|生命+水
+🐦鸟=生命+风
+🐾动物=生命+大地|生命+森林
+🥚蛋=鸟+鸟
+👤人=生命+陶器
+💞爱情=人+人
+💍戒指=爱情+金属
+💒婚礼=爱情+花束
+👪家=爱情+房子
+⚙️金属=石头+火
+🔧工具=金属+人
+⛵船=木头+大海
+🐱猫=动物+房子
+🐶狗=动物+人
+🦋蝴蝶=动物+花
+🍯蜂蜜=花+动物
+❄️雪=雨+风
+⛄雪人=雪+人
+📜纸=木头+水
+📖书=纸+人
+🎵音乐=鸟+人
+💌情书=纸+爱情
+🕯️蜡烛=蜂蜜+火
+🎂蛋糕=面包+蜂蜜
+`
+  type El = { icon: string; name: string; from: string[][] }
+  const ELS: El[] = DATA.trim().split('\n').map((line) => {
+    const [head, recipe = ''] = line.split('=')
+    const [icon, name] = head.match(/^([^\u4e00-\u9fff]+)(.+)$/)!.slice(1)
+    return { icon, name, from: recipe ? recipe.split('|').map((r) => r.split('+')) : [] }
+  })
+  const byName = new Map(ELS.map((e) => [e.name, e]))
+  const key = (a: string, b: string) => [a, b].sort().join('+')
+  const recipes = new Map<string, El[]>()
+  ELS.forEach((e) => e.from.forEach(([a, b]) => recipes.set(key(a, b), [...(recipes.get(key(a, b)) || []), e])))
+  const BASE = ELS.filter((e) => !e.from.length).map((e) => e.name)
+  const STORE = 'alchemy-found'
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('.alc')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!
+    let found = [...BASE]
+    try {
+      const saved: string[] = JSON.parse(localStorage.getItem(STORE) || '[]')
+      found = [...new Set([...BASE, ...saved.filter((n) => byName.has(n))])]
+    } catch {}
+    let first = ''
+
+    const label = (n: string) => (n ? `${byName.get(n)!.icon} ${n}` : '？')
+    const bench = (a = '', b = '', c = '') => [a, b, c].forEach((n, i) => (q(`[data-slot="${i}"]`).textContent = label(n)))
+    const draw = (fresh: string[] = []) => {
+      q('[data-count]').textContent = `已发现 ${found.length} / ${ELS.length}`
+      q('[data-list]').replaceChildren(
+        ...found.map((n) => {
+          const b = document.createElement('button')
+          b.type = 'button'
+          b.dataset.name = n
+          b.className = fresh.includes(n) ? 'fresh' : ''
+          b.setAttribute('aria-pressed', String(n === first))
+          b.textContent = label(n)
+          return b
+        }),
+      )
+    }
+    const save = () => {
+      try {
+        localStorage.setItem(STORE, JSON.stringify(found))
+      } catch {}
+    }
+    const pick = (name: string) => {
+      q('[data-msg]').textContent = ''
+      if (!first) {
+        first = name
+        bench(first)
+        return draw()
+      }
+      const out = recipes.get(key(first, name)) || []
+      const fresh = out.map((e) => e.name).filter((n) => !found.includes(n))
+      found.push(...fresh)
+      bench(first, name, fresh[0] || out[0]?.name || '')
+      q('[data-msg]').textContent = fresh.length ? `发现新事物：${fresh.map(label).join('、')}` : out.length ? '这个已经发现过了' : '什么也没发生，换一个试试'
+      first = ''
+      save()
+      draw(fresh)
+    }
+    q('[data-list]').addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button')
+      if (b) pick(b.dataset.name!)
+    })
+    q('[data-hint]').addEventListener('click', () => {
+      for (const e of ELS) {
+        if (found.includes(e.name)) continue
+        const r = e.from.find((r) => r.every((n) => found.includes(n)))
+        if (r) return void (q('[data-msg]').textContent = `试试：${label(r[0])} + ${label(r[1])}`)
+      }
+      q('[data-msg]').textContent = '全部发现完了！'
+    })
+    q('[data-reset]').addEventListener('click', () => {
+      if (!confirm('清空已发现的事物，从头开始？')) return
+      found = [...BASE]
+      first = ''
+      save()
+      bench()
+      q('[data-msg]').textContent = ''
+      draw()
+    })
+    draw()
+  }
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>
+
+<style is:global>
+  .alc-bench { display: flex; align-items: center; justify-content: center; gap: 0.4rem; color: hsl(var(--muted-foreground)); }
+  .alc-bench span { flex: 1; max-width: 8rem; min-width: 0; padding: 0.9rem 0.2rem; border: 1px dashed hsl(var(--border)); border-radius: 0.75rem; text-align: center; font-size: 0.875rem; color: hsl(var(--foreground)); }
+  .alc-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .alc-list button { cursor: pointer; padding: 0.45rem 0.7rem; border: 1px solid hsl(var(--border)); border-radius: 0.6rem; font-size: 0.875rem; color: hsl(var(--foreground)); }
+  .alc-list button[aria-pressed='true'], .alc-list button.fresh { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
+</style>
