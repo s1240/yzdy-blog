@@ -7,7 +7,7 @@ const games = [
   ['海岛建造', '/games/mykonos/'],
   ['塔罗牌', '/games/divination/tarot/'],
   ['合成鲜花', '/games/flowers/'],
-  ['MOMO 捏捏', 'https://estherliu-lab.github.io/momo-soft-play/'],
+  ['捏捏球', '/games/soft/'],
 ]
 
 // 代表画面做图标、名字在右边，点按时变金色
@@ -15,7 +15,7 @@ const games = [
 
   <div class="home-games grid grid-cols-3 gap-x-1 gap-y-2 sm:gap-3 landscape:grid-cols-6 landscape:gap-x-1">
     {games.map(([name, url]) => (
-      <a href={url} {...(url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <a href={url}>
         <span class="art">
           {url.includes('2048') && (
             // 2048 里的“祈福”方块：华岩寺的塔
@@ -60,8 +60,8 @@ const games = [
           )}
           {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
           {url.includes('divination') && <img class="tarot" src="/games/divination/tarot/cards/00.webp" alt="" loading="lazy" />}
-          {url.includes('momo-soft-play') && (
-            // 软乎乎的 MOMO 小软球
+          {url.includes('/soft') && (
+            // 原创软软捏捏球
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <rect width="48" height="48" fill="#f0e6d8" />
               <ellipse cx="24" cy="26" rx="14" ry="13" fill="#f5d0c0" />

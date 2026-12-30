@@ -1,0 +1,294 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+---
+
+<GamePage title="捏捏球">
+  <div class="soft-wrap">
+    <p class="soft-tip">按住捏一捏 · 拖着晃一晃 · 松手就弹回来</p>
+    <canvas id="soft-canvas" width="480" height="480" aria-label="捏捏球"></canvas>
+    <p class="soft-hint" id="soft-hint">今天也要软软的</p>
+  </div>
+</GamePage>
+
+<style>
+  .soft-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 1rem 2rem;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  .soft-tip {
+    font-size: 0.8rem;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  #soft-canvas {
+    width: min(88vw, 420px);
+    height: min(88vw, 420px);
+    border-radius: 1.25rem;
+    background: radial-gradient(ellipse at 50% 35%, #fdf8f2 0%, #f3ebe1 55%, #e8dfd4 100%);
+    box-shadow: 0 12px 40px rgba(120, 90, 60, 0.12);
+    cursor: grab;
+  }
+  #soft-canvas:active {
+    cursor: grabbing;
+  }
+  .soft-hint {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
+    opacity: 0.75;
+    min-height: 1.25em;
+    transition: opacity 0.3s;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('soft-canvas') as HTMLCanvasElement
+  const ctx = canvas.getContext('2d')!
+  const hint = document.getElementById('soft-hint')!
+
+  const W = canvas.width
+  const H = canvas.height
+  const CX = W / 2
+  const CY = H / 2 + 10
+  const BASE_R = 92
+  const N = 28
+
+  // soft body points around a circle
+  type Pt = { x: number; y: number; ox: number; oy: number; vx: number; vy: number }
+  const pts: Pt[] = []
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2 - Math.PI / 2
+    const x = CX + Math.cos(a) * BASE_R
+    const y = CY + Math.sin(a) * BASE_R
+    pts.push({ x, y, ox: x, oy: y, vx: 0, vy: 0 })
+  }
+
+  let pressing = false
+  let px = CX
+  let py = CY
+  let faceScale = 1
+  let blink = 0
+  let nextBlink = 120
+  let frame = 0
+  let wobble = 0
+
+  const phrases = [
+    '今天也要软软的',
+    '捏轻一点嘛…',
+    '咕啾～',
+    '好舒服…',
+    '再捏一下？',
+    '软乎乎的',
+    '慢慢来～',
+  ]
+
+  function pointerPos(e: PointerEvent) {
+    const r = canvas.getBoundingClientRect()
+    return {
+      x: ((e.clientX - r.left) / r.width) * W,
+      y: ((e.clientY - r.top) / r.height) * H,
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault()
+    canvas.setPointerCapture(e.pointerId)
+    pressing = true
+    const p = pointerPos(e)
+    px = p.x
+    py = p.y
+    hint.textContent = phrases[Math.floor(Math.random() * phrases.length)]
+  })
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pressing) return
+    const p = pointerPos(e)
+    px = p.x
+    py = p.y
+  })
+  const end = () => {
+    pressing = false
+  }
+  canvas.addEventListener('pointerup', end)
+  canvas.addEventListener('pointercancel', end)
+
+  function step() {
+    frame++
+    nextBlink--
+    if (nextBlink <= 0) {
+      blink = 8
+      nextBlink = 90 + Math.floor(Math.random() * 100)
+    }
+    if (blink > 0) blink--
+
+    // target radius deformation toward pointer
+    for (let i = 0; i < N; i++) {
+      const p = pts[i]
+      let tx = p.ox
+      let ty = p.oy
+
+      if (pressing) {
+        const dx = p.ox - px
+        const dy = p.oy - py
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1
+        // pull surface toward finger when near, push when inside
+        const influence = Math.max(0, 1 - dist / (BASE_R * 1.8))
+        const pull = influence * influence * 48
+        // deform toward pointer along radial direction a bit softer
+        const toFingerX = px - CX
+        const toFingerY = py - CY
+        const fingerDist = Math.sqrt(toFingerX * toFingerX + toFingerY * toFingerY)
+        const squeeze = Math.min(1, Math.max(0, 1 - fingerDist / (BASE_R * 1.1)))
+
+        // squash along press direction
+        const ang = Math.atan2(p.oy - CY, p.ox - CX)
+        const pressAng = Math.atan2(py - CY, px - CX)
+        let da = ang - pressAng
+        while (da > Math.PI) da -= Math.PI * 2
+        while (da < -Math.PI) da += Math.PI * 2
+        const align = Math.cos(da)
+        const squash = 1 - squeeze * 0.42 * Math.max(0, align)
+        const stretch = 1 + squeeze * 0.28 * (1 - Math.abs(align))
+
+        tx = CX + Math.cos(ang) * BASE_R * squash * (align > 0.2 ? 0.92 : stretch)
+        ty = CY + Math.sin(ang) * BASE_R * squash * (align > 0.2 ? 0.92 : stretch)
+
+        // extra local sink near finger
+        tx += ((px - p.ox) / dist) * pull * 0.35
+        ty += ((py - p.oy) / dist) * pull * 0.35
+      }
+
+      // spring back to target
+      const k = 0.18
+      const damp = 0.78
+      p.vx += (tx - p.x) * k
+      p.vy += (ty - p.y) * k
+      p.vx *= damp
+      p.vy *= damp
+      p.x += p.vx
+      p.y += p.vy
+    }
+
+    // smooth neighbors a little for softer silhouette
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < N; i++) {
+        const a = pts[(i - 1 + N) % N]
+        const b = pts[i]
+        const c = pts[(i + 1) % N]
+        b.x = b.x * 0.7 + (a.x + c.x) * 0.15
+        b.y = b.y * 0.7 + (a.y + c.y) * 0.15
+      }
+    }
+
+    // face follows mild average deformation
+    let avgR = 0
+    for (const p of pts) {
+      avgR += Math.sqrt((p.x - CX) ** 2 + (p.y - CY) ** 2)
+    }
+    avgR /= N
+    faceScale = 0.85 + (avgR / BASE_R) * 0.15
+    wobble = pressing ? Math.sin(frame * 0.25) * 2.5 : wobble * 0.9
+
+    draw()
+    requestAnimationFrame(step)
+  }
+
+  function drawBlobPath() {
+    ctx.beginPath()
+    for (let i = 0; i < N; i++) {
+      const p0 = pts[i]
+      const p1 = pts[(i + 1) % N]
+      const mx = (p0.x + p1.x) / 2
+      const my = (p0.y + p1.y) / 2
+      if (i === 0) ctx.moveTo(mx, my)
+      else ctx.quadraticCurveTo(p0.x, p0.y, mx, my)
+    }
+    ctx.closePath()
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H)
+
+    // soft ground shadow
+    ctx.save()
+    ctx.fillStyle = 'rgba(140, 110, 80, 0.12)'
+    ctx.beginPath()
+    ctx.ellipse(CX, CY + BASE_R + 28, BASE_R * 0.85, 14, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+
+    // body fill
+    drawBlobPath()
+    const grad = ctx.createRadialGradient(CX - 20, CY - 28, 10, CX, CY, BASE_R * 1.15)
+    grad.addColorStop(0, '#fff6ee')
+    grad.addColorStop(0.45, '#f5d5c4')
+    grad.addColorStop(1, '#e8b8a6')
+    ctx.fillStyle = grad
+    ctx.fill()
+
+    // subtle rim
+    ctx.strokeStyle = 'rgba(200, 150, 130, 0.35)'
+    ctx.lineWidth = 2
+    ctx.stroke()
+
+    // highlight
+    ctx.save()
+    ctx.beginPath()
+    ctx.ellipse(CX - 28, CY - 32, 22, 14, -0.4, 0, Math.PI * 2)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)'
+    ctx.fill()
+    ctx.restore()
+
+    // face
+    const fs = faceScale
+    const fx = CX + wobble
+    const fy = CY - 4
+
+    // eyes
+    const eyeY = fy - 6 * fs
+    const eyeOpen = blink > 0 ? 0.15 : 1
+    ctx.fillStyle = '#4a3428'
+    ctx.beginPath()
+    ctx.ellipse(fx - 18 * fs, eyeY, 4.2 * fs, 5.2 * fs * eyeOpen, 0, 0, Math.PI * 2)
+    ctx.ellipse(fx + 18 * fs, eyeY, 4.2 * fs, 5.2 * fs * eyeOpen, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // eye shine
+    if (eyeOpen > 0.5) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'
+      ctx.beginPath()
+      ctx.arc(fx - 16.5 * fs, eyeY - 1.8 * fs, 1.4 * fs, 0, Math.PI * 2)
+      ctx.arc(fx + 19.5 * fs, eyeY - 1.8 * fs, 1.4 * fs, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // blush
+    ctx.fillStyle = 'rgba(232, 140, 130, 0.35)'
+    ctx.beginPath()
+    ctx.ellipse(fx - 28 * fs, fy + 10 * fs, 9 * fs, 5 * fs, 0, 0, Math.PI * 2)
+    ctx.ellipse(fx + 28 * fs, fy + 10 * fs, 9 * fs, 5 * fs, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // mouth
+    ctx.strokeStyle = '#c48b7a'
+    ctx.lineWidth = 2.2 * fs
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    if (pressing) {
+      // tiny surprised oval
+      ctx.ellipse(fx, fy + 16 * fs, 4 * fs, 3.2 * fs, 0, 0, Math.PI * 2)
+      ctx.stroke()
+    } else {
+      ctx.moveTo(fx - 7 * fs, fy + 14 * fs)
+      ctx.quadraticCurveTo(fx, fy + 20 * fs, fx + 7 * fs, fy + 14 * fs)
+      ctx.stroke()
+    }
+  }
+
+  step()
+</script>
