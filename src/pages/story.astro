@@ -22,7 +22,7 @@ const chapters = [
     sub: '第二话 · 一顿云南菜与一场电影',
     fx: '✦',
     panels: [
-      ['一起吃云南菜', '窗外灯火渐起，一锅汽锅鸡冒着热气，雨夜也暖了。', 'a:尝尝这个汽锅鸡，汤可鲜了', 'b:小洋芋好香！我还要一个'],
+      ['云南菜', '窗外灯火渐起，满桌山野菌菇香气扑鼻。', 'a:快尝尝这盘蘑菇炒肉', 'b:云南菜太香啦！干杯～'],
       ['电影院', '大银幕光影闪烁，偷偷牵紧的手很温暖。', 'b:有点紧张…牵着我嘛', 'a:别怕，我一直都在'],
       ['江边散步', '江风拂过桥影，脚步忍不住放得很慢。', 'a:吹着江风真的好舒服', 'b:慢慢走，不想太快回家'],
     ],
@@ -66,7 +66,7 @@ let n = 0
             return (
               <figure class="cm-panel">
                 <button type="button" class="cm-pic" aria-label={`放大第 ${n} 格：${place}`}>
-                  <img src={`/comic/${id}.webp`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
+                  <img src={`/comic/${id}.webp${id === '04' ? '?v=3' : ''}`} width="1440" height="612" alt={`${place}：${lines.map((l) => l.slice(2)).join(' ')}`} loading="lazy" />
                 </button>
                 <div class="cm-talk" aria-hidden="true">
                   {lines.map((l, i) => (
