@@ -20,6 +20,45 @@ const ogImage = new URL(image || SITE.ogImage, Astro.url)
 
 <script is:inline src="/js/theme.js"></script>
 
+<!-- 样式文件没加载成功时自动刷新一次（网络不稳，或缓存的旧页面找不到旧样式） -->
+<script is:inline>
+  ;(function () {
+    if (window.__cssGuard) return
+    window.__cssGuard = true
+    function mine(el) {
+      return el && el.tagName === 'LINK' && el.rel === 'stylesheet' && el.href.indexOf(location.origin + '/') === 0
+    }
+    // 只在样式文件本身没拿到时算失败；它内部引用的外部样式失败也会报错，但页面是正常的
+    function broken(el) {
+      try {
+        return !el.sheet || el.sheet.cssRules.length === 0
+      } catch (e) {
+        return true
+      }
+    }
+    function retry() {
+      try {
+        var key = 'css-retry:' + location.pathname
+        // 一分钟内只刷新一次，避免一直失败时反复刷新
+        if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 60000) return
+        sessionStorage.setItem(key, String(Date.now()))
+      } catch (e) {
+        return
+      }
+      setTimeout(function () {
+        location.reload()
+      }, 800)
+    }
+    document.addEventListener(
+      'error',
+      function (e) {
+        if (mine(e.target) && broken(e.target)) retry()
+      },
+      true,
+    )
+  })()
+</script>
+
 <script is:inline define:vars={{ themeAnimation: SITE.themeAnimation }}>
   window.__themeAnimation = themeAnimation
 </script>
