@@ -1,0 +1,154 @@
+---
+interface Props {
+  title: string
+  description: string
+  src: string
+  hintDesktop?: string
+  hintMobile?: string
+  bg?: string
+  credit?: string
+  heightClass?: string
+}
+
+const {
+  title,
+  description,
+  src,
+  hintDesktop = '点击交互',
+  hintMobile = '点按交互',
+  bg = 'bg-background',
+  credit,
+  heightClass = 'h-[68dvh] min-h-[480px] max-h-[760px]',
+} = Astro.props
+---
+
+<section class="iframe-game px-6 sm:px-8 pt-4">
+  <h1 class="text-2xl text-foreground">{title}</h1>
+  <p class="mt-1 text-sm text-muted-foreground">{description}</p>
+
+  <div class="ig-wrap mt-4" data-ig-root>
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-muted-foreground">
+      <span class="hidden sm:inline">{hintDesktop}</span>
+      <span class="sm:hidden">{hintMobile}</span>
+      <button
+        type="button"
+        data-ig-fullscreen
+        class="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs sm:text-sm text-foreground cursor-pointer hover:border-primary/50 hover:text-primary transition-colors"
+      >
+        <span class="ig-icon-enter icon-[mdi--fullscreen] size-4"></span>
+        <span class="ig-icon-exit icon-[mdi--fullscreen-exit] size-4"></span>
+        <span data-ig-fs-label>全屏体验</span>
+      </button>
+    </div>
+
+    <div class:list={['ig-stage mt-2 rounded-xl border border-border overflow-hidden', bg]} data-ig-stage>
+      <button
+        type="button"
+        data-ig-exit-overlay
+        class="ig-exit-btn hidden items-center gap-1 rounded-lg border border-border bg-background/90 px-3 py-1.5 text-sm text-foreground shadow backdrop-blur cursor-pointer"
+      >
+        <span class="icon-[mdi--fullscreen-exit] size-4"></span>
+        <span>退出全屏</span>
+      </button>
+      <iframe
+        src={src}
+        title={title}
+        allow="fullscreen; autoplay"
+        class:list={['block w-full border-0', heightClass]}
+      ></iframe>
+    </div>
+
+    {credit && <p class="mt-2.5 text-center text-xs text-muted-foreground">{credit}</p>}
+  </div>
+</section>
+
+<script>
+  function initIframeGames() {
+    document.querySelectorAll<HTMLElement>('[data-ig-root]').forEach((root) => {
+      if (root.dataset.ready) return
+      root.dataset.ready = '1'
+      const stage = root.querySelector<HTMLElement>('[data-ig-stage]')
+      const fsBtn = root.querySelector<HTMLButtonElement>('[data-ig-fullscreen]')
+      const fsLabel = root.querySelector<HTMLElement>('[data-ig-fs-label]')
+      const exitBtn = root.querySelector<HTMLButtonElement>('[data-ig-exit-overlay]')
+      if (!stage || !fsBtn || !fsLabel || !exitBtn) return
+
+      const setPseudoFs = (active: boolean) => {
+        stage.classList.toggle('is-fullscreen', active)
+        fsBtn.classList.toggle('is-active', active)
+        document.documentElement.classList.toggle('overflow-hidden', active)
+        fsLabel.textContent = active ? '退出全屏' : '全屏体验'
+      }
+
+      const toggleFullscreen = async () => {
+        const isNative = document.fullscreenElement === stage
+        const isPseudo = stage.classList.contains('is-fullscreen')
+        if (isNative) {
+          await document.exitFullscreen().catch(() => {})
+          return
+        }
+        if (isPseudo) {
+          setPseudoFs(false)
+          return
+        }
+        if (stage.requestFullscreen) {
+          try {
+            await stage.requestFullscreen()
+            return
+          } catch {
+            // 回退到页面内全屏层
+          }
+        }
+        setPseudoFs(true)
+      }
+
+      fsBtn.addEventListener('click', toggleFullscreen)
+      exitBtn.addEventListener('click', toggleFullscreen)
+      document.addEventListener('fullscreenchange', () => {
+        const active = document.fullscreenElement === stage
+        stage.classList.toggle('is-fullscreen', active)
+        fsBtn.classList.toggle('is-active', active)
+        fsLabel.textContent = active ? '退出全屏' : '全屏体验'
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stage.classList.contains('is-fullscreen') && !document.fullscreenElement) {
+          setPseudoFs(false)
+        }
+      })
+    })
+  }
+
+  document.addEventListener('astro:page-load', initIframeGames)
+  initIframeGames()
+</script>
+
+<style is:global>
+  .iframe-game .ig-icon-exit,
+  .iframe-game [data-ig-fullscreen].is-active .ig-icon-enter {
+    display: none;
+  }
+  .iframe-game [data-ig-fullscreen].is-active .ig-icon-exit {
+    display: inline-block;
+  }
+  .iframe-game .ig-stage.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    height: 100dvh;
+    width: 100vw;
+  }
+  .iframe-game .ig-stage.is-fullscreen iframe {
+    height: 100%;
+    max-height: none;
+  }
+  .iframe-game .ig-stage.is-fullscreen .ig-exit-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    display: inline-flex;
+  }
+</style>

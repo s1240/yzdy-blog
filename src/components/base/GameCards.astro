@@ -9,6 +9,11 @@ const games = [
   ['合成鲜花', '/games/flowers/'],
   ['Hextris', '/games/hextris/'],
   ['电子宠物', '/games/tamagotchi/'],
+  ['指尖流体', '/games/fluid/'],
+  ['人生重开', '/games/remake/'],
+  ['俄罗斯方块', '/games/tetris/'],
+  ['电子木鱼', '/games/muyu/'],
+  ['汉兜', '/games/handle/'],
 ]
 
 // 代表画面做图标、名字在右边，点按时变金色
@@ -78,6 +83,66 @@ const games = [
               <circle cx="30" cy="24" r="2" fill="#5b4034" />
               <path d="M20 30q4 3 8 0" fill="none" stroke="#5b4034" stroke-width="1.6" stroke-linecap="round" />
               <ellipse cx="14" cy="18" rx="3" ry="2" fill="#fff" fill-opacity=".5" />
+            </svg>
+          )}
+          {url.includes('fluid') && (
+            // 暗夜流动的霓虹光影
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#0d1024" />
+              <path d="M6 34c8-18 14 4 22-12s12 2 14-8" fill="none" stroke="#45d9e8" stroke-width="5" stroke-linecap="round" stroke-opacity=".85" />
+              <path d="M8 22c10 12 16-14 26 2s6 10 8 4" fill="none" stroke="#e86bc8" stroke-width="4.5" stroke-linecap="round" stroke-opacity=".8" />
+              <path d="M12 40c10-6 14-12 26-24" fill="none" stroke="#f2c96b" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".85" />
+            </svg>
+          )}
+          {url.includes('remake') && (
+            // 金色重开箭头
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#23242b" />
+              <path d="M33 17a12 12 0 1 0 2 11" fill="none" stroke="#e6c373" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M34 10v8h-8" fill="none" stroke="#e6c373" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="24" r="3" fill="#fff4d6" />
+            </svg>
+          )}
+          {url.includes('tetris') && (
+            // 复古黄底像素方块
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#efcc19" />
+              <g fill="#2b2a26" stroke="#efcc19" stroke-width="1.5">
+                <rect x="14" y="13" width="10" height="10" rx="1.5" />
+                <rect x="24" y="13" width="10" height="10" rx="1.5" />
+                <rect x="24" y="23" width="10" height="10" rx="1.5" />
+                <rect x="14" y="23" width="10" height="10" rx="1.5" fill-opacity=".22" />
+                <rect x="8" y="33" width="10" height="10" rx="1.5" />
+                <rect x="18" y="33" width="10" height="10" rx="1.5" />
+                <rect x="28" y="33" width="10" height="10" rx="1.5" />
+              </g>
+            </svg>
+          )}
+          {url.includes('muyu') && (
+            // 温暖禅意木鱼
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#5b3e30" />
+              <path d="M29 10l12 6" stroke="#e6c98a" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="27" cy="9" r="3" fill="#f6dfaa" />
+              <path d="M10 30c0-9 7-14 14-14s14 5 14 14c0 6-6 9-14 9s-14-3-14-9z" fill="#e6cfa8" />
+              <path d="M13 30h14" stroke="#5b3e30" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="29" cy="30" r="2.1" fill="#5b3e30" />
+            </svg>
+          )}
+          {url.includes('handle') && (
+            // 青琥四宫格汉字猜词
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" fill="#2c3a37" />
+              <rect x="7" y="7" width="15" height="15" rx="3" fill="#1d9a7a" />
+              <rect x="26" y="7" width="15" height="15" rx="3" fill="#d48b1c" />
+              <rect x="7" y="26" width="15" height="15" rx="3" fill="#6b7874" />
+              <rect x="26" y="26" width="15" height="15" rx="3" fill="#1d9a7a" />
+              <g stroke="#fff" stroke-width="2" stroke-linecap="round">
+                <path d="M11 14h7M14.5 11v7" />
+                <path d="M30 14h7" />
+                <path d="M11 33h7" />
+                <path d="M30 33h7M33.5 30v7" />
+              </g>
             </svg>
           )}
           {url.includes('mykonos') && <img class="island" src="/mykonos/assets/windmill.webp" alt="" loading="lazy" />}
