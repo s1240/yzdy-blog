@@ -6,9 +6,14 @@ tags:
   - "独立博客"
   - "互联网"
   - "数字生活"
+cover: "https://www.ssp.sh/blog/why-i-still-blog/featured-image_hu_e283838a96599da8.webp"
 draft: false
 recommend: false
 ---
+
+![十年公开写作与个人博客主题封面](https://www.ssp.sh/blog/why-i-still-blog/featured-image_hu_e283838a96599da8.webp)
+
+<small>图片来源：Simon Späti，原文《Ten Years of Writing in Public: Why I still Blog》。图片保留原作者标题与设计。</small>
 
 今天发布一条内容很容易：打开一个平台，写几句话，配一张图，按下发布。内容很快就能被看见，但它也被放进了平台设定好的页面、规则和信息流里。
 
@@ -46,5 +51,5 @@ recommend: false
 互联网很大，信息流也很快。拥有一个自己的地址，让值得留下的内容有处可去，这件事本身就有意义。
 
 **延伸阅读：**
-- [Why I Still Blog — and Why the Future of Blogging Is Connected](https://www.ssp.sh/blog/why-i-still-blog/)
+- [Why I Still Blog — and Why the Future of Blogging Is Connected — Simon Späti](https://www.ssp.sh/blog/why-i-still-blog/)
 - [Decoding — Articles about productivity and technology](https://decoding.io/)
