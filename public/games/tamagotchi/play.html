@@ -1,31 +1,161 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, viewport-fit=cover">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#f2d7bf">
-    <title>Tamagotchi</title>
-    <link href="style.css" rel="stylesheet">
-  </head>
-  <body>
-    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" display="none"></svg>
-    <div class="stage">
-      <div class="controls">
-        <div class="sound"></div>
-        <div class="score"></div>
-      </div>
-      <div class="canvas"></div>
-      <div class="actions">
-        <div class="game"></div>
-        <div class="editor"></div>
-      </div>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+<title>电子宠物</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(165deg,#f2d7bf 0%,#f7e6d5 40%,#e8c4a8 100%)}
+.wrap{max-width:420px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:12px 16px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.top .name{font-size:18px;font-weight:700;color:#5b4034}
+.top .xp{font-size:13px;color:#8b6b5a}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:12px}
+.bar label{font-size:11px;color:#8b6b5a;display:block;margin-bottom:2px}
+.bar .track{height:8px;background:rgba(91,64,52,.12);border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;transition:width .35s}
+.bar .fill.hunger{background:#e8a87c}
+.bar .fill.happy{background:#e07a8a}
+.bar .fill.energy{background:#7eb8da}
+.bar .fill.clean{background:#8bc4a0}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:200px}
+.pet{width:160px;height:160px;position:relative;cursor:pointer;transition:transform .2s}
+.pet:active{transform:scale(.95)}
+.pet .body{width:120px;height:110px;background:#e8b4a0;border-radius:50% 50% 45% 45%;position:absolute;left:20px;top:35px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)}
+.pet .ear{width:36px;height:42px;background:#e8b4a0;border-radius:50% 50% 40% 40%;position:absolute;top:18px}
+.pet .ear.l{left:22px;transform:rotate(-18deg)}
+.pet .ear.r{right:22px;transform:rotate(18deg)}
+.pet .ear:after{content:'';position:absolute;left:8px;top:10px;width:18px;height:22px;background:#f5c6b8;border-radius:50%}
+.pet .eye{width:12px;height:14px;background:#5b4034;border-radius:50%;position:absolute;top:72px}
+.pet .eye.l{left:52px}
+.pet .eye.r{right:52px}
+.pet .eye:after{content:'';position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;left:2px;top:2px}
+.pet .blush{width:14px;height:8px;background:rgba(224,122,138,.45);border-radius:50%;position:absolute;top:88px}
+.pet .blush.l{left:38px}
+.pet .blush.r{right:38px}
+.pet .nose{width:10px;height:7px;background:#c4786a;border-radius:50%;position:absolute;left:75px;top:90px}
+.pet .mouth{position:absolute;left:68px;top:100px;width:24px;height:10px;border-bottom:2.5px solid #5b4034;border-radius:0 0 50% 50%}
+.pet.sleep .eye{height:3px;top:78px}
+.pet.sleep .eye:after{display:none}
+.pet.sleep .mouth{border:0;width:16px;height:16px;left:72px;top:98px;border-radius:50%;background:rgba(91,64,52,.15)}
+.pet.sad .mouth{border-bottom:0;border-top:2.5px solid #5b4034;border-radius:50% 50% 0 0;top:104px}
+.bubble{position:absolute;top:20px;right:10%;background:#fff;padding:6px 12px;border-radius:12px;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.08);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.bubble.show{opacity:1;transform:translateY(0)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:8px}
+.actions button{border:0;background:rgba(255,255,255,.7);border-radius:16px;padding:14px 8px;font-size:13px;color:#5b4034;cursor:pointer;box-shadow:0 2px 8px rgba(91,64,52,.08);display:flex;flex-direction:column;align-items:center;gap:4px}
+.actions button:active{transform:scale(.94);background:#fff}
+.actions button span{font-size:22px}
+.msg{text-align:center;font-size:13px;color:#8b6b5a;min-height:20px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="name" id="name">小团子</div>
+    <div class="xp" id="xp">成长 0</div>
+  </div>
+  <div class="bars">
+    <div class="bar"><label>饱食</label><div class="track"><div class="fill hunger" id="hunger"></div></div></div>
+    <div class="bar"><label>开心</label><div class="track"><div class="fill happy" id="happy"></div></div></div>
+    <div class="bar"><label>精力</label><div class="track"><div class="fill energy" id="energy"></div></div></div>
+    <div class="bar"><label>干净</label><div class="track"><div class="fill clean" id="clean"></div></div></div>
+  </div>
+  <div class="stage">
+    <div class="bubble" id="bubble"></div>
+    <div class="pet" id="pet">
+      <div class="ear l"></div><div class="ear r"></div>
+      <div class="body"></div>
+      <div class="eye l"></div><div class="eye r"></div>
+      <div class="blush l"></div><div class="blush r"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
     </div>
-    <div class="debug hide"></div>
-    <audio id="buttonSound" src="button.mp3"></audio>
-    <script src="svg.js"></script>
-    <script src="script.js"></script>
-  </body>
+  </div>
+  <div class="msg" id="msg">点点它，或选下面的动作</div>
+  <div class="actions">
+    <button data-a="feed"><span>🍌</span>喂食</button>
+    <button data-a="play"><span>🎾</span>玩耍</button>
+    <button data-a="sleep"><span>💤</span>睡觉</button>
+    <button data-a="wash"><span>🛁</span>洗澡</button>
+  </div>
+</div>
+<script>
+(function(){
+const KEY='pet_v1';
+const defaultState={hunger:80,happy:80,energy:80,clean:80,xp:0,name:'小团子',last:Date.now()};
+let S=Object.assign({},defaultState);
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+(function decay(){
+  const now=Date.now();
+  const mins=Math.min(120,(now-S.last)/60000);
+  if(mins>0.5){
+    S.hunger=Math.max(0,S.hunger-mins*0.4);
+    S.happy=Math.max(0,S.happy-mins*0.25);
+    S.energy=Math.max(0,S.energy-mins*0.2);
+    S.clean=Math.max(0,S.clean-mins*0.15);
+    S.last=now; save();
+  }
+})();
+function save(){S.last=Date.now(); localStorage.setItem(KEY,JSON.stringify(S));}
+function $(id){return document.getElementById(id);}
+function setBar(id,v){$(id).style.width=Math.max(0,Math.min(100,v))+'%';}
+function mood(){
+  const avg=(S.hunger+S.happy+S.energy+S.clean)/4;
+  if(S.energy<15) return 'sleep';
+  if(avg<30) return 'sad';
+  return 'ok';
+}
+function render(){
+  setBar('hunger',S.hunger); setBar('happy',S.happy);
+  setBar('energy',S.energy); setBar('clean',S.clean);
+  $('xp').textContent='成长 '+Math.floor(S.xp);
+  $('name').textContent=S.name;
+  const pet=$('pet');
+  pet.classList.remove('sleep','sad');
+  const m=mood();
+  if(m==='sleep') pet.classList.add('sleep');
+  if(m==='sad') pet.classList.add('sad');
+}
+function say(emoji,text){
+  const b=$('bubble'); b.textContent=emoji; b.classList.add('show');
+  $('msg').textContent=text;
+  setTimeout(function(){ b.classList.remove('show'); },1200);
+}
+function act(type){
+  if(type==='feed'){
+    if(S.hunger>95){say('😋','已经吃饱啦');return;}
+    S.hunger=Math.min(100,S.hunger+28); S.clean=Math.max(0,S.clean-5);
+    S.xp+=8; say('🍌','好好吃！');
+  } else if(type==='play'){
+    if(S.energy<12){say('😫','好累，想睡觉…');return;}
+    S.happy=Math.min(100,S.happy+25); S.energy=Math.max(0,S.energy-15);
+    S.hunger=Math.max(0,S.hunger-8); S.xp+=12; say('🎾','好好玩！');
+  } else if(type==='sleep'){
+    S.energy=Math.min(100,S.energy+40); S.happy=Math.min(100,S.happy+5);
+    S.xp+=6; say('💤','呼呼…');
+  } else if(type==='wash'){
+    S.clean=Math.min(100,S.clean+35); S.happy=Math.min(100,S.happy+8);
+    S.xp+=7; say('🛁','好干净！');
+  }
+  save(); render();
+}
+document.querySelectorAll('.actions button').forEach(function(btn){
+  btn.addEventListener('click',function(){ act(btn.dataset.a); });
+});
+$('pet').addEventListener('click',function(){
+  S.happy=Math.min(100,S.happy+3); S.xp+=1; save(); render();
+  say('💕','嘿嘿～');
+});
+setInterval(function(){
+  S.hunger=Math.max(0,S.hunger-0.15);
+  S.happy=Math.max(0,S.happy-0.1);
+  S.energy=Math.max(0,S.energy-0.08);
+  S.clean=Math.max(0,S.clean-0.06);
+  save(); render();
+}, 5000);
+render();
+})();
+</script>
+</body>
 </html>
