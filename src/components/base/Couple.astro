@@ -1,8 +1,38 @@
 ---
-// Story 页副标题下的横线是舞台：两个 Q 版小人在上面走，点一下会说话
+// Story 页副标题下的横线是舞台：两个 Q 版小人在草地上散步，走累了坐长椅休息，点一下会说话
+const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1'], [93, '#ffe08a']] as const
 ---
 
 <div class="pet" data-pet data-pagefind-ignore>
+  <svg class="pet-grass" aria-hidden="true" width="100%" height="20">
+    <defs>
+      <pattern id="pet-tuft" width="46" height="20" patternUnits="userSpaceOnUse">
+        <path class="g1" d="M2 20Q4 12 1 7Q7 11 7 20ZM7 20Q9 9 13 4Q12 12 12 20ZM27 20Q27 13 23 9Q31 12 31 20ZM31 20Q33 11 38 8Q35 14 36 20Z" />
+        <path class="g2" d="M14 20Q15 14 18 11Q18 16 19 20ZM19 20Q18 13 21 8Q23 14 23 20ZM40 20Q40 14 43 10Q44 15 45 20Z" />
+        <path class="g2" d="M0 20v-2q12-3 23 0t23 0v2z" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="20" fill="url(#pet-tuft)" />
+    {flowers.map(([left, color]) => (
+      <svg x={`${left}%`} y="6" overflow="visible">
+        <path class="g2-line" d="M0 0v13" />
+        <circle r="2.8" fill={color} />
+        <circle r="1" fill="#e8a33d" />
+      </svg>
+    ))}
+  </svg>
+  <svg class="pet-bench" data-bench viewBox="0 0 104 48" aria-hidden="true">
+    <g fill="#8a5a36">
+      <rect x="11" y="8" width="4" height="40" rx="1" />
+      <rect x="89" y="8" width="4" height="40" rx="1" />
+    </g>
+    <g fill="#b98152">
+      <rect x="6" y="10" width="92" height="6" rx="3" />
+      <rect x="6" y="20" width="92" height="6" rx="3" />
+      <rect x="2" y="31" width="100" height="7" rx="3" />
+    </g>
+    <rect x="2" y="36" width="100" height="2" rx="1" fill="#8a5a36" />
+  </svg>
   <div class="pet-pair" data-pair>
     <button type="button" class="pet-one him" data-who="a" aria-label="点他说句话">
       <span class="pet-face">
@@ -17,6 +47,7 @@
           <g fill="#2a1e1a"><circle cx="18" cy="22" r="1.9" /><circle cx="30" cy="22" r="1.9" /></g>
           <path d="M20 28q4 3 8 0" fill="none" stroke="#8d4a3b" stroke-width="1.4" stroke-linecap="round" />
           <g fill="#f08f86" opacity=".5"><circle cx="14" cy="26" r="2.4" /><circle cx="34" cy="26" r="2.4" /></g>
+          <g class="knee" fill="#3c3c45"><circle cx="19" cy="52" r="4.2" /><circle cx="29" cy="52" r="4.2" /></g>
           <g class="hand"><path d="M34 40l13 7" stroke="#33343c" stroke-width="4.5" stroke-linecap="round" /><circle cx="48" cy="48" r="2.6" fill="#f4c7a1" /></g>
         </svg>
       </span>
@@ -38,6 +69,7 @@
           <g fill="none" stroke="#5a4038" stroke-width="1"><circle cx="19" cy="23" r="4.4" /><circle cx="29" cy="23" r="4.4" /><path d="M23.4 22.5h1.2" /></g>
           <path d="M21 29q3 3 6 0" fill="none" stroke="#c0504d" stroke-width="1.4" stroke-linecap="round" />
           <g fill="#f4858c" opacity=".55"><circle cx="14.5" cy="28" r="2.3" /><circle cx="33.5" cy="28" r="2.3" /></g>
+          <g class="knee" fill="#f4ead6"><circle cx="20" cy="52" r="3.9" /><circle cx="28" cy="52" r="3.9" /></g>
           <g class="hand"><path d="M15 40L3 47" stroke="#9a5630" stroke-width="4.2" stroke-linecap="round" /><circle cx="2" cy="48" r="2.4" fill="#f8d2b2" /></g>
         </svg>
       </span>
@@ -58,12 +90,18 @@
     const q = (s: string) => pet.querySelector<HTMLElement>(s)!
     const pair = q('[data-pair]')
     const say = q('[data-say]')
+    const bench = pet.querySelector<SVGElement>('[data-bench]')!
+    // 长椅中心在舞台上的位置
+    const seatX = () => Math.max(8, pet.clientWidth * 0.66 - pair.offsetWidth / 2)
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     let x = 8
     let dir = 1
     let restUntil = 0
     let last = 0
     let timer = 0
+    let walked = 0
+    let sitting = calm
+    if (calm) x = seatX()
     const talk = (who: 'a' | 'b') => {
       const list = LINES[who]
       say.textContent = list[Math.floor(Math.random() * list.length)]
@@ -72,32 +110,59 @@
       // 走到右半边时气泡向左展开
       say.classList.toggle('flip', x > pet.clientWidth / 2)
       pair.classList.add('love')
-      restUntil = performance.now() + 3200
+      restUntil = Math.max(restUntil, performance.now() + 3200)
       clearTimeout(timer)
       timer = window.setTimeout(() => {
         say.hidden = true
-        pair.classList.remove('love')
+        if (!sitting) pair.classList.remove('love')
       }, 3000)
     }
     pet.querySelectorAll<HTMLElement>('[data-who]').forEach((b) => b.addEventListener('click', () => talk(b.dataset.who as 'a' | 'b')))
+    const speak = (who: 'a' | 'b', text: string) => {
+      say.textContent = text
+      say.className = `pet-say ${who}`
+      say.classList.toggle('flip', x > pet.clientWidth / 2)
+      say.hidden = false
+      clearTimeout(timer)
+      timer = window.setTimeout(() => (say.hidden = true), 3000)
+    }
     const step = (t: number) => {
       const dt = Math.min(t - last, 100)
       last = t
-      const walking = !calm && t > restUntil
+      const max = Math.max(8, pet.clientWidth - pair.offsetWidth - 8)
+      if (sitting && !calm && t > restUntil) {
+        // 休息好了，起身继续走
+        sitting = false
+        walked = 0
+        pair.classList.remove('sit', 'love')
+      }
+      const walking = !sitting && !calm && t > restUntil
       if (walking) {
-        const max = Math.max(8, pet.clientWidth - pair.offsetWidth - 8)
+        walked += dt
+        const tired = walked > 12000
+        const goal = seatX()
+        if (tired) dir = goal > x ? 1 : -1
         x += dir * dt * 0.022
-        if (x >= max || x <= 8) {
+        if (tired && Math.abs(goal - x) < 1.5) {
+          x = goal
+          sitting = true
+          restUntil = t + 9000
+          speak(Math.random() < 0.5 ? 'a' : 'b', '走累啦，坐一会儿')
+        } else if (x >= max || x <= 8) {
           x = Math.min(max, Math.max(8, x))
           dir = -dir
           restUntil = t + 2500
-        } else if (Math.random() < dt / 14000) {
+        } else if (!tired && Math.random() < dt / 14000) {
           // 偶尔停下来牵手
           restUntil = t + 3500
           pair.classList.add('love')
-          setTimeout(() => say.hidden && pair.classList.remove('love'), 3200)
+          setTimeout(() => say.hidden && !sitting && pair.classList.remove('love'), 3200)
         }
       }
+      if (sitting) x = seatX() // 屏幕旋转后仍坐在椅子上
+      pair.classList.toggle('sit', sitting)
+      if (sitting) pair.classList.add('love')
+      bench.style.left = `${seatX() + pair.offsetWidth / 2}px`
       pair.classList.toggle('walk', walking)
       pair.style.transform = `translateX(${x}px)`
       // 离开页面后停止
@@ -111,6 +176,18 @@
 
 <style is:global>
   .pet { position: relative; z-index: 2; height: 6.5rem; }
+  .pet-grass { position: absolute; bottom: 0; left: 0; pointer-events: none; }
+  .pet-grass .g1 { fill: #8cc270; }
+  .pet-grass .g2 { fill: #66a356; }
+  .pet-grass .g2-line { stroke: #66a356; stroke-width: 1.4; }
+  .dark .pet-grass .g1 { fill: #3f6b45; }
+  .dark .pet-grass .g2 { fill: #2f5438; }
+  .dark .pet-grass .g2-line { stroke: #3f6b45; }
+  .dark .pet-grass circle { opacity: 0.8; }
+  .pet-bench { position: absolute; bottom: 0; width: 6.5rem; height: 3rem; transform: translateX(-50%); pointer-events: none; }
+  .dark .pet-bench { filter: brightness(0.8); }
+  .pet .knee { opacity: 0; }
+  .pet-pair.sit .knee { opacity: 1; }
   .pet-pair { position: absolute; bottom: 0; left: 0; display: flex; align-items: flex-end; }
   .pet button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .pet-one { display: block; width: 2.3rem; }
