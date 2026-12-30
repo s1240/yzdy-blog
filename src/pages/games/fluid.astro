@@ -1,0 +1,16 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+import IframeGame from '~/components/base/IframeGame.astro'
+---
+
+<GamePage title="指尖流体光影">
+  <IframeGame
+    title="指尖流体光影"
+    description="轻划指尖或拖动鼠标，在暗夜画布上搅动绚烂柔滑的 WebGL 流体光影。右上角可展开参数面板自由调色。"
+    src="/fluid/index.html"
+    hintDesktop="鼠标拖动搅动流体 · 空格键爆出彩浪 · P 键暂停"
+    hintMobile="指尖滑动搅动流体 · 多点触控体验更佳"
+    bg="bg-black"
+    credit="基于开源项目 PavelDoGreat/WebGL-Fluid-Simulation（MIT License）本地托管运行。"
+  />
+</GamePage>
