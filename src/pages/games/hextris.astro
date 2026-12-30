@@ -5,17 +5,14 @@ import GamePage from '~/components/base/GamePage.astro'
 <GamePage title="Hextris">
   <div class="hx-wrap">
     <iframe
-      src="/games/hextris/play.html"
+      src="/games/hextris/play.v2.html"
       title="Hextris"
       allow="autoplay"
       loading="eager"
     ></iframe>
   </div>
   <p class="mt-3 px-1 text-center text-xs text-muted-foreground">
-    六边形版俄罗斯方块。滑动或方向键操作。<br />
-    来源：
-    <a href="https://github.com/attogram/hextris-lite" class="underline hover:text-primary" target="_blank" rel="noopener">attogram/hextris-lite</a>
-    （GPL，已去掉广告与统计）
+    六边形消消乐。左右滑动或方向键旋转，点下方加速。
   </p>
 </GamePage>
 
@@ -29,7 +26,7 @@ import GamePage from '~/components/base/GamePage.astro'
     border-radius: 1rem;
     overflow: hidden;
     border: 1px solid hsl(var(--border));
-    background: #ecf0f1;
+    background: #1a1a2e;
   }
   .hx-wrap iframe {
     width: 100%;
