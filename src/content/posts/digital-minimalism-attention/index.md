@@ -5,7 +5,6 @@ pubDate: 2026-12-31T09:10
 tags:
   - "数字生活"
   - "生活方式"
-  - "思考"
 cover: "https://eltonlabs.org/l10n/en/0.-files/2.-images/ep_14_09.webp"
 draft: false
 recommend: false

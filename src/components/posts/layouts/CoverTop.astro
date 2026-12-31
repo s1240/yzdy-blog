@@ -97,7 +97,7 @@ const recommendText = POSTS_CONFIG.recommendText
 
         <div class="flex gap-2 sm:gap-2.5 lg:gap-3 flex-wrap pt-4">
           {frontmatter.recommend && <Badge type="recommend" content={recommendText} />}
-          {frontmatter.tags?.map((tag: string) => <Badge type="tag" content={tag} size="sm" />)}
+          {frontmatter.tags?.slice(0, 2).map((tag: string) => <Badge type="tag" content={tag} size="sm" />)}
         </div>
 
         <div class="border-b border-border/60 mt-6 sm:mt-8 mb-6 sm:mb-8"></div>

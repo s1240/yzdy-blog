@@ -4,6 +4,7 @@ description: AI 一个晚上就能做出 3D 世界，但 App Store 新 App 翻�
 pubDate: 2026-12-28T16:40
 tags:
   - AI
+  - 思考
 cover: ../../../assets/uploads/f91ef6d63562f0c6716ced96.jpeg
 pinned: false
 recommend: false

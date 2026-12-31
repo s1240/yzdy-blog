@@ -73,7 +73,7 @@ const recommendText = POSTS_CONFIG.recommendText
 
     <div class="flex flex-wrap items-center gap-2 mb-3">
       {post.data.recommend && <Badge type="recommend" content={recommendText} />}
-      {post.data.tags?.map((tag) => <Badge type="tag" content={tag} />)}
+      {post.data.tags?.slice(0, 2).map((tag) => <Badge type="tag" content={tag} />)}
     </div>
 
     <!-- <a

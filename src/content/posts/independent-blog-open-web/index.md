@@ -5,7 +5,6 @@ pubDate: 2026-12-31T09:20
 tags:
   - "独立博客"
   - "互联网"
-  - "数字生活"
 cover: "https://www.ssp.sh/blog/why-i-still-blog/featured-image_hu_e283838a96599da8.webp"
 draft: false
 recommend: false

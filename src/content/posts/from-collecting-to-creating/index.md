@@ -5,7 +5,6 @@ pubDate: 2026-12-31T09:00
 tags:
   - "数字生活"
   - "阅读"
-  - "思考"
 cover: "https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/size/w1200/2024/06/01.png"
 draft: false
 recommend: false

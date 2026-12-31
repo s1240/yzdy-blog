@@ -31,7 +31,7 @@ const finalVariant = variant === 'default' ? defaultVariant : variant
 
 // 图标配置
 const iconConfig = {
-  tag: 'icon-[heroicons--hashtag-16-solid]',
+  tag: 'icon-[ph--book]',
   recommend: 'icon-[garden--sparkle-fill-16] ',
 }
 
@@ -43,14 +43,13 @@ const iconClass = iconConfig[type]
     <a
       href={`/tags/${content}`}
       aria-label={`View posts tagged with ${content}`}
-      class={cn(
-        'inline-flex items-center font-medium  transition-colors duration-200 select-none',
-        sizeClasses[size],
-        variantClasses[finalVariant],
-        className
-      )}
+      class={cn('inline-flex items-center gap-1.5 mr-1.5 font-medium text-foreground hover:text-primary transition-colors duration-200 select-none', size === 'md' ? 'text-sm' : 'text-xs', className)}
     >
-      {showIcon && <span class={iconClass} />}
+      {showIcon && (
+        <span class="tag-chip">
+          <span class={iconClass} />
+        </span>
+      )}
       {content}
     </a>
   ) : (
@@ -68,3 +67,8 @@ const iconClass = iconConfig[type]
     </span>
   )
 }
+
+<style>
+  /* 标签图标：金色图标 + 一层半透明金色圆角底 */
+  .tag-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; border-radius: 0.4rem; background: hsl(var(--primary) / 0.15); color: hsl(var(--primary)); font-size: 1rem; }
+</style>

@@ -33,7 +33,7 @@ const isRecommended = post.data.recommend
       post.data.tags && post.data.tags.length > 0 && (
         <div class="mt-2.5 flex flex-wrap gap-1.5">
           {post.data.recommend && <Badge type="recommend" content={recommendText} />}
-          {post.data.tags.map((tag) => (
+          {post.data.tags.slice(0, 2).map((tag) => (
             <Badge type="tag" content={tag} size="sm" />
           ))}
         </div>

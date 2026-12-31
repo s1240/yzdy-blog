@@ -5,7 +5,6 @@ pubDate: 2026-12-16T09:00
 tags:
   - "Digital"
   - "通信"
-  - "家居"
 cover: ../../../assets/uploads/cover-openwrt-ddns.jpg
 draft: false
 recommend: false
