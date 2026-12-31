@@ -13,13 +13,8 @@ interface Props {
 
 const DAY = 24 * 60 * 60 * 1000
 
-// 滚动字幕的 7 行点阵字体
+// 点阵看板的 7 行字体
 const FONT: Record<string, string[]> = {
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  N: ['10001', '11001', '11001', '10101', '10011', '10011', '10001'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  '6': ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
   '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
   '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
@@ -36,51 +31,34 @@ function toColumns(text: string) {
   })
   return columns
 }
-const TEXT = toColumns('LINE 6 ♥ 2027')
-const FIRST = toColumns('LINE 6').length
-const SECOND = toColumns('♥ 2027').length
+const TEXT = toColumns('♥ 2027')
 const BLANK = '0000000'
 
-// 竖屏 35 列：正好放下“LINE 6”或“♥ 2027”；宽屏 75 列：整句一次放下。上下各留 1 行，共 9 行
-function Marquee() {
+// 静态点阵：竖屏 35 列，宽屏 49 列，文字居中；上下各留 1 行，共 9 行
+function Board() {
   const ref = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState(35)
-  const [offset, setOffset] = useState<number | null>(null)
-
-  const length = Math.max(TEXT.length + 8, cols + 4)
-  // 停顿位置：让每一段正好居中
-  const stop = (start: number, width: number) => (start - Math.floor((cols - width) / 2) + length) % length
-  const stops = cols >= TEXT.length ? [stop(0, TEXT.length)] : [stop(0, FIRST), stop(TEXT.length - SECOND, SECOND)]
-  const current = offset ?? stops[0]
-  const paused = stops.includes(current)
 
   useEffect(() => {
-    const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 75 : 35)
+    const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 49 : 35)
     fit()
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
   }, [])
 
-  useEffect(() => setOffset(null), [cols])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setTimeout(() => setOffset((current + 1) % length), paused ? 2200 : 80)
-    return () => window.clearTimeout(timer)
-  }, [current, length, paused])
+  const left = Math.floor((cols - TEXT.length) / 2)
 
   return (
     <div
       ref={ref}
       role="img"
-      aria-label="LINE 6 ♥ 2027"
+      aria-label="♥ 2027"
       className="grid w-full"
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2 : 1.5 }}
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2.5 : 1.5 }}
     >
       {Array.from({ length: cols * 9 }, (_, i) => {
-        const x = i % cols
+        const column = TEXT[(i % cols) - left] ?? BLANK
         const y = Math.floor(i / cols) - 1
-        const column = TEXT[(current + x) % length] ?? BLANK
         return (
           <div
             key={i}
@@ -93,7 +71,7 @@ function Marquee() {
   )
 }
 
-// Spotlight：默认滚动字幕；点一下切换到写作记录（固定日期范围，每列 7 天，有博客改动的日子点亮）
+// Spotlight：默认点阵看板；点一下切换到写作记录（固定日期范围，每列 7 天，有博客改动的日子点亮）
 export default function ActivityGrid({ activity, start, end, tooltipEnabled }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [log, setLog] = useState(false)
@@ -119,7 +97,7 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
   if (!log)
     return (
       <button type="button" onClick={() => setLog(true)} title="Tap to see the writing log" className="block w-full cursor-pointer py-2 px-2 max-md:px-0">
-        <Marquee />
+        <Board />
       </button>
     )
 
