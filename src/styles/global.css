@@ -378,18 +378,11 @@ main section.border-line > div:only-child:empty { display: none; }
   font-weight: 700;
 }
 header ~ section.border-line { display: none; }
+/* 标题颜色跟随链接（前景色 / 悬停金），与日期同亮 */
 .post-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: hsl(var(--foreground));
-  transition: color 0.15s ease;
-}
-.group:hover .post-title,
-.group:active .post-title {
-  color: hsl(var(--primary));
-}
-.has-rec .post-title {
-  color: hsl(var(--primary));
+  color: inherit;
 }
 .home-photos .polaroid {
   background: hsl(40 12% 96%);
