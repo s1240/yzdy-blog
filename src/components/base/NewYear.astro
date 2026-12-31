@@ -79,7 +79,9 @@
 
 <style>
   .ny[hidden] { display: none; }
-  .ny-card { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.125rem; padding: 0.9rem 1rem; border-radius: 0.9rem; border: 1px solid hsl(var(--primary) / 0.45); background: hsl(var(--primary) / 0.08); cursor: pointer; }
+  /* 紧贴顶部横线：抵消上方容器的 pt-9 */
+  .ny { margin-top: -2.25rem; }
+  .ny-card { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.125rem; padding: 0.5rem 0; cursor: pointer; }
   .ny-label { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); }
-  .ny-time { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: hsl(var(--primary)); }
+  .ny-time { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
 </style>
