@@ -24,45 +24,71 @@ const FONT: Record<string, string[]> = {
   '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
   '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
   '♥': ['0000000', '0110110', '1111111', '1111111', '0111110', '0011100', '0001000'],
-  ' ': ['00', '00', '00', '00', '00', '00', '00'],
+  ' ': ['0', '0', '0', '0', '0', '0', '0'],
 }
-// 把文字拆成一列一列，末尾留一段空白再循环
-const COLUMNS: string[] = []
-for (const ch of 'LINE 6 ♥ 2027') {
-  const glyph = FONT[ch]
-  for (let x = 0; x < glyph[0].length; x++) COLUMNS.push(glyph.map((row) => row[x]).join(''))
-  COLUMNS.push('0000000')
+// 把文字拆成一列一列（字与字之间空一列）
+function toColumns(text: string) {
+  const columns: string[] = []
+  Array.from(text).forEach((ch, i) => {
+    const glyph = FONT[ch]
+    if (i) columns.push('0000000')
+    for (let x = 0; x < glyph[0].length; x++) columns.push(glyph.map((row) => row[x]).join(''))
+  })
+  return columns
 }
-for (let i = 0; i < 10; i++) COLUMNS.push('0000000')
+const TEXT = toColumns('LINE 6 ♥ 2027')
+const FIRST = toColumns('LINE 6').length
+const SECOND = toColumns('♥ 2027').length
+const BLANK = '0000000'
 
+// 竖屏 35 列：正好放下“LINE 6”或“♥ 2027”；宽屏 75 列：整句一次放下。上下各留 1 行，共 9 行
 function Marquee() {
   const ref = useRef<HTMLDivElement>(null)
-  const [cols, setCols] = useState(29)
-  const [offset, setOffset] = useState(0)
+  const [cols, setCols] = useState(35)
+  const [offset, setOffset] = useState<number | null>(null)
+
+  const length = Math.max(TEXT.length + 8, cols + 4)
+  // 停顿位置：让每一段正好居中
+  const stop = (start: number, width: number) => (start - Math.floor((cols - width) / 2) + length) % length
+  const stops = cols >= TEXT.length ? [stop(0, TEXT.length)] : [stop(0, FIRST), stop(TEXT.length - SECOND, SECOND)]
+  const current = offset ?? stops[0]
+  const paused = stops.includes(current)
 
   useEffect(() => {
-    // 按容器宽度决定显示多少列（每列 12px）
-    const fit = () => ref.current && setCols(Math.max(10, Math.floor((ref.current.clientWidth + 4) / 12)))
+    const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 75 : 35)
     fit()
     window.addEventListener('resize', fit)
-    const timer = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 0
-      : window.setInterval(() => setOffset((v) => (v + 1) % COLUMNS.length), 130)
-    return () => {
-      window.removeEventListener('resize', fit)
-      window.clearInterval(timer)
-    }
+    return () => window.removeEventListener('resize', fit)
   }, [])
 
+  useEffect(() => setOffset(null), [cols])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setOffset((current + 1) % length), paused ? 2200 : 80)
+    return () => window.clearTimeout(timer)
+  }, [current, length, paused])
+
   return (
-    <div ref={ref} role="img" aria-label="LINE 6 ♥ 2027" className="flex justify-center gap-1 overflow-hidden">
-      {Array.from({ length: cols }, (_, x) => (
-        <div key={x} className="grid grid-rows-7 gap-1">
-          {Array.from(COLUMNS[(offset + x) % COLUMNS.length], (bit, y) => (
-            <div key={y} className={cn('size-2 rounded-[1px]', bit === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[#e4e4e7] dark:bg-[#3f3f46]')} />
-          ))}
-        </div>
-      ))}
+    <div
+      ref={ref}
+      role="img"
+      aria-label="LINE 6 ♥ 2027"
+      className="grid w-full"
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2 : 1.5 }}
+    >
+      {Array.from({ length: cols * 9 }, (_, i) => {
+        const x = i % cols
+        const y = Math.floor(i / cols) - 1
+        const column = TEXT[(current + x) % length] ?? BLANK
+        return (
+          <div
+            key={i}
+            style={{ aspectRatio: '1 / 1' }}
+            className={cn('rounded-[2px]', column[y] === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[#ececef] dark:bg-[#33333a]')}
+          />
+        )
+      })}
     </div>
   )
 }
