@@ -381,7 +381,7 @@ header ~ section.border-line { display: none; }
 .post-title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: hsl(var(--muted-foreground) / 0.8);
+  color: hsl(var(--foreground));
   transition: color 0.15s ease;
 }
 .group:hover .post-title,
