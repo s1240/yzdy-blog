@@ -3,10 +3,11 @@
 // 舞台地面就是下方的栏目横线；全部用 currentColor，跟随深浅主题。
 const floors = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 // manual：不自动播放，由页面上的 [data-stage-toggle] 按钮控制播放和暂停
-const { manual = false } = Astro.props
+// countdown：跨年期间改演“隔着屏幕一起倒数”
+const { manual = false, countdown = false } = Astro.props
 ---
 
-<div data-manual={manual ? '1' : undefined} class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
+<div data-manual={manual ? '1' : undefined} data-countdown={countdown ? '1' : undefined} class="story-stage mx-auto w-full max-w-[520px] text-foreground select-none">
   <svg viewBox="0 12 360 138" class="block w-full h-auto cursor-pointer" role="img"
     aria-label="动画：爱电脑网络的他和爱养花的她在小红书认识聊天，一个月后在重庆观音桥辣椒雕塑旁见面，她递给他一杯奶茶，一起去看水晶圣诞树、吃饭、坐同一排看《生化危机》，又一起徒步平顶山公园和半山崖线、到华岩寺祈福，最后走到一起">
     <g data-fade>
@@ -21,9 +22,11 @@ const { manual = false } = Astro.props
             <circle cx="318" cy="112" r="3"></circle><circle cx="318" cy="105" r="3.5"></circle><circle cx="311" cy="110" r="3.5"></circle><circle cx="325" cy="110" r="3.5"></circle>
             <path d="M334 150l-2-18h20l-2 18zM342 132q-2-22-12-28M342 132q0-26 6-36M342 132q4-16 14-20"></path>
           </g>
+          <g data-link>
           <path d="M120 70L150 48L182 56L214 44L240 70" stroke-dasharray="2 5" opacity="0.4"></path>
           <g fill="currentColor" stroke="none" opacity="0.45">
             <circle cx="120" cy="70" r="2.5"></circle><circle cx="150" cy="48" r="2.5"></circle><circle cx="182" cy="56" r="2.5"></circle><circle cx="214" cy="44" r="2.5"></circle><circle cx="240" cy="70" r="2.5"></circle>
+          </g>
           </g>
         </g>
 
@@ -182,6 +185,8 @@ const { manual = false } = Astro.props
 </div>
 
 <script>
+  import { newYear } from '~/scripts/newyear'
+
   const NS = 'http://www.w3.org/2000/svg'
   // 播放顺序（对应 data-scene 编号）：认识、见面、圣诞树、吃饭、电影、三处出游、结局
   const ORDER = [0, 1, 8, 2, 3, 4, 5, 6, 7]
@@ -382,7 +387,88 @@ const { manual = false } = Astro.props
     const her = person(people, true)
     const shown = scenes.map((g) => g.getAttribute('opacity') || '1')
 
+    // 跨年：虚线连着两个人，中间倒数；零点爱心炸成烟花
+    const countdown = stage.dataset.countdown === '1'
+    const link = svg.querySelector('[data-link]') as SVGElement
+    let boomAt = 0
+    let sawBefore = false
+    const COLORS = ['#d09d3e', '#ff6f91', '#e5484d', '#7c9cff', '#3fae78']
+    function label(text: string, y: number, size: number, o: number) {
+      const node = el(extra, 'text', {
+        x: 180, y: y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': size > 14 ? 700 : 400,
+        fill: 'currentColor', opacity: o, style: 'font-variant-numeric: tabular-nums',
+      })
+      node.textContent = text
+    }
+    // 一朵烟花：u 从 0 到 1
+    function burst(x: number, y: number, r: number, u: number, color: string, hearts: boolean) {
+      if (u <= 0 || u >= 1) return
+      const spread = 1 - Math.pow(1 - u, 3)
+      const o = 1 - ease((u - 0.55) / 0.45)
+      for (let n = 0; n < 16; n++) {
+        const a = (n / 16) * Math.PI * 2
+        const d = r * spread * (n % 2 ? 0.65 : 1)
+        const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + u * u * 12
+        if (hearts) heart(extra, px, py, 0.55, o, color)
+        else el(extra, 'circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: (2 - u).toFixed(1), fill: color, stroke: 'none', opacity: o.toFixed(2) })
+      }
+    }
+    function newYearScene(time: number, left: number, after: boolean) {
+      fade.setAttribute('opacity', '1')
+      people.setAttribute('display', 'inline')
+      scenes.forEach((g, n) => {
+        g.setAttribute('display', g.getAttribute('data-scene') === '0' ? 'inline' : 'none')
+        g.setAttribute('opacity', shown[n])
+      })
+      link.setAttribute('display', 'none')
+      while (extra.firstChild) extra.removeChild(extra.firstChild)
+      him({ x: 60, dir: 1, phone: true, front: [13, 5], back: [9, 10] })
+      her({ x: 294, dir: -1, phone: true, front: [13, 5], back: [9, 10] })
+      el(extra, 'path', {
+        d: 'M80 108Q180 72 280 108', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2, opacity: 0.45,
+        'stroke-dasharray': '2 5', 'stroke-linecap': 'round', 'stroke-dashoffset': (-(time * 8) % 7).toFixed(1),
+      })
+      if (!after) {
+        sawBefore = true
+        boomAt = 0
+        const s = Math.ceil(left / 1000)
+        const two = (n: number) => String(n).padStart(2, '0')
+        label('距离 2027 还有', 36, 10, 0.65)
+        label(two(Math.floor(s / 3600)) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60), 62, 24, 1)
+        // 最后十秒心跳变快
+        const beat = Math.pow(Math.abs(Math.sin(time * Math.PI * (s <= 10 ? 2 : 1))), 6)
+        heart(extra, 180, 90, 1.5 + beat * (s <= 10 ? 0.9 : 0.35), 1, '#ff6f91')
+        return
+      }
+      // 元旦期间才打开页面的，先让爱心跳一下再炸开
+      if (!boomAt) boomAt = time + (sawBefore ? 0 : 1.2)
+      const t = time - boomAt
+      if (t < 0) {
+        heart(extra, 180, 90, 1.5 - t * 0.3, 1, '#ff6f91')
+        return
+      }
+      label('2027', 66, 34, ease(t / 0.6))
+      if (!still) {
+        burst(180, 90, 70, t / 1.5, '#ff6f91', true)
+        // 之后不断放烟花
+        for (let n = 0; n < 3; n++) {
+          const u = (t - 1 - n * 0.55) / 1.65
+          if (u < 0) continue
+          const id = Math.floor(u) * 3 + n
+          burst(40 + ((id * 137) % 280), 30 + ((id * 53) % 42), 22 + ((id * 7) % 14), u % 1, COLORS[id % COLORS.length], false)
+        }
+      }
+      heart(extra, 180, 92, 1.2 + Math.abs(Math.sin(time * 3)) * 0.2, ease((t - 1.2) / 0.5), '#ff6f91')
+      bubble(extra, '新年快乐', 82, 68, (t - 0.8) / 0.4)
+      bubble(extra, '新年快乐', 276, 68, (t - 1.6) / 0.4)
+    }
+
     function render(time: number) {
+      if (countdown) {
+        const ny = newYear()
+        if (ny.phase !== 'off') return newYearScene(time, ny.left, ny.phase === 'after')
+        link.removeAttribute('display')
+      }
       let t = time % TOTAL
       let step = 0
       while (t >= LENGTHS[step]) t -= LENGTHS[step++]
@@ -553,7 +639,8 @@ const { manual = false } = Astro.props
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ENDING = TOTAL - 2
     const manual = stage.dataset.manual === '1'
-    let playing = !still && !manual
+    const festive = countdown && newYear().phase !== 'off'
+    let playing = festive || (!still && !manual)
     let visible = true
     let clock = 0
     let last = 0
@@ -581,6 +668,12 @@ const { manual = false } = Astro.props
       })
     }
     svg.addEventListener('click', () => {
+      // 跨年画面里点一下：再炸一次
+      if (countdown && newYear().phase !== 'off') {
+        sawBefore = true
+        boomAt = 0
+        return
+      }
       if (!playing) {
         // 手动模式下，只有点标题才开始播放
         if (!manual) { playing = true; clock = 0; start() }
