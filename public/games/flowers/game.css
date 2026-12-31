@@ -1,6 +1,7 @@
 .fg button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .fg [hidden] { display: none !important; }
-  .fg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem; }
+  /* 横屏也和竖屏一样：按钮排在标题下面，靠左 */
+.fg-head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .fg-tools { display: flex; gap: 0.35rem; }
   .fg-tools button { padding: 0.3rem 0.6rem; border: 1px solid hsl(var(--border)); border-radius: 999px; font-size: 0.8125rem; color: hsl(var(--muted-foreground)); white-space: nowrap; }
   .fg-tools button:hover, .fg-tools button[aria-pressed='true'] { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
