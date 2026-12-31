@@ -83,11 +83,18 @@
   const RANKS = [[0, '小小播种人'], [10, '见习园丁'], [20, '巧手花匠'], [32, '花艺师'], [ELS.length, '百花之主']]
 
   // ---------- 画花 ----------
+  // 这几样的表情太新，老电脑（Windows 7）显示不出来，改用自己画的图标
+  const DRAWN = {
+    泥土: '<path d="M4 38Q10 22 18 25Q24 13 32 24Q41 22 44 38Q44 42 40 42H8Q4 42 4 38Z" fill="#8a5a3b"/><circle cx="16" cy="34" r="2.4" fill="#6b4128"/><circle cx="27" cy="29" r="2" fill="#a87552"/><circle cx="33" cy="36" r="2.6" fill="#6b4128"/>',
+    池塘: '<ellipse cx="24" cy="31" rx="21" ry="11" fill="#6fb8e8"/><path d="M10 31q5-3 10 0M27 36q5-3 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="27" rx="8" ry="4" fill="#4fae5c"/><path d="M30 27L39 24V30Z" fill="#6fb8e8"/>',
+    花篮: '<path d="M12 24Q12 6 24 6Q36 6 36 24" stroke="#a8743f" stroke-width="3" fill="none"/><circle cx="14" cy="21" r="6" fill="#f4628c"/><circle cx="24" cy="18" r="7" fill="#ffc93c"/><circle cx="34" cy="21" r="6" fill="#9a7ce0"/><path d="M5 24H43L37 43H11Z" fill="#c8924f"/><path d="M8 31H40M10 37H38M18 24L20 43M30 24L28 43" stroke="#8d5f2d" stroke-width="1.6"/>',
+  }
   const ring = (n, shape, off = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${off + (360 / n) * i} 24 24)">${shape}</g>`).join('')
   const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
   const line = 'stroke="#000" stroke-opacity=".18" stroke-width=".8"'
   const stem = '<path d="M24 28V46" stroke="#4d9a5a" stroke-width="3" fill="none"/><path d="M24 41q-9 0-11-7 9-1 11 7" fill="#4d9a5a"/>'
   function art(name) {
+    if (DRAWN[name]) return `<svg viewBox="0 0 48 48" aria-hidden="true">${DRAWN[name]}</svg>`
     const look = LOOK[name]
     if (!look) return `<span class="fg-emoji">${byName.get(name).icon}</span>`
     const [type, c, m = '#ffd36b'] = look
@@ -250,7 +257,8 @@
         pot.classList.add('pop')
         play(isNew ? [523, 659, 784, 1046] : [440, 554])
         if (LOOK[hit.name]) burst(['#ff8fb1', '#ffd36b', '#a5d98a', '#7fa6f5'], isNew ? 12 : 6)
-        msg(isNew ? `发现了 ${hit.icon}${hit.name}！` : `又合成了 ${hit.icon}${hit.name}`)
+        const icon = LOOK[hit.name] || DRAWN[hit.name] ? '' : hit.icon
+        msg(isNew ? `发现了 ${icon}${hit.name}！` : `又合成了 ${icon}${hit.name}`)
         slots = ['', '']
         drawSlots()
         draw(isNew ? [hit.name] : [])
