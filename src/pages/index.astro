@@ -1,4 +1,5 @@
 ---
+import NewYear from '~/components/base/NewYear.astro'
 import Banner from '~/components/base/Banner.astro'
 import StoryStage from '~/components/base/StoryStage.astro'
 import PhotoHighlights from '~/components/base/PhotoHighlights.astro'
@@ -29,6 +30,7 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
   <div class="relative z-[1]">
     <!-- 上下布局：横幅在上，小剧场在下，地面就是下面的栏目横线 -->
     <div class="relative pt-9 flex flex-col gap-4">
+      <NewYear />
       <div class="px-6 sm:px-8">
         <Banner />
         <h1 class="sr-only">INA.隐雅博客</h1>

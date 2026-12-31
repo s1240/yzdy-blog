@@ -92,6 +92,8 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
 </div>
 
 <script>
+  import { newYear } from '~/scripts/newyear'
+
   const LINES = {
     a: ['以后的冬天都一起看吧', '快尝尝蘑菇炒肉', '别怕，我一直都在', '余生还长，我们慢慢看', '你好呀～比照片里更爱笑', '都会实现的', '今天也想你了', '累了就靠一会儿', '晚上吃什么？听你的'],
     b: ['你看我养的百合开花啦！', '给你带了热奶茶哦', '云南菜太香啦！', '牵着我嘛', '慢慢走，不想太快回家', '愿我们岁岁常相见', '快看那两只天鹅！', '你是不是偷偷在看我', '再走一会儿好不好', '我抹一下唇膏'],
@@ -116,6 +118,35 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
     let watered = false
     let longWalk = false // 走到右头又折回左头，才算走了很远
     let sitting = calm
+    // 跨年夜零点之后：走到长椅坐下，一起看烟花
+    let party = false
+    let partySaid = 0
+    let nextCheck = 0
+    let nextBurst = 0
+    const firework = () => {
+      const colors = ['#e8bd62', '#ff6f91', '#e5484d', '#7c9cff', '#57c98a']
+      const color = colors[Math.floor(Math.random() * colors.length)]
+      const cx = Math.random() * (pet.clientWidth - 80) + 40
+      const cy = Math.random() * 40 - 20
+      const r = 24 + Math.random() * 20
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('i')
+        dot.className = 'pet-spark'
+        dot.style.cssText = `left:${cx}px;top:${cy}px;background:${color};box-shadow:0 0 6px ${color}`
+        pet.appendChild(dot)
+        const angle = (i / 18) * Math.PI * 2
+        const dx = Math.cos(angle) * r
+        const dy = Math.sin(angle) * r
+        dot.animate(
+          [
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            { transform: `translate(${dx}px,${dy}px) scale(1)`, opacity: 1, offset: 0.6 },
+            { transform: `translate(${dx * 1.15}px,${dy * 1.15 + 14}px) scale(0.4)`, opacity: 0 },
+          ],
+          { duration: 1300, easing: 'ease-out' },
+        ).onfinish = () => dot.remove()
+      }
+    }
     if (calm) x = seatX()
     const talk = (who: 'a' | 'b') => {
       const list = LINES[who]
@@ -145,7 +176,7 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       const dt = Math.min(t - last, 100)
       last = t
       const max = Math.max(8, pet.clientWidth - pair.offsetWidth - 8)
-      if (sitting && !calm && t > restUntil) {
+      if (sitting && !calm && !party && t > restUntil) {
         // 休息好了，起身继续走
         sitting = false
         longWalk = false
@@ -154,8 +185,25 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
         restUntil = t + 1400 // 等起身动作做完再走
         speak(Math.random() < 0.5 ? 'a' : 'b', '歇好啦，走吧')
       }
+      if (t > nextCheck) {
+        nextCheck = t + 500
+        const now = newYear().phase === 'after'
+        if (now && !party) restUntil = 0
+        party = now
+      }
       const walking = !sitting && !calm && t > restUntil
-      if (walking) {
+      if (walking && party) {
+        // 快步走向长椅
+        pair.classList.remove('rise', 'love')
+        const goal = seatX()
+        const move = dt * Math.max(0.07, pet.clientWidth * 0.00012)
+        if (Math.abs(goal - x) <= move) {
+          x = goal
+          sitting = true
+          watered = true
+          satAt = t
+        } else x += Math.sign(goal - x) * move
+      } else if (walking) {
         if (pair.classList.contains('rise')) pair.classList.remove('rise', 'love')
         const goal = seatX()
         // 宽屏走快一些，一个来回不至于太久
@@ -185,8 +233,23 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
       pair.classList.toggle('sit', sitting)
       // 坐稳后他递水，她接过来喝，喝完再牵手
       const rested = t - satAt
-      const giving = sitting && !calm && rested > 2000 && rested < 4200
-      const drinking = sitting && !calm && rested >= 4200 && rested < 7200
+      const giving = sitting && !party && !calm && rested > 2000 && rested < 4200
+      const drinking = sitting && !party && !calm && rested >= 4200 && rested < 7200
+      pair.classList.toggle('watch', party && sitting)
+      if (party && sitting) {
+        pair.classList.add('love')
+        if (!calm && t > nextBurst) {
+          nextBurst = t + 700 + Math.random() * 600
+          firework()
+        }
+        // 两人轮流说新年话
+        if (t > partySaid) {
+          const first = partySaid === 0
+          partySaid = t + 7000
+          speak('a', '新年快乐！')
+          setTimeout(() => party && speak('b', first ? '2027 也要一起呀' : '快看，好漂亮！'), 3200)
+        }
+      }
       pair.classList.toggle('give', giving)
       pair.classList.toggle('drink', drinking)
       if (giving && !watered) {
@@ -254,6 +317,10 @@ const flowers = [[7, '#ffb3c1'], [23, '#ffe08a'], [41, '#ffffff'], [79, '#ffb3c1
   .pet-pair.walk .pet-face { display: block; animation: pet-bob 0.5s ease-in-out infinite; }
   .pet-pair.walk .leg { transform-box: fill-box; transform-origin: 50% 0; animation: pet-leg 0.5s ease-in-out infinite alternate; }
   .pet-pair.walk .leg.l2 { animation-direction: alternate-reverse; }
+  .pet-face { display: block; transform-origin: 50% 100%; }
+  .pet-pair.watch .him .pet-face { transform: rotate(5deg); }
+  .pet-pair.watch .her .pet-face { transform: rotate(-7deg); }
+  .pet-spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; }
   .pet-heart { position: absolute; bottom: 3.2rem; left: 1.95rem; color: #ff6f91; opacity: 0; }
   .pet-pair.love .pet-heart { animation: pet-rise 1.4s ease-out infinite; }
   .pet-say { position: absolute; bottom: 4.3rem; left: 0; width: max-content; max-width: min(13rem, 60vw); padding: 0.35rem 0.7rem; border-radius: 0.9rem; background: #fff; color: #3b332c; font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
