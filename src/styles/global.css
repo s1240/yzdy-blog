@@ -512,3 +512,118 @@ input[type='search']::-moz-search-cancel-button {
 .twikoo .tk-avatar img[src*='d=initials'] {
   visibility: hidden;
 }
+
+/* ===== 配色：中性底色 + logo 金色点缀 ===== */
+:root {
+  --gold: 38 67% 40%;
+  --page: 40 14% 93%;
+  --background: 0 0% 100%;
+  --foreground: 40 8% 13%;
+  --primary: 38 67% 39%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 40 55% 93%;
+  --accent-foreground: 38 70% 32%;
+  --muted: 40 8% 95%;
+  --muted-foreground: 40 4% 44%;
+  --border: 40 8% 89%;
+  --line: 40 8% 85%;
+  --ring: 38 67% 40%;
+  --tag-bg: 40 50% 94%;
+  --tag-bg-hover: 40 50% 87%;
+  --tag-border: 40 50% 94%;
+  --tag-text: 38 65% 32%;
+  --skill-bg: 40 10% 94%;
+  --scrollbar: 38 45% 62%;
+  --scrollbar-bg: 40 10% 94%;
+}
+.dark {
+  --gold: 39 61% 56%;
+  --page: 40 8% 6%;
+  --background: 40 6% 11%;
+  --foreground: 40 8% 90%;
+  --primary: 39 63% 58%;
+  --primary-foreground: 40 8% 8%;
+  --accent: 39 24% 18%;
+  --accent-foreground: 39 66% 66%;
+  --muted: 40 5% 17%;
+  --muted-foreground: 40 4% 58%;
+  --border: 40 5% 20%;
+  --line: 40 5% 22%;
+  --ring: 39 63% 58%;
+  --tag-bg: 39 22% 18%;
+  --tag-bg-hover: 39 26% 26%;
+  --tag-border: 39 22% 18%;
+  --tag-text: 39 60% 66%;
+  --skill-bg: 40 5% 17%;
+  --scrollbar: 39 35% 36%;
+  --scrollbar-bg: 40 6% 9%;
+}
+/* 外面一层底色，内容放在圆角面板上 */
+html,
+body {
+  background-color: hsl(var(--page));
+}
+header .header-row {
+  background: hsl(var(--background));
+  border-radius: 0 0 1rem 1rem;
+  margin-bottom: 0.6rem;
+}
+header .header-row ~ div {
+  display: none;
+}
+main.global-layout-width {
+  background: hsl(var(--background));
+  border: 0;
+  border-radius: 1rem 1rem 0 0;
+}
+/* 斜纹分隔换成虚线 */
+main section.border-line {
+  margin-inline: 1.5rem;
+  border: 0;
+  border-top: 2px dashed hsl(var(--border));
+}
+main section.border-line > div:only-child:empty {
+  display: none;
+}
+/* 日期图标放在浅金小方块里，标题后带金色箭头 */
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  background: hsl(var(--tag-bg));
+  color: hsl(var(--primary));
+}
+.title-arrow {
+  margin-left: 0.4rem;
+  color: hsl(var(--primary));
+  font-weight: 700;
+}
+/* 更新记录的方块用金色 */
+.bg-\[hsl\(var\(--foreground\)\/0\.45\)\] {
+  background-color: hsl(var(--primary) / 0.5);
+}
+.bg-\[hsl\(var\(--foreground\)\/0\.7\)\] {
+  background-color: hsl(var(--primary) / 0.75);
+}
+.bg-\[hsl\(var\(--foreground\)\)\] {
+  background-color: hsl(var(--primary));
+}
+.bg-\[\#e4e4e7\] {
+  background-color: hsl(var(--muted));
+}
+.dark .dark\:bg-\[\#3f3f46\] {
+  background-color: hsl(var(--muted));
+}
+/* 页头下面那条斜纹不要，文章标题像参考图一样用亮色、加粗 */
+header ~ section.border-line {
+  display: none;
+}
+.post-title,
+.has-rec .post-title {
+  color: hsl(var(--foreground));
+  font-size: 1.125rem;
+  font-weight: 700;
+}

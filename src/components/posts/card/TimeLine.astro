@@ -24,7 +24,7 @@ const isRecommended = post.data.recommend
   <div class="min-w-0 flex-1">
     <a href={`/posts/${post.id}`} class="block group/title">
       <div class:list={['post-title text-base font-semibold transition-colors', isRecommended ? 'text-primary' : 'text-foreground/90']}>
-        {post.data.title}
+        {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
       </div>
       {post.data.description && <p class="mt-2 text-sm text-muted-foreground/80 line-clamp-2 leading-5">{post.data.description}</p>}
     </a>
