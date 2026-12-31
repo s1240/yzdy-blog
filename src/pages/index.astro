@@ -10,7 +10,6 @@ import ActivityGrid from '~/components/base/ActivityGrid.tsx'
 import { getActivity, RANGE_END, RANGE_START } from '~/lib/activity'
 import List from '~/components/posts/card/List.astro'
 import GameCards from '~/components/base/GameCards.astro'
-import DailyPick from '~/components/base/DailyPick.astro'
 import { getNumPosts, getPinnedPosts } from '~/lib/data'
 
 const { ENABLED, TOOLTIP_ENABLED } = GITHUB_CONFIG
@@ -56,10 +55,6 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         </>
       )
     }
-    <SectionDivider />
-    <div class="pt-8 pb-2">
-      <DailyPick />
-    </div>
     <SectionDivider />
     <div class="py-8 px-6">
       <div class="px-2 max-md:px-0">
