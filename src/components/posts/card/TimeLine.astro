@@ -9,39 +9,25 @@ interface Props extends CardProps {}
 const { post, class: className, style }: Props = Astro.props
 const recommendText = POSTS_CONFIG.recommendText
 const isRecommended = post.data.recommend
+// 推荐常亮金；普通默认副色，整卡悬停/按下变金
+const tone = isRecommended
+  ? 'text-primary'
+  : 'text-muted-foreground/80 group-hover:text-primary group-active:text-primary'
 ---
 
 <article class:list={['group relative flex gap-4 pb-8 last:pb-0', isRecommended && 'has-rec', className]} {style}>
-  <!-- 左侧大号日期 -->
   <time datetime={post.data.pubDate.toISOString()} class="w-12 shrink-0 text-center">
-    <!-- 推荐常亮金色；其余默认副色，整卡悬停/按下时变金 -->
-    <span
-      class:list={[
-        'post-day block text-[1.625rem] leading-none font-semibold transition-colors',
-        isRecommended
-          ? 'text-primary'
-          : 'text-muted-foreground/80 group-hover:text-primary group-active:text-primary',
-      ]}>{post.data.pubDate.getDate()}</span
+    <span class:list={['post-day block text-[1.625rem] leading-none font-semibold transition-colors', tone]}
+      >{post.data.pubDate.getDate()}</span
     >
-    <span
-      class:list={[
-        'post-month mt-1.5 block text-[0.6875rem] transition-colors',
-        isRecommended
-          ? 'text-primary/85 dark:text-primary/70'
-          : 'text-muted-foreground/80 group-hover:text-primary group-active:text-primary',
-      ]}>{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
+    <span class:list={['post-month mt-1.5 block text-[0.6875rem] transition-colors', isRecommended ? 'text-primary/85 dark:text-primary/70' : tone]}
+      >{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span
+    >
   </time>
 
   <div class="min-w-0 flex-1">
-    <a href={`/posts/${post.id}`} class="block group/title">
-      <div
-        class:list={[
-          'post-title text-base font-semibold transition-colors',
-          isRecommended
-            ? 'text-primary'
-            : 'text-muted-foreground/80 group-hover:text-primary group-active:text-primary group-hover/title:text-primary group-active/title:text-primary',
-        ]}
-      >
+    <a href={`/posts/${post.id}`} class="block">
+      <div class:list={['post-title text-base font-semibold transition-colors', tone]}>
         {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
       </div>
       {post.data.description && <p class="mt-2 text-sm text-muted-foreground/80 line-clamp-2 leading-5">{post.data.description}</p>}
