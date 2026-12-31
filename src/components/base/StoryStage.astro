@@ -478,10 +478,13 @@ const { manual = false, countdown = false } = Astro.props
       bubble(extra, '新年快乐', 276, 68, (t - 1.6) / 0.4)
     }
 
+    // 跨年画面：零点前倒数，零点后只演 20 分钟，之后换回原来的故事
+    const isFestive = () => countdown && newYear().left > -20 * 60000
+
     function render(time: number) {
       if (countdown) {
         const ny = newYear()
-        if (ny.phase !== 'off') return newYearScene(time, ny.left, ny.phase === 'after')
+        if (isFestive()) return newYearScene(time, ny.left, ny.phase === 'after')
         link.removeAttribute('display')
       }
       let t = time % TOTAL
@@ -654,7 +657,7 @@ const { manual = false, countdown = false } = Astro.props
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ENDING = TOTAL - 2
     const manual = stage.dataset.manual === '1'
-    const festive = countdown && newYear().phase !== 'off'
+    const festive = isFestive()
     let playing = festive || (!still && !manual)
     let visible = true
     let clock = 0
@@ -684,7 +687,7 @@ const { manual = false, countdown = false } = Astro.props
     }
     svg.addEventListener('click', () => {
       // 跨年画面里点一下：再炸一次
-      if (countdown && newYear().phase !== 'off') {
+      if (isFestive()) {
         sawBefore = true
         boomAt = 0
         return
