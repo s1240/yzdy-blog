@@ -605,9 +605,8 @@ main section.border-line > div:only-child:empty {
 header ~ section.border-line {
   display: none;
 }
-.post-title,
-.has-rec .post-title {
-  color: hsl(var(--foreground));
+/* 字号字重在这里；颜色交给卡片组件（含悬停变金），避免盖住 group-hover */
+.post-title {
   font-size: 1.125rem;
   font-weight: 700;
 }
