@@ -1,15 +1,17 @@
 ---
-title: "别再只收藏：让信息真正变成自己的知识"
-description: "收藏夹不是知识库。只有经过筛选、理解、连接和表达，信息才会慢慢成为自己的东西。"
+title: 别再只收藏：让信息真正变成自己的知识
+description: 收藏夹不是知识库。只有经过筛选、理解、连接和表达，信息才会慢慢成为自己的东西。
 pubDate: 2026-12-31T09:00
 tags:
-  - "数字生活"
-  - "阅读"
-cover: "https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/size/w1200/2024/06/01.png"
-draft: false
+  - 数字生活
+  - 阅读
+cover: ../../../assets/uploads/e2ab91fe277dd07028735af7.jpeg
+pinned: false
 recommend: false
+draft: false
+video:
+  autoplay: false
 ---
-
 ![个人知识管理主题封面：几何罗盘图案](https://storage.ghost.io/c/37/42/374202c6-549c-4d6d-829d-4a898a54ae06/content/images/size/w1200/2024/06/01.png)
 
 <small>图片来源：Sébastien Dubois，原文《Overview of my Personal Knowledge Management System》。</small>
