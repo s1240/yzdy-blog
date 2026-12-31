@@ -24,7 +24,7 @@ const recentPosts = (await getNumPosts(size + pinnedPosts.length)).filter((post)
 showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts.length))
 ---
 
-<Layout title="space" description={SITE.description}>
+<Layout title="xyz" description={SITE.description}>
   <div class="relative z-[1]">
     <!-- 上下布局：横幅在上，小剧场在下，地面就是下面的栏目横线 -->
     <div class="relative pt-9 flex flex-col gap-4">
