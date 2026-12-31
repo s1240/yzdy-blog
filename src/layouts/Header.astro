@@ -86,9 +86,16 @@ import logoDark from '~/assets/logo-dark.svg?url'
     align-items: center;
     justify-content: center;
     padding: 0.375rem 0.125rem;
+    /* 深色背景下默认太淡，强制用可读的前景色 */
+    color: hsl(var(--foreground) / 0.72);
   }
-  .menu-row:hover {
+  .menu-row:hover,
+  .menu-row:active {
     color: hsl(var(--primary));
+  }
+  .menu-row :global(span[class*='icon-']),
+  .menu-row :global(button) {
+    color: inherit;
   }
   /* 手机上导航有五项，收紧留白保证不和右侧图标重叠 */
   @media (max-width: 639px) {
