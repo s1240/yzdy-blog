@@ -37,8 +37,9 @@ function toColumns(text: string) {
   return columns
 }
 const BEFORE = '♥ 2027'
-// 2027 零点起到 1 月 3 日显示
+// 2027 零点起显示 5 小时
 const NEW_YEAR_TEXT = '♥ YaYa'
+const NEW_YEAR_HOURS = 5
 // 爱心由小变大的三帧（和大爱心同样 7 列宽）
 const HEARTS = [
   toColumns('♡'),
@@ -56,7 +57,10 @@ function Board() {
 
   useEffect(() => {
     // 页面一直开着，到零点自动换字
-    const check = () => setLabel(newYear().phase === 'after' ? NEW_YEAR_TEXT : BEFORE)
+    const check = () => {
+      const { left } = newYear()
+      setLabel(left <= 0 && left > -NEW_YEAR_HOURS * 3600000 ? NEW_YEAR_TEXT : BEFORE)
+    }
     check()
     const timer = window.setInterval(check, 500)
     return () => window.clearInterval(timer)
