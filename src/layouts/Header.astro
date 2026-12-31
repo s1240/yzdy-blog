@@ -15,8 +15,8 @@ import logoDark from '~/assets/logo-dark.svg?url'
     <!-- logo、导航、工具：底部对齐 -->
     <div class="header-left flex min-w-0 items-end">
       <a href="/" class="logo-link pointer-events-auto select-none shrink-0 flex items-end" transition:persist>
-        <img src={logo} width="29" height="15" alt="ina" class="logo-img w-auto dark:hidden" />
-        <img src={logoDark} width="29" height="15" alt="ina" class="logo-img w-auto hidden dark:block" />
+        <img src={logo} width="29" height="15" alt="ina" class="logo-img logo-light" />
+        <img src={logoDark} width="29" height="15" alt="ina" class="logo-img logo-dark" />
       </a>
       <nav class="site-nav flex items-end whitespace-nowrap">
         {
@@ -80,6 +80,19 @@ import logoDark from '~/assets/logo-dark.svg?url'
   .logo-img {
     height: 15px;
     width: auto;
+  }
+
+  /* 浅色 / 深色各只显示一张，绝不叠两层 */
+  .logo-light {
+    display: block;
+  }
+  .logo-dark {
+    display: none;
+  }
+  :global(.dark) .logo-light {
+    display: none;
+  }
+  :global(.dark) .logo-dark {
     display: block;
   }
 
