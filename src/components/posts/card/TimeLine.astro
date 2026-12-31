@@ -29,19 +29,21 @@ const isRecommended = post.data.recommend
   </time>
 
   <div class="min-w-0 flex-1">
-    <a href={`/posts/${post.id}`} class="block">
+    <a
+      href={`/posts/${post.id}`}
+      class:list={[
+        'block transition-colors',
+        isRecommended ? 'text-primary' : 'text-foreground group-hover:text-primary group-active:text-primary',
+      ]}
+    >
+      <div class="post-title text-base font-semibold">
+        {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
+      </div>
       {
-        isRecommended ? (
-          <div class="post-title text-base font-semibold text-primary">
-            {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
-          </div>
-        ) : (
-          <div class="post-title text-base font-semibold transition-colors text-foreground group-hover:text-primary group-active:text-primary">
-            {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
-          </div>
+        post.data.description && (
+          <p class="mt-2 text-sm text-muted-foreground/80 line-clamp-2 leading-5">{post.data.description}</p>
         )
       }
-      {post.data.description && <p class="mt-2 text-sm text-muted-foreground/80 line-clamp-2 leading-5">{post.data.description}</p>}
     </a>
 
     {
