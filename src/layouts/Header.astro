@@ -11,12 +11,12 @@ import logoDark from '~/assets/logo-dark.svg?url'
 
 <HeaderGradient />
 <header class="relative z-40">
-  <div class="header-row mx-auto global-layout-width flex items-center justify-between gap-2 px-4 py-3 sm:px-8 sm:py-4">
-    <!-- logo、导航、工具按钮在任何屏幕都排在一行 -->
+  <div class="header-row mx-auto global-layout-width flex items-center justify-between px-4 sm:px-8">
+    <!-- logo、导航、工具：同一行、同一垂直中线 -->
     <div class="header-left flex min-w-0 items-center">
-      <a href="/" class="pointer-events-auto select-none shrink-0" transition:persist>
-        <img src={logo} width="29" height="15" alt="ina" class="w-auto h-[15px] dark:hidden" />
-        <img src={logoDark} width="29" height="15" alt="ina" class="w-auto h-[15px] hidden dark:block" />
+      <a href="/" class="logo-link pointer-events-auto select-none shrink-0 flex items-center" transition:persist>
+        <img src={logo} width="29" height="15" alt="ina" class="logo-img w-auto dark:hidden" />
+        <img src={logoDark} width="29" height="15" alt="ina" class="logo-img w-auto hidden dark:block" />
       </a>
       <nav class="site-nav flex items-center whitespace-nowrap">
         {
@@ -28,7 +28,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
         }
       </nav>
     </div>
-    <div class="header-tools shrink-0" transition:persist="header-menu">
+    <div class="header-tools flex shrink-0 items-center" transition:persist="header-menu">
       <SearchSwitch />
       <div id="header-menu" class="menu-panel">
         <button type="button" data-menu="search" class="menu-row" title="搜索" aria-label="搜索">
@@ -66,18 +66,43 @@ import logoDark from '~/assets/logo-dark.svg?url'
 </script>
 
 <style>
-  .header-left {
-    gap: clamp(0.5rem, 3.5vw, 2.5rem);
+  /* 整行固定高度，logo / 文字 / 图标共用一条垂直中线 */
+  .header-row {
+    height: 2.75rem;
+    gap: 0.5rem;
   }
 
-  /* 导航：略提高对比度，字重适中，手机更易读 */
+  .header-left {
+    gap: clamp(0.5rem, 3.5vw, 2.5rem);
+    height: 100%;
+  }
+
+  .logo-link {
+    height: 100%;
+  }
+
+  .logo-img {
+    height: 15px;
+    width: auto;
+    display: block;
+  }
+
+  .site-nav {
+    height: 100%;
+  }
+
   .site-nav :global(a.nav-link) {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
     font-size: clamp(0.75rem, 2.9vw, 0.875rem);
-    line-height: 1.15;
-    padding: 0.35rem 0.45rem;
+    line-height: 1;
+    padding: 0 0.45rem;
+    margin: 0;
     letter-spacing: 0.015em;
     font-weight: 500;
     color: hsl(var(--foreground) / 0.62);
+    box-sizing: border-box;
   }
 
   .site-nav :global(a.nav-link:hover),
@@ -86,14 +111,18 @@ import logoDark from '~/assets/logo-dark.svg?url'
     background: transparent;
   }
 
-  /* 当前页：金色 */
   .site-nav :global(a.nav-link.text-primary) {
     color: hsl(var(--primary));
+  }
+
+  .header-tools {
+    height: 100%;
   }
 
   .menu-panel {
     display: flex;
     align-items: center;
+    height: 100%;
     gap: 0.15rem;
   }
 
@@ -105,6 +134,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
     width: 1.75rem;
     height: 1.75rem;
     padding: 0;
+    margin: 0;
     color: hsl(var(--foreground) / 0.72);
   }
 
@@ -133,7 +163,6 @@ import logoDark from '~/assets/logo-dark.svg?url'
     transform: none !important;
   }
 
-  /* 统一搜索 / RSS / 主题三个图标尺寸 */
   .menu-row :global(button span[class*='icon-']),
   .menu-row :global(button svg),
   .menu-row :global(.size-5) {
@@ -141,11 +170,11 @@ import logoDark from '~/assets/logo-dark.svg?url'
     height: 1.125rem !important;
   }
 
-  /* —— 手机竖屏 —— */
+  /* 手机竖屏 */
   @media (max-width: 639px) {
     .header-row {
+      height: 2.5rem;
       padding-inline: 0.75rem;
-      padding-block: 0.55rem;
       gap: 0.25rem;
     }
 
@@ -155,18 +184,18 @@ import logoDark from '~/assets/logo-dark.svg?url'
 
     .site-nav :global(a.nav-link) {
       font-size: 0.8125rem;
-      padding: 0.28rem 0.3rem;
+      padding: 0 0.3rem;
       letter-spacing: 0.01em;
     }
 
     .menu-panel {
       gap: 0.1rem;
-      margin-left: 0.15rem;
+      margin-left: 0.1rem;
     }
 
     .menu-row {
-      width: 1.55rem;
-      height: 1.55rem;
+      width: 1.5rem;
+      height: 1.5rem;
     }
 
     .menu-icon,
@@ -180,6 +209,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
 
   @media (max-width: 374px) {
     .header-row {
+      height: 2.375rem;
       padding-inline: 0.55rem;
     }
 
@@ -189,19 +219,23 @@ import logoDark from '~/assets/logo-dark.svg?url'
 
     .site-nav :global(a.nav-link) {
       font-size: 0.72rem;
-      padding: 0.22rem 0.18rem;
+      padding: 0 0.18rem;
       letter-spacing: 0;
     }
 
     .menu-row {
-      width: 1.4rem;
-      height: 1.4rem;
+      width: 1.35rem;
+      height: 1.35rem;
     }
   }
 
   @media (min-width: 640px) {
+    .header-row {
+      height: 3.25rem;
+    }
+
     .site-nav :global(a.nav-link) {
-      padding: 0.5rem 0.95rem;
+      padding: 0 0.95rem;
       font-size: 0.875rem;
     }
 
