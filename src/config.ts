@@ -50,7 +50,7 @@ export const HEADER_LINKS: Link[] = [
 
 export const FOOTER_LINKS: Link[] = [
   {
-    name: 'space',
+    name: 'xyz',
     url: '/',
   },
   {
