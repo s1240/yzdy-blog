@@ -21,8 +21,8 @@ const isRecommended = post.data.recommend
         </>
       ) : (
         <>
-          <span class="post-day block text-[1.625rem] leading-none font-semibold transition-colors text-muted-foreground/80 group-hover:text-primary group-active:text-primary">{post.data.pubDate.getDate()}</span>
-          <span class="post-month mt-1.5 block text-[0.6875rem] transition-colors text-muted-foreground/80 group-hover:text-primary group-active:text-primary">{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
+          <span class="post-day block text-[1.625rem] leading-none font-semibold transition-colors text-foreground group-hover:text-primary group-active:text-primary">{post.data.pubDate.getDate()}</span>
+          <span class="post-month mt-1.5 block text-[0.6875rem] transition-colors text-foreground/80 group-hover:text-primary group-active:text-primary">{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
         </>
       )
     }
@@ -36,7 +36,7 @@ const isRecommended = post.data.recommend
             {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
           </div>
         ) : (
-          <div class="post-title text-base font-semibold transition-colors text-muted-foreground/80 group-hover:text-primary group-active:text-primary">
+          <div class="post-title text-base font-semibold transition-colors text-foreground group-hover:text-primary group-active:text-primary">
             {post.data.title}<span class="title-arrow" aria-hidden="true">›</span>
           </div>
         )
