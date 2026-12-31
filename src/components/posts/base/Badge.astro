@@ -35,7 +35,38 @@ const iconConfig = {
   recommend: 'icon-[garden--sparkle-fill-16] ',
 }
 
-const iconClass = iconConfig[type]
+// 每个标签自己的图标；没写在这里的新标签用书本图标
+const tagIcons: Record<string, string> = {
+  'AI': 'icon-[ph--brain]',
+  'AI Tech': 'icon-[ph--robot]',
+  'Digital': 'icon-[ph--device-mobile]',
+  'Sports': 'icon-[ph--basketball]',
+  'Writing': 'icon-[ph--pencil-line]',
+  '互联网': 'icon-[ph--globe]',
+  '健康': 'icon-[ph--heartbeat]',
+  '博客': 'icon-[ph--notebook]',
+  '厨艺': 'icon-[ph--cooking-pot]',
+  '地铁': 'icon-[ph--subway]',
+  '宠物': 'icon-[ph--paw-print]',
+  '家居': 'icon-[ph--house-line]',
+  '徒步': 'icon-[ph--mountains]',
+  '思考': 'icon-[ph--lightbulb]',
+  '摄影': 'icon-[ph--camera]',
+  '数字生活': 'icon-[ph--cpu]',
+  '旅游': 'icon-[ph--airplane-tilt]',
+  '独立博客': 'icon-[ph--rss]',
+  '生活': 'icon-[ph--coffee]',
+  '生活方式': 'icon-[ph--leaf]',
+  '花草': 'icon-[ph--flower-tulip]',
+  '记录': 'icon-[ph--note-pencil]',
+  '访寺': 'icon-[ph--flower-lotus]',
+  '读书': 'icon-[ph--book-open]',
+  '通信': 'icon-[ph--broadcast]',
+  '闲逛': 'icon-[ph--sneaker-move]',
+  '阅读': 'icon-[ph--books]',
+}
+
+const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
 ---
 
 {
