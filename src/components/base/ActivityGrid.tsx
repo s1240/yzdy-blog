@@ -92,7 +92,7 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
 
   if (!log)
     return (
-      <button type="button" onClick={() => setLog(true)} title="点一下看写作记录" className="block w-full cursor-pointer py-2 px-2 max-md:px-0">
+      <button type="button" onClick={() => setLog(true)} title="Tap to see the writing log" className="block w-full cursor-pointer py-2 px-2 max-md:px-0">
         <Marquee />
       </button>
     )
