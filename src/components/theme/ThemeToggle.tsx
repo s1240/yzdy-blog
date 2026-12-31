@@ -24,8 +24,8 @@ const ThemeToggle = () => {
 
   return (
     <button onClick={handleClick} className="relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90" aria-label="切换深浅色">
-      <span className="icon-[tabler--sun-filled] size-5 dark:hidden"></span>
-      <span className="icon-[tabler--moon-filled] size-5 hidden dark:inline-block"></span>
+      <span className="icon-[lucide--sun] size-5 dark:hidden"></span>
+      <span className="icon-[lucide--moon] size-5 hidden dark:inline-block"></span>
     </button>
   )
 }
