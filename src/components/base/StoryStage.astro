@@ -432,54 +432,119 @@ const { manual = false, countdown = false } = Astro.props
       fade.setAttribute('opacity', '1')
       people.setAttribute('display', 'inline')
       scenes.forEach((g, n) => {
-        g.setAttribute('display', g.getAttribute('data-scene') === '0' ? 'inline' : 'none')
+        g.setAttribute('display', 'none')
         g.setAttribute('opacity', shown[n])
       })
       link.setAttribute('display', 'none')
       while (extra.firstChild) extra.removeChild(extra.firstChild)
-      him({ x: 60, dir: 1, phone: true, front: [13, 5], back: [9, 10] })
-      her({ x: 294, dir: -1, phone: true, front: [13, 5], back: [9, 10] })
-      el(extra, 'path', {
-        d: 'M80 108Q180 72 280 108', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2, opacity: 0.45,
-        'stroke-dasharray': '2 5', 'stroke-linecap': 'round', 'stroke-dashoffset': (-(time * 8) % 7).toFixed(1),
-      })
-      if (!after) {
-        sawBefore = true
-        boomAt = 0
-        const s = Math.ceil(left / 1000)
-        const two = (n: number) => String(n).padStart(2, '0')
-        label('距离 2027 还有', 36, 10, 0.65)
-        label(two(Math.floor(s / 3600)) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60), 62, 24, 1)
-        // 最后十秒心跳变快
-        const beat = Math.pow(Math.abs(Math.sin(time * Math.PI * (s <= 10 ? 2 : 1))), 6)
-        heart(extra, 180, 90, 1.5 + beat * (s <= 10 ? 0.9 : 0.35), 1, '#ff6f91')
-        return
-      }
-      // 元旦期间才打开页面的，先让爱心跳一下再炸开
-      if (!boomAt) boomAt = time + (sawBefore ? 0 : 1.2)
-      const t = time - boomAt
-      if (t < 0) {
-        heart(extra, 180, 90, 1.5 - t * 0.3, 1, '#ff6f91')
-        return
-      }
-      label('2027', 66, 34, ease(t / 0.6))
-      if (!still) {
-        burst(180, 90, 70, t / 1.5, '#ff6f91', true)
-        // 之后不断放烟花
-        for (let n = 0; n < 3; n++) {
-          const u = (t - 1 - n * 0.55) / 1.65
-          if (u < 0) continue
-          const id = Math.floor(u) * 3 + n
-          burst(40 + ((id * 137) % 280), 30 + ((id * 53) % 42), 22 + ((id * 7) % 14), u % 1, COLORS[id % COLORS.length], false)
+
+      const gold = '#d8ad62'
+      const elapsed = Math.max(0, -left)
+      const day = Math.min(3, Math.floor(elapsed / 86400000) + 1)
+      const progress = (elapsed % 86400000) / 86400000
+      const night = day === 3
+      const sky = day === 1 ? '#d8ad62' : day === 2 ? '#bd9560' : '#d8ad62'
+      const line = (d: string, opacity = 0.55, width = 1.2) =>
+        el(extra, 'path', { d, fill: 'none', stroke: gold, 'stroke-width': width, opacity, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+
+      // 重庆山城背景：两江、桥梁、层叠楼宇；每天切换为独立的城市故事。
+      if (day === 1) {
+        // 元旦晨光：两江交汇与朝天门天际线
+        el(extra, 'circle', { cx: 284, cy: 31, r: 13, fill: gold, opacity: (0.18 + 0.12 * Math.sin(time * 1.4)).toFixed(2), stroke: 'none' })
+        el(extra, 'circle', { cx: 284, cy: 31, r: 7, fill: gold, opacity: 0.85, stroke: 'none' })
+        line('M0 104L26 94 48 98 70 76 88 82 108 60 132 72 150 56 170 70 192 53 216 69 236 58 258 78 280 66 304 84 330 72 360 90', 0.42)
+        line('M0 112h360M0 119q65-8 120 0t120 0t120 0', 0.35)
+        // 桥梁与城市窗格
+        line('M24 96Q180 16 336 96M24 96v14M336 96v14M52 86v24M308 86v24', 0.55)
+        for (let n = 0; n < 12; n++) {
+          const x = 14 + n * 29
+          const h = 14 + ((n * 17) % 28)
+          line('M' + x + ' ' + (108 - h) + 'v' + h, 0.34, 0.8)
+        }
+        // 江面晨光倒影
+        for (let n = 0; n < 9; n++) {
+          const x = 38 + n * 36
+          line('M' + x + ' ' + (125 + (n % 3) * 3) + 'h' + (12 + (n % 4) * 4), 0.35 + 0.12 * Math.sin(time * 2 + n), 1.1)
+        }
+        const walk = ease((progress - 0.08) / 0.22)
+        const together = ease((progress - 0.34) / 0.18)
+        const x = mix(112, 158, walk)
+        her({ x: x - 9, dir: 1, walk: progress < 0.34 ? progress * 18 : null, front: [mix(5, 12, together), mix(18, 15, together)] })
+        him({ x: x + 15, dir: 1, walk: progress < 0.34 ? progress * 18 + 1.1 : null, front: [mix(-5, -12, together), mix(18, 15, together)] })
+        label('元旦 · 山城迎新', 180, 18, 0.95)
+        label('新年的第一束光，想与你一起看。', 180, 35, 0.8)
+        for (let n = 0; n < 5; n++) {
+          const u = (progress * 1.8 + n / 5) % 1
+          el(extra, 'circle', { cx: 24 + n * 72, cy: 90 - u * 45, r: 1.2, fill: gold, opacity: Math.sin(u * Math.PI) * 0.6, stroke: 'none' })
+        }
+      } else if (day === 2) {
+        // 山城漫步：层层石阶、老街屋檐与穿楼而过的轻轨
+        line('M0 126L48 126 48 116 96 116 96 106 144 106 144 96 192 96 192 86 240 86 240 76 288 76 288 66 360 66', 0.7, 1.8)
+        line('M0 132L48 132 48 122 96 122 96 112 144 112 144 102 192 102 192 92 240 92 240 82 288 82 288 72 360 72', 0.3)
+        // 老街屋檐和窗棂
+        line('M14 72h92l-8-8H22zM22 72v35M42 72v29M62 72v25M82 72v21M102 72v17', 0.65)
+        line('M236 57h104l-8-9h-88zM246 57v22M268 57v22M290 57v22M312 57v22M334 57v22', 0.58)
+        // 轻轨高架与列车
+        line('M0 42Q112 28 214 42T360 38M0 47Q112 33 214 47T360 43', 0.45, 1.5)
+        el(extra, 'rect', { x: 150 + Math.sin(time * 0.5) * 22, y: 25, width: 46, height: 12, rx: 4, fill: 'none', stroke: gold, 'stroke-width': 1.5, opacity: 0.85 })
+        line('M158 29h8m5 0h8m5 0h8', 0.7)
+        // 两个人沿阶梯慢慢走，回头招手
+        const walk = (progress * 2.4) % 1
+        const x = mix(82, 238, ease(walk))
+        const pause = walk > 0.65
+        her({ x: x - 13, y: 149 - Math.floor(x / 48) * 2, dir: 1, walk: pause ? null : time * 4, front: pause ? [8, 4 + Math.sin(time * 3) * 2] : undefined })
+        him({ x: x + 15, y: 149 - Math.floor(x / 48) * 2, dir: 1, walk: pause ? null : time * 4 + 1, front: pause ? [-8, 4] : undefined })
+        label('山城漫步 · 日常有光', 180, 16, 0.95)
+        label('不必赶路，与你同行，处处都是风景。', 180, 34, 0.8)
+        // 远处窗灯缓慢亮起
+        for (let n = 0; n < 8; n++) {
+          const xw = 28 + n * 43
+          el(extra, 'circle', { cx: xw, cy: 83 - (n % 3) * 7, r: 1.3, fill: gold, opacity: 0.3 + 0.35 * Math.abs(Math.sin(time * 1.3 + n)), stroke: 'none' })
+        }
+      } else {
+        // 两江寄愿：朝天门、千厮门大桥与夜色灯火
+        el(extra, 'rect', { x: 0, y: 0, width: 360, height: 150, fill: '#17151c', opacity: 0.18, stroke: 'none' })
+        line('M0 92L28 80 50 86 72 62 92 75 116 50 140 70 160 54 184 72 206 49 230 66 252 54 278 76 302 60 330 78 360 68', 0.55)
+        line('M0 108h360M0 119q80-10 160 0t200 0M0 133q80-7 160 0t200 0', 0.4)
+        // 千厮门桥拱
+        line('M22 91Q180 18 338 91M22 91v18M338 91v18M42 82v28M318 82v28', 0.65, 1.5)
+        // 朝天门帆形轮廓
+        line('M162 86V42l-17 34zM170 86V34l20 42zM162 42h8', 0.75, 1.5)
+        for (let n = 0; n < 20; n++) {
+          const xw = 8 + n * 18
+          const yw = 52 + ((n * 13) % 40)
+          el(extra, 'circle', { cx: xw, cy: yw, r: n % 4 === 0 ? 1.7 : 1, fill: gold, opacity: 0.3 + 0.45 * Math.abs(Math.sin(time * 2 + n)), stroke: 'none' })
+        }
+        // 两人交换心愿卡，随后牵手望向江面
+        const close = ease((progress - 0.12) / 0.2)
+        const exchange = ease((progress - 0.34) / 0.18)
+        const hold = ease((progress - 0.58) / 0.2)
+        const x = mix(142, 174, hold)
+        her({ x: x - 11, dir: 1, front: [mix(8, 13, exchange), mix(10, 5, exchange)] })
+        him({ x: x + 12, dir: -1, front: [mix(-8, -13, exchange), mix(10, 5, exchange)] })
+        // 两张心愿卡在两人之间交会
+        el(extra, 'rect', { x: 158 - close * 8, y: 86 - exchange * 4, width: 7, height: 9, rx: 1, fill: 'none', stroke: gold, 'stroke-width': 1.1, opacity: 0.9 })
+        el(extra, 'rect', { x: 194 - close * 24, y: 86 - exchange * 4, width: 7, height: 9, rx: 1, fill: 'none', stroke: gold, 'stroke-width': 1.1, opacity: 0.9 })
+        label('两江寄愿 · 新岁有你', 180, 16, 0.95)
+        label('愿新岁有光，所行皆暖，所爱皆安。', 180, 34, 0.8)
+        if (progress > 0.72 && !still) {
+          for (let n = 0; n < 18; n++) {
+            const u = (time * 0.35 + n / 18) % 1
+            const a = n * 2.4
+            el(extra, 'circle', { cx: 180 + Math.cos(a) * u * 62, cy: 60 + Math.sin(a) * u * 38, r: 1.2, fill: gold, opacity: (1 - u) * 0.8, stroke: 'none' })
+          }
         }
       }
-      heart(extra, 180, 92, 1.2 + Math.abs(Math.sin(time * 3)) * 0.2, ease((t - 1.2) / 0.5), '#ff6f91')
-      bubble(extra, '新年快乐', 82, 68, (t - 0.8) / 0.4)
-      bubble(extra, '新年快乐', 276, 68, (t - 1.6) / 0.4)
+      if (!after) {
+        const s = Math.ceil(left / 1000)
+        const two = (n: number) => String(n).padStart(2, '0')
+        label('距离 2027 还有', 180, 10, 0.65)
+        label(two(Math.floor(s / 3600)) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60), 180, 24, 1)
+      }
     }
 
     // 跨年画面：零点前倒数，零点后只演 20 分钟，之后换回原来的故事
-    const isFestive = () => countdown && newYear().left > -20 * 60000
+    const isFestive = () => countdown && newYear().left > -3 * 86400000
 
     function render(time: number) {
       if (countdown) {
