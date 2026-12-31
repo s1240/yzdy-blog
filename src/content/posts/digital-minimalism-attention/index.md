@@ -1,15 +1,17 @@
 ---
-title: "数字极简：把一点注意力还给自己"
-description: "不是拒绝科技，也不是把手机清空，而是重新决定哪些信息值得进入自己的生活。"
+title: 数字极简：把一点注意力还给自己
+description: 不是拒绝科技，也不是把手机清空，而是重新决定哪些信息值得进入自己的生活。
 pubDate: 2026-12-31T09:10
 tags:
-  - "数字生活"
-  - "生活方式"
-cover: "https://eltonlabs.org/l10n/en/0.-files/2.-images/ep_14_09.webp"
-draft: false
+  - 数字
+  - 生活
+cover: ../../../assets/uploads/b08f62e744123c6e6ba5d5fe.jpeg
+pinned: false
 recommend: false
+draft: false
+video:
+  autoplay: false
 ---
-
 ![灰色按钮与简化手机桌面示意图](https://eltonlabs.org/l10n/en/0.-files/2.-images/ep_14_09.webp)
 
 <small>图片来源：Elton Labs，原文《Digital minimalism: a complete guide to setting up a mindful digital environment》。图片展示作者提出的“Grey buttons”手机桌面整理方法。</small>
