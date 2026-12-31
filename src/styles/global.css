@@ -611,12 +611,12 @@ header ~ section.border-line {
   font-size: 1.125rem;
   font-weight: 700;
 }
-/* 首页相片边框：浅色模式用米白相纸，深色模式压暗，不抢照片 */
+/* 首页相片边框：浅色模式用米白相纸，深色模式用白色 */
 .home-photos .polaroid {
   background: hsl(40 12% 96%);
   border-color: hsl(40 8% 84%);
 }
 .dark .home-photos .polaroid {
-  background: hsl(40 5% 30%);
-  border-color: hsl(40 5% 36%);
+  background: #fff;
+  border-color: #fff;
 }
