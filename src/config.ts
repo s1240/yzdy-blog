@@ -74,7 +74,7 @@ export const FOOTER_LINKS: Link[] = [
     url: '/photos',
   },
   {
-    name: 'Guestbook',
+    name: 'Guest',
     url: '/guestbook',
   },
 ]
