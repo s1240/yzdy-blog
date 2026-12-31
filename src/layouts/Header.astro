@@ -6,7 +6,6 @@ import SectionDivider from '~/components/base/SectionDivider.astro'
 import HeaderLink from '~/components/base/HeaderLink.astro'
 import SearchSwitch from '~/components/base/SearchSwitch.astro'
 import logo from '~/assets/logo.svg?url'
-import logoDark from '~/assets/logo-dark.svg?url'
 ---
 
 <HeaderGradient />
@@ -16,7 +15,6 @@ import logoDark from '~/assets/logo-dark.svg?url'
     <div class="header-left flex min-w-0 items-end">
       <a href="/" class="logo-link pointer-events-auto select-none shrink-0 flex items-end" transition:persist>
         <img src={logo} width="29" height="15" alt="ina" class="logo-img logo-light" />
-        <img src={logoDark} width="29" height="15" alt="ina" class="logo-img logo-dark" />
       </a>
       <nav class="site-nav flex items-end whitespace-nowrap">
         {
@@ -74,7 +72,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
   }
 
   .header-left {
-    gap: clamp(0.5rem, 3.5vw, 2.5rem);
+    gap: clamp(0.75rem, 2.2vw, 1.5rem);
   }
 
   .logo-img {
@@ -82,17 +80,8 @@ import logoDark from '~/assets/logo-dark.svg?url'
     width: auto;
   }
 
-  /* 浅色 / 深色各只显示一张，绝不叠两层 */
-  .logo-light {
-    display: block;
-  }
-  .logo-dark {
-    display: none;
-  }
-  :global(.dark) .logo-light {
-    display: none;
-  }
-  :global(.dark) .logo-dark {
+  /* 统一使用单个金色 INA 标志，避免明暗主题切换时重复显示 */
+  .logo-img {
     display: block;
   }
 
@@ -238,7 +227,7 @@ import logoDark from '~/assets/logo-dark.svg?url'
     }
 
     .site-nav :global(a.nav-link) {
-      padding: 0 0.95rem;
+      padding: 0 0.75rem;
       font-size: 0.875rem;
     }
 
