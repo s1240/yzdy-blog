@@ -8,12 +8,13 @@
   <div class="m-wrap">
     <div class="m-bar text-sm text-muted-foreground">
       <span data-status>走到：聊天</span>
+      <button type="button" data-photo class="ml-auto mr-2 rounded-lg border border-border px-3 py-1 text-foreground cursor-pointer" hidden>看我们的照片</button>
       <button type="button" data-restart class="rounded-lg border border-border px-3 py-1 text-foreground cursor-pointer">重新开始</button>
     </div>
     <div class="m-board" tabindex="0" role="application" aria-label="相遇版 2048，可滑动或用方向键">
       <div class="m-grid" data-grid></div>
       <div class="m-over" data-over hidden>
-        <img data-pic src="/games/meet2048/holding.webp" alt="两个人靠在一起" loading="lazy" hidden />
+        <img data-pic src="/games/meet2048/holding.webp" alt="两个人靠在一起" hidden />
         <p data-msg></p>
         <button type="button" data-next></button>
       </div>
@@ -58,6 +59,7 @@
     const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
     const board = q('.m-board'), grid = q('[data-grid]'), over = q('[data-over]')
     const msg = q('[data-msg]'), next = q<HTMLButtonElement>('[data-next]'), status = q('[data-status]')
+    const photo = q<HTMLButtonElement>('[data-photo]')
     q('[data-path]').textContent = STORY.slice(0, GOAL).map((t) => t[0]).join(' → ')
 
     let cells: number[] = [] // 0 为空，n 表示第 n 段故事
@@ -85,6 +87,7 @@
         }
         grid.appendChild(d)
       })
+      photo.hidden = !won
       status.textContent = '走到：' + STORY[Math.min(Math.max(...cells), STORY.length) - 1][0]
     }
 
@@ -109,6 +112,7 @@
       if (!over.hidden) return
       const before = cells.join()
       fresh = []
+      let merged8 = false
       for (let n = 0; n < 4; n++) {
         const line = [0, 1, 2, 3].map((k) => {
           const p = dir % 2 ? 3 - k : k
@@ -118,22 +122,23 @@
         const out: number[] = []
         const merged: number[] = []
         for (let k = 0; k < tiles.length; k++) {
-          if (tiles[k] === tiles[k + 1]) { merged.push(out.length); out.push(tiles[k] + 1); k++ }
+          if (tiles[k] === tiles[k + 1]) { merged.push(out.length); out.push(tiles[k] + 1); if (tiles[k] + 1 === GOAL) merged8 = true; k++ }
           else out.push(tiles[k])
         }
         line.forEach((i, k) => { cells[i] = out[k] || 0 })
         merged.forEach((k) => fresh.push(line[k]))
       }
       if (cells.join() === before) return
+      // 每次合出“牵手”（或通关记录还没记上）都放一次照片
+      const reached = merged8 || (!won && Math.max(...cells) >= GOAL)
       add()
-      const first = !won && Math.max(...cells) >= GOAL
-      if (first) won = true
+      if (reached) won = true
       draw(); save()
-      if (first) {
+      if (reached) {
         party()
         show('牵手啦！往后的每个四季，都一起走。', '继续走下去', () => { over.hidden = true }, true)
       } else if (stuck()) {
-        show('格子满了，再相遇一次吧。', '重新开始', start)
+        show('格子满了，再相遇一次吧。', '重新开始', start, won)
       }
     }
 
@@ -170,6 +175,11 @@
       move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 0) : dy > 0 ? 3 : 2)
     })
     q('[data-restart]').addEventListener('click', start)
+    photo.addEventListener('click', () =>
+      show('我们的照片', '回到游戏', () => {
+        over.hidden = true
+        if (stuck()) show('格子满了，再相遇一次吧。', '重新开始', start, true)
+      }, true))
 
     try {
       const old = JSON.parse(localStorage.getItem(KEY) || 'null')
@@ -177,7 +187,7 @@
         cells = old.cells
         won = old.won
         draw()
-        if (stuck()) show('格子满了，再相遇一次吧。', '重新开始', start)
+        if (stuck()) show('格子满了，再相遇一次吧。', '重新开始', start, won)
         return
       }
     } catch {}
@@ -190,6 +200,7 @@
 
 <style is:global>
   .meet2048 .m-wrap { max-width: 22rem; margin: 1rem auto 0; }
+  .meet2048 .m-bar [hidden] { display: none; }
   .meet2048 .m-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
   .meet2048 .m-board { position: relative; overflow: hidden; border-radius: 0.75rem; background: rgba(154, 106, 31, 0.1); padding: 0.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
   .meet2048 .m-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
