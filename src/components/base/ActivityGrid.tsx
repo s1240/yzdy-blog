@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { newYear } from '~/scripts/newyear'
 import { cn } from '~/lib/utils'
 import Tooltip, { TooltipProvider } from './Tooltip.tsx'
 
@@ -18,6 +19,10 @@ const FONT: Record<string, string[]> = {
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
   '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
   '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  '♡': ['0000000', '0000000', '0010100', '0011100', '0001000', '0000000', '0000000'],
+  '❥': ['0000000', '0000000', '0110110', '0111110', '0011100', '0001000', '0000000'],
   '♥': ['0000000', '0110110', '1111111', '1111111', '0111110', '0011100', '0001000'],
   ' ': ['0', '0', '0', '0', '0', '0', '0'],
 }
@@ -31,13 +36,38 @@ function toColumns(text: string) {
   })
   return columns
 }
-const TEXT = toColumns('♥ 2027')
+const BEFORE = '♥ 2027'
+// 2027 零点起到 1 月 3 日显示
+const NEW_YEAR_TEXT = '♥ YAYA'
+// 爱心由小变大的三帧（和大爱心同样 7 列宽）
+const HEARTS = [
+  toColumns('♡'),
+  toColumns('❥'),
+  toColumns('♥'),
+]
 const BLANK = '0000000'
 
 // 静态点阵：竖屏 35 列，宽屏 49 列，文字居中；上下各留 1 行，共 9 行
 function Board() {
   const ref = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState(35)
+  const [label, setLabel] = useState(BEFORE)
+  const [beat, setBeat] = useState(2)
+
+  useEffect(() => {
+    // 页面一直开着，到零点自动换字
+    const check = () => setLabel(newYear().phase === 'after' ? NEW_YEAR_TEXT : BEFORE)
+    check()
+    const timer = window.setInterval(check, 500)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // 小 → 中 → 大，大的多停一下再从小开始
+    const timer = window.setTimeout(() => setBeat((b) => (b + 1) % 3), beat === 2 ? 650 : 280)
+    return () => window.clearTimeout(timer)
+  }, [beat])
 
   useEffect(() => {
     const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 49 : 35)
@@ -46,13 +76,16 @@ function Board() {
     return () => window.removeEventListener('resize', fit)
   }, [])
 
+  const TEXT = toColumns(label)
+  // 文字开头的爱心换成当前这一帧
+  HEARTS[beat].forEach((column, i) => (TEXT[i] = column))
   const left = Math.floor((cols - TEXT.length) / 2)
 
   return (
     <div
       ref={ref}
       role="img"
-      aria-label="♥ 2027"
+      aria-label={label}
       className="grid w-full"
       style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2.5 : 1.5 }}
     >
