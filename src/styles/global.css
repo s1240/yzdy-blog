@@ -535,46 +535,6 @@ header ~ section.border-line { display: none; }
   /* 保留照片原色，不加统一滤镜 */
 }
 
-.twikoo .el-button--primary,
-.twikoo .el-button--primary.is-disabled {
-  background-color: hsl(var(--primary)) !important;
-  border-color: hsl(var(--primary)) !important;
-  color: hsl(var(--primary-foreground)) !important;
-  opacity: 1;
-}
-.dark .twikoo .el-button--primary,
-.dark .twikoo .el-button--primary.is-disabled {
-  background-color: hsl(var(--primary)) !important;
-  border-color: hsl(var(--primary)) !important;
-  color: hsl(var(--primary-foreground)) !important;
-}
-
-.twikoo .tk-icon,
-.twikoo .tk-action-link,
-.twikoo .tk-action-icon,
-.twikoo .tk-submit-action-icon,
-.twikoo .tk-submit-action-icon.__markdown {
-  color: hsl(var(--foreground)) !important;
-}
-.twikoo .tk-tag-green {
-  color: hsl(var(--primary)) !important;
-  background-color: hsl(var(--gold) / 0.12) !important;
-  border-color: hsl(var(--gold) / 0.5) !important;
-}
-.twikoo .tk-master .tk-nick,
-.twikoo .tk-nick:has(~ .tk-tag-green) { color: hsl(var(--primary)) !important; }
-.twikoo .tk-pagination-pager.__current {
-  color: hsl(var(--primary-foreground)) !important;
-  background-color: hsl(var(--primary)) !important;
-}
-.twikoo .el-button:not(.el-button--primary):hover,
-.twikoo a:hover {
-  color: hsl(var(--primary)) !important;
-  border-color: hsl(var(--gold) / 0.6) !important;
-}
-.twikoo .el-input__inner:focus,
-.twikoo .el-textarea__inner:focus { border-color: hsl(var(--gold)) !important; }
-
 ::selection {
   color: hsl(var(--foreground));
   background-color: hsl(var(--gold) / 0.28);
