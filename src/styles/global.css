@@ -381,9 +381,9 @@ span[class*="icon-[lucide--"] {
    * Change the brand hue/chroma/lightness here to retint all INA-owned
    * semantic colors. Dark mode keeps its own contrast-tuned chroma/lightness.
    */
-  --ina-brand-h: 208;
-  --ina-brand-s: 72%;
-  --ina-brand-l: 48%;
+  --ina-brand-h: 210;
+  --ina-brand-s: 92%;
+  --ina-brand-l: 60%;
 
   /* Light theme: derived from the master brand color. */
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
@@ -392,7 +392,7 @@ span[class*="icon-[lucide--"] {
   --foreground: calc(var(--ina-brand-h) - 18) 24% 17%;
   --primary: calc(var(--ina-brand-h) - 2) calc(var(--ina-brand-s) - 3%) calc(var(--ina-brand-l) - 5%);
   --primary-foreground: var(--ina-brand-h) 55% 97%;
-  --accent: calc(var(--ina-brand-h) - 4) 35% 86%;
+  --accent: calc(var(--ina-brand-h) - 4) 55% 88%;
   --accent-foreground: calc(var(--ina-brand-h) - 15) 32% 27%;
   --muted: calc(var(--ina-brand-h) - 4) 24% 91%;
   --muted-foreground: calc(var(--ina-brand-h) - 13) 13% 43%;
@@ -400,10 +400,10 @@ span[class*="icon-[lucide--"] {
   --line: calc(var(--ina-brand-h) - 9) 22% 76%;
   --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
   --shadow-color: calc(var(--ina-brand-h) - 18) 24% 15%;
-  --tag-bg: calc(var(--ina-brand-h) - 2) 38% 89%;
-  --tag-bg-hover: calc(var(--ina-brand-h) - 3) 35% 83%;
-  --tag-border: calc(var(--ina-brand-h) - 7) 25% 79%;
-  --tag-text: calc(var(--ina-brand-h) - 9) 37% 31%;
+  --tag-bg: calc(var(--ina-brand-h) - 2) 52% 90%;
+  --tag-bg-hover: calc(var(--ina-brand-h) - 3) 58% 84%;
+  --tag-border: calc(var(--ina-brand-h) - 7) 46% 76%;
+  --tag-text: calc(var(--ina-brand-h) - 9) 62% 30%;
   --skill-bg: calc(var(--ina-brand-h) - 4) 24% 91%;
   --scrollbar: calc(var(--ina-brand-h) - 1) 38% 48%;
   --scrollbar-bg: var(--page);
@@ -413,8 +413,8 @@ span[class*="icon-[lucide--"] {
 
 .dark {
   /* Share the single master hue; tune only saturation and lightness for dark-mode contrast. */
-  --ina-brand-s: 66%;
-  --ina-brand-l: 66%;
+  --ina-brand-s: 78%;
+  --ina-brand-l: 70%;
 
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
   --page: calc(var(--ina-brand-h) - 21) 24% 9%;
@@ -422,7 +422,7 @@ span[class*="icon-[lucide--"] {
   --foreground: calc(var(--ina-brand-h) - 1) 36% 91%;
   --primary: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
   --primary-foreground: calc(var(--ina-brand-h) - 20) 25% 12%;
-  --accent: calc(var(--ina-brand-h) - 19) 27% 22%;
+  --accent: calc(var(--ina-brand-h) - 19) 48% 25%;
   --accent-foreground: calc(var(--ina-brand-h) + 1) 57% 76%;
   --muted: calc(var(--ina-brand-h) - 20) 22% 17%;
   --muted-foreground: calc(var(--ina-brand-h) - 9) 18% 65%;
@@ -430,9 +430,9 @@ span[class*="icon-[lucide--"] {
   --line: calc(var(--ina-brand-h) - 14) 23% 32%;
   --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
   --shadow-color: calc(var(--ina-brand-h) - 20) 24% 4%;
-  --tag-bg: calc(var(--ina-brand-h) - 19) 24% 21%;
-  --tag-bg-hover: calc(var(--ina-brand-h) - 18) 25% 28%;
-  --tag-border: calc(var(--ina-brand-h) - 16) 22% 30%;
+  --tag-bg: calc(var(--ina-brand-h) - 19) 44% 23%;
+  --tag-bg-hover: calc(var(--ina-brand-h) - 18) 52% 30%;
+  --tag-border: calc(var(--ina-brand-h) - 16) 42% 34%;
   --tag-text: calc(var(--ina-brand-h) + 1) 57% 76%;
   --skill-bg: calc(var(--ina-brand-h) - 20) 22% 17%;
   --scrollbar: calc(var(--ina-brand-h) - 1) 35% 46%;
