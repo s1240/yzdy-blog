@@ -652,3 +652,226 @@ span[class*="icon-[lucide--"] {
 .ina-theme-toggle .ina-theme-icon-sun { display: none; }
 .dark .ina-theme-toggle .ina-theme-icon-moon { display: none; }
 .dark .ina-theme-toggle .ina-theme-icon-sun { display: inline-block; }
+
+
+/* =========================================================
+   INA 隐雅 · Guestbook editorial styling
+   Scoped to the Guestbook page only; article comments stay unchanged.
+   ========================================================= */
+.guestbook-page {
+  --guestbook-gold: hsl(var(--gold));
+  --guestbook-line: hsl(var(--gold) / 0.28);
+  --guestbook-surface: hsl(var(--background));
+  --guestbook-soft: hsl(var(--muted) / 0.72);
+}
+
+.guestbook-page #tcomment {
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
+
+.guestbook-page #tcomment .tk-submit,
+.guestbook-page #tcomment .tk-comments-container {
+  border: 1px solid var(--guestbook-line);
+  border-radius: 1rem;
+  background: var(--guestbook-surface);
+  box-shadow: 0 0.4rem 1.35rem hsl(22 28% 12% / 0.055);
+}
+
+.dark .guestbook-page #tcomment .tk-submit,
+.dark .guestbook-page #tcomment .tk-comments-container {
+  box-shadow: 0 0.5rem 1.5rem hsl(0 0% 0% / 0.16);
+}
+
+.guestbook-page #tcomment .tk-submit {
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.guestbook-page #tcomment .tk-comments-container {
+  padding: 0.5rem 1rem;
+}
+
+.guestbook-page #tcomment .tk-comment {
+  padding-block: 1rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.guestbook-page #tcomment .tk-comment:last-child {
+  border-bottom: 0;
+}
+
+.guestbook-page #tcomment .tk-avatar,
+.guestbook-page #tcomment .tk-avatar img,
+.guestbook-page #tcomment .tk-avatar-img,
+.guestbook-page #tcomment img.tk-avatar-img {
+  width: 2.65rem !important;
+  height: 2.65rem !important;
+  min-width: 2.65rem;
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+
+.guestbook-page #tcomment .tk-avatar {
+  overflow: hidden;
+  border: 1.5px solid hsl(var(--gold) / 0.72);
+  padding: 2px;
+  background: hsl(var(--accent));
+  box-shadow: 0 2px 8px hsl(22 28% 12% / 0.12);
+}
+
+.guestbook-page #tcomment .tk-avatar img {
+  display: block;
+  border: 0;
+}
+
+.guestbook-page #tcomment .tk-nick {
+  color: hsl(var(--foreground));
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.guestbook-page #tcomment .tk-time,
+.guestbook-page #tcomment .tk-meta {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.78rem;
+}
+
+.guestbook-page #tcomment .tk-content {
+  color: hsl(var(--foreground));
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.guestbook-page #tcomment .tk-content p {
+  margin-block: 0.35rem;
+}
+
+.guestbook-page #tcomment .tk-replies,
+.guestbook-page #tcomment .tk-reply {
+  border-left: 2px solid hsl(var(--gold) / 0.42);
+}
+
+.guestbook-page #tcomment .tk-replies {
+  margin-top: 0.75rem;
+  padding-left: 0.85rem;
+}
+
+.guestbook-page #tcomment .el-input__inner,
+.guestbook-page #tcomment .el-textarea__inner,
+.guestbook-page #tcomment input,
+.guestbook-page #tcomment textarea {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--muted) / 0.55) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.7rem !important;
+  box-shadow: none !important;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.guestbook-page #tcomment .el-input__inner,
+.guestbook-page #tcomment input {
+  min-height: 2.65rem;
+}
+
+.guestbook-page #tcomment .el-textarea__inner,
+.guestbook-page #tcomment textarea {
+  min-height: 7rem;
+  line-height: 1.75;
+  padding: 0.8rem 0.9rem;
+}
+
+.guestbook-page #tcomment .el-input__inner::placeholder,
+.guestbook-page #tcomment .el-textarea__inner::placeholder,
+.guestbook-page #tcomment input::placeholder,
+.guestbook-page #tcomment textarea::placeholder {
+  color: hsl(var(--muted-foreground) / 0.82);
+}
+
+.guestbook-page #tcomment .el-input__inner:focus,
+.guestbook-page #tcomment .el-textarea__inner:focus,
+.guestbook-page #tcomment input:focus,
+.guestbook-page #tcomment textarea:focus {
+  border-color: hsl(var(--gold)) !important;
+  background: hsl(var(--background)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--gold) / 0.13) !important;
+  outline: none;
+}
+
+.guestbook-page #tcomment .el-button,
+.guestbook-page #tcomment button {
+  border-radius: 0.65rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.guestbook-page #tcomment .el-button--primary,
+.guestbook-page #tcomment .el-button--primary.is-disabled {
+  color: hsl(var(--primary-foreground)) !important;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--gold))) !important;
+  border: 1px solid hsl(var(--gold) / 0.8) !important;
+  box-shadow: 0 3px 10px hsl(var(--gold) / 0.2);
+}
+
+.guestbook-page #tcomment .el-button--primary:not(.is-disabled):hover {
+  filter: brightness(1.06);
+  box-shadow: 0 5px 14px hsl(var(--gold) / 0.28);
+  transform: translateY(-1px);
+}
+
+.guestbook-page #tcomment .el-button:not(.el-button--primary) {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--accent) / 0.55) !important;
+  border: 1px solid hsl(var(--gold) / 0.32) !important;
+}
+
+.guestbook-page #tcomment .tk-icon,
+.guestbook-page #tcomment .tk-action-link,
+.guestbook-page #tcomment .tk-action-icon,
+.guestbook-page #tcomment .tk-submit-action-icon {
+  color: hsl(var(--primary)) !important;
+}
+
+.guestbook-page #tcomment .tk-tag,
+.guestbook-page #tcomment .tk-tag-green {
+  color: hsl(var(--primary)) !important;
+  background: hsl(var(--gold) / 0.12) !important;
+  border: 1px solid hsl(var(--gold) / 0.35) !important;
+  border-radius: 999px;
+  padding-inline: 0.5rem;
+}
+
+.guestbook-page #tcomment .tk-pagination,
+.guestbook-page #tcomment .tk-pagination-pager {
+  color: hsl(var(--foreground));
+}
+
+.guestbook-page #tcomment .tk-pagination-pager.__current {
+  color: hsl(var(--primary-foreground)) !important;
+  background: hsl(var(--primary)) !important;
+  border-radius: 0.45rem;
+}
+
+.guestbook-page #tcomment a:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+@media (max-width: 640px) {
+  .guestbook-page #tcomment .tk-submit {
+    padding: 0.75rem;
+    border-radius: 0.85rem;
+  }
+
+  .guestbook-page #tcomment .tk-comments-container {
+    padding-inline: 0.75rem;
+    border-radius: 0.85rem;
+  }
+
+  .guestbook-page #tcomment .tk-avatar,
+  .guestbook-page #tcomment .tk-avatar img,
+  .guestbook-page #tcomment .tk-avatar-img,
+  .guestbook-page #tcomment img.tk-avatar-img {
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+    min-width: 2.35rem;
+  }
+}
