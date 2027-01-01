@@ -43,6 +43,47 @@ This Skill is mandatory for every task that changes the visual presentation of t
 7. **Light and dark themes are a matched pair.** Every meaningful component state must remain legible and branded in both themes.
 8. **No unrelated regressions.** Change only the requested scope. Do not silently alter avatar shape, button dimensions, radii, spacing, layout, animation or component behavior during a color-only task.
 
+## 3. Global visual hierarchy and acceptance standard
+
+The Story page is the current reference for how INA combines distinctive details with a coherent editorial composition. Apply the same design judgment across the entire site. This section governs overall visual quality; component-specific rules below define intentional exceptions and must not be followed mechanically when they damage the page composition.
+
+### Global composition principles
+
+- **Whole before parts.** Judge every component in the context of its complete page and neighboring content. A component that looks refined in isolation is not successful if it disrupts the page's hierarchy, rhythm, balance or reading flow.
+- **Content establishes hierarchy.** The page title, section heading, body content and supporting metadata must have clearly differentiated roles. Give visual prominence according to meaning and importance, not because an element has a special component name.
+- **Proportion over arbitrary size rules.** Typography, spacing, alignment, line length and ornament must be judged in relation to nearby elements and the available viewport. Do not make labels tiny merely to classify them as metadata, and do not enlarge decorative details until they compete with the content.
+- **Editorial rhythm.** Maintain a deliberate balance of whitespace, text density, image scale and section transitions. Avoid both crowded stacks of badges/labels and large empty gaps that disconnect related content.
+- **Distinctiveness with restraint.** A page may have its own recognizable motif, typography or commemorative detail, but these should reinforce the INA visual language rather than create a separate design system.
+- **No decoration without purpose.** A number, label, icon, divider or badge must clarify structure, meaning or navigation. Do not add visual markers solely to make a layout appear more designed.
+- **Context-sensitive treatment.** Do not force every page or paragraph into the same component template. Reuse design principles and visual language, not identical decoration.
+
+### Numbering and labels
+
+- Use numbering only when the content has a genuine sequence, chapter, stage or navigational structure. Do not automatically number ordinary paragraphs or the first paragraph of an article/story.
+- Do not add labels such as “段落 01” merely as decoration. If a label does not help readers understand the content structure, omit it.
+- A number must remain visually connected to the title or item it identifies. Do not strand it on a separate line or detach it from its associated text.
+- Size numbers in proportion to the text they identify. A section/chapter index that sits beside a heading must be optically balanced with that heading; do not shrink it into an insignificant micro-label. For Story chapter headings, follow the specific same-font-size rule below.
+- Do not assume all numbering systems share the same style. Chapter numbers, list numbers, dates, counters and paragraph markers have different semantic roles and should be styled accordingly.
+
+### Mandatory whole-page visual acceptance
+
+Before considering a visual task complete, inspect the result at three levels:
+
+1. **Element level:** Is each changed element legible, correctly aligned and proportionate to its own content?
+2. **Page level:** Does it fit the surrounding title, text, images, whitespace and section rhythm? Is the reading order natural? Does any label, ornament or component compete with the main content?
+3. **Site level:** Does it belong to the same INA visual language as the other pages without erasing the page's legitimate individuality?
+
+Use these acceptance checks:
+- Hierarchy: the most important content is immediately recognizable; secondary labels remain secondary without becoming illegibly small.
+- Proportion: heading, number, body text, metadata, icons and controls have coherent relative scale and optical alignment.
+- Placement: elements appear where their meaning and reading order require; no decorative marker is inserted in an awkward position.
+- Rhythm: spacing and density feel intentional across consecutive sections; repeated patterns do not become monotonous or cluttered.
+- Cohesion: palette, typography, line work, icon weight, surfaces and shadows use the active INA design language.
+- Content fit: the design supports the actual text, story, photograph or function; content is not distorted to satisfy a component template.
+- Responsive integrity: the same hierarchy and balance survive mobile/desktop layouts and light/dark themes, with natural wrapping and no clipping or overflow.
+
+A task passes only when the changed element, its page composition and its site-wide consistency all pass. If a component-specific instruction conflicts with the whole-page composition, preserve the component's purpose but revise its treatment to restore balance; do not treat literal compliance with a component rule as proof of good design. Preserve the currently accepted visual appearance unless the requested change requires otherwise.
+
 ## 3. Color system
 
 Use the existing CSS custom properties as the source of truth. Prefer semantic variables over scattered hard-coded colors:
