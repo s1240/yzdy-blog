@@ -14,7 +14,7 @@ interface Props {
 
 const DAY = 24 * 60 * 60 * 1000
 
-// 7 行字模，上下各留一行呼吸空间
+// 点阵看板的 7 行字体
 const FONT: Record<string, string[]> = {
   '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
   '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
@@ -26,7 +26,7 @@ const FONT: Record<string, string[]> = {
   '♥': ['0000000', '0110110', '1111111', '1111111', '0111110', '0011100', '0001000'],
   ' ': ['0', '0', '0', '0', '0', '0', '0'],
 }
-
+// 把文字拆成一列一列（字与字之间空一列）
 function toColumns(text: string) {
   const columns: string[] = []
   Array.from(text).forEach((ch, i) => {
@@ -36,19 +36,19 @@ function toColumns(text: string) {
   })
   return columns
 }
-
 const BEFORE = '♥ 2027'
+// 2027 零点起显示 5 小时
 const NEW_YEAR_TEXT = '♥ YaYa'
 const NEW_YEAR_HOURS = 5
 const HEARTS = [toColumns('♡'), toColumns('❥'), toColumns('♥')]
 const BLANK = '0000000'
 
-// 精致暖金点阵：手机 35 列，宽屏 49 列，字标居中
+// 点阵列数和原配色保持不变，重点精修每个方格的边缘与表面
 function Board() {
   const ref = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState(35)
   const [label, setLabel] = useState(BEFORE)
-  const beat = 2
+  const beat = 2 // 爱心固定为完整形态，不再跳动
 
   useEffect(() => {
     const check = () => {
@@ -77,10 +77,7 @@ function Board() {
       role="img"
       aria-label={label}
       className="grid w-full"
-      style={{
-        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-        gap: cols > 35 ? 3 : 2,
-      }}
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2.5 : 1.5 }}
     >
       {Array.from({ length: cols * 9 }, (_, i) => {
         const column = TEXT[(i % cols) - left] ?? BLANK
@@ -89,12 +86,17 @@ function Board() {
         return (
           <div
             key={i}
-            style={{ aspectRatio: '1 / 1' }}
+            style={{
+              width: '100%',
+              aspectRatio: '1 / 1',
+              borderRadius: '22%',
+              boxShadow: lit
+                ? 'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.10)'
+                : 'inset 0 0 0 0.6px rgba(0,0,0,0.045)',
+            }}
             className={cn(
-              'rounded-[3px] transition-colors duration-300',
-              lit
-                ? 'bg-[#bd8735] shadow-[0_0_5px_rgba(189,135,53,0.24)]'
-                : 'bg-[#eeeae2] dark:bg-[#39352f]'
+              'transition-colors duration-300',
+              lit ? 'bg-[hsl(var(--foreground))]' : 'bg-[#ececef] dark:bg-[#33333a]'
             )}
           />
         )
@@ -103,11 +105,12 @@ function Board() {
   )
 }
 
-// Spotlight：默认点阵看板；点一下切换到写作记录
+// Spotlight：默认点阵看板；点一下切换到写作记录（固定日期范围，每列 7 天，有博客改动的日子点亮）
 export default function ActivityGrid({ activity, start, end, tooltipEnabled }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [log, setLog] = useState(false)
 
+  // 窄屏时横向滚动到今天所在的那一周
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
@@ -122,6 +125,7 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
     weeks[weeks.length - 1].push({ date, count: activity[date] ?? 0 })
   }
 
+  // 今天（北京时间），之后的日子还没到
   const today = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
 
   if (!log)
