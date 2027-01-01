@@ -156,15 +156,16 @@ Component guidance:
 
 ### Photos subtitle Day counter
 
-The **Day** label and its live numeric count mark an emotionally significant shared date and are an explicit, intentional exception to the general rule against decorative metadata chips. They must remain integrated into the INA · Oriental Gilded design system while receiving a distinct, refined capsule treatment.
+The **Day** label and its live numeric count mark an emotionally significant shared date. Treat this as a small **gilded date plaque**, not a generic pill badge or dashboard chip.
 
-- Present “Day” and its number together inside one compact, warm champagne-gold capsule: a subtle gold-tinted surface, a fine gold border, fully rounded capsule geometry and restrained spacing. It should feel meaningful and elegant, not like a generic dashboard badge.
-- Use existing INA semantic gold tokens with controlled transparency; avoid unrelated colors, heavy gradients, excessive glow or oversized padding.
-- Keep the capsule inline before the Photos subtitle, aligned cleanly with the subtitle baseline. Use the established typography, numeric font stack and tabular numerals; the number may carry slightly stronger weight.
-- Preserve the existing data source, start date and counting meaning. The `data-days-since` attribute must remain on the counter element because the page-load script uses it to refresh the displayed count for the current Beijing date.
-- Check legibility in light and dark themes and natural alignment/wrapping on mobile and desktop.
-- This specific Day capsule is an approved exception; it does not authorize adding similar capsules to ordinary dates, counts or metadata elsewhere.
-- When changing this component, inspect the actual Photos page markup and effective styles first. Do not invent selectors or override unrelated PageTitle styling.
+- Use a compact, softly squared plaque with a fine champagne-gold outline, a barely tinted warm-gold surface and a restrained inset hairline. Avoid fully rounded capsule geometry.
+- Build a deliberate three-part hierarchy: a tiny rotated diamond ornament, a small uppercase “DAY” label with generous tracking, then a fine vertical gold divider and a larger, confident serif numeral. The number is the focal point; the ornament is only a quiet accent.
+- Keep the plaque inline before the Photos subtitle and optically aligned with its baseline. Maintain compact dimensions so it reads as a refined date insignia rather than a button or card.
+- Use existing INA semantic gold tokens with controlled transparency. No unrelated colors, heavy gradients, metallic gloss, glow or oversized padding.
+- Preserve the existing start date, Beijing-date calculation and counting meaning. Keep `data-days-since` on the wrapper and update only the dedicated `[data-days-value]` element; never replace the wrapper's `textContent`, because that would destroy its internal ornament and typography.
+- Check contrast in light and dark themes and natural alignment/wrapping on mobile and desktop.
+- This specific Day plaque is an intentional commemorative exception; it does not authorize similar decoration for ordinary dates, counts or metadata elsewhere.
+- Inspect the actual Photos page markup and effective styles before editing. Do not alter unrelated PageTitle styling or the Photos subtitle layout.
 
 ### Inline metadata, counters and standalone labels
 
