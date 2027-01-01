@@ -711,7 +711,6 @@ span[class*="icon-[lucide--"] {
 }
 
 .ina-twikoo .tk-row.actions button.el-button.tk-send,
-.ina-twikoo .tk-row.actions button.el-button.tk-preview,
 .ina-twikoo .tk-row.actions button.el-button.tk-cancel,
 .ina-twikoo .tk-row.actions .el-button--primary {
   color: #FFF9EF !important;
@@ -720,12 +719,24 @@ span[class*="icon-[lucide--"] {
 }
 
 .ina-twikoo .tk-row.actions button.el-button.tk-send:hover,
-.ina-twikoo .tk-row.actions button.el-button.tk-preview:hover,
 .ina-twikoo .tk-row.actions button.el-button.tk-cancel:hover,
 .ina-twikoo .tk-row.actions .el-button--primary:hover {
   color: #FFFFFF !important;
   background-color: #A77D43 !important;
   border-color: #D7B77D !important;
+}
+
+/* Preview is secondary to Send: a lighter warm-gold surface. */
+.ina-twikoo .tk-row.actions button.el-button.tk-preview {
+  color: #76552C !important;
+  background-color: #F3E7D1 !important;
+  border-color: #DEC79F !important;
+}
+
+.ina-twikoo .tk-row.actions button.el-button.tk-preview:hover {
+  color: #5F421F !important;
+  background-color: #EAD8B7 !important;
+  border-color: #C6A46A !important;
 }
 
 .ina-twikoo .tk-row.actions button.el-button.is-disabled,
@@ -804,7 +815,6 @@ span[class*="icon-[lucide--"] {
 }
 
 .dark .ina-twikoo .tk-row.actions button.el-button.tk-send,
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview,
 .dark .ina-twikoo .tk-row.actions button.el-button.tk-cancel,
 .dark .ina-twikoo .tk-row.actions .el-button--primary {
   color: #21190F !important;
@@ -813,12 +823,24 @@ span[class*="icon-[lucide--"] {
 }
 
 .dark .ina-twikoo .tk-row.actions button.el-button.tk-send:hover,
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview:hover,
 .dark .ina-twikoo .tk-row.actions button.el-button.tk-cancel:hover,
 .dark .ina-twikoo .tk-row.actions .el-button--primary:hover {
   color: #21190F !important;
   background-color: #E1C18A !important;
   border-color: #F0D9AC !important;
+}
+
+/* Keep Preview visibly secondary in dark mode as well. */
+.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview {
+  color: #E9D5AE !important;
+  background-color: #493A25 !important;
+  border-color: #80643B !important;
+}
+
+.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview:hover {
+  color: #F5E5C5 !important;
+  background-color: #5A472D !important;
+  border-color: #A98750 !important;
 }
 
 .dark .ina-twikoo .tk-tag,
