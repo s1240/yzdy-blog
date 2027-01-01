@@ -1166,30 +1166,30 @@ function getUaVersionDetails (ua) {
   let os = ''
   let browserVersion = ''
 
-  let match = value.match(/(?:iPhone|iPad|iPod).*?OS (\\d+(?:[._]\\d+){0,2})/i) ||
-    value.match(/CPU(?: iPhone)? OS (\\d+(?:[._]\\d+){0,2})/i)
+  let match = value.match(/(?:iPhone|iPad|iPod).*?OS (\d+(?:[._]\d+){0,2})/i) ||
+    value.match(/CPU(?: iPhone)? OS (\d+(?:[._]\d+){0,2})/i)
   if (match) {
     os = `iOS ${match[1].replace(/_/g, '.')}`
-  } else if ((match = value.match(/Android[ /-](\\d+(?:\\.\\d+){0,2})/i))) {
+  } else if ((match = value.match(/Android[ /-](\d+(?:\.\d+){0,2})/i))) {
     os = `Android ${match[1]}`
-  } else if ((match = value.match(/Windows NT (\\d+\\.\\d+)/i))) {
+  } else if ((match = value.match(/Windows NT (\d+\.\d+)/i))) {
     const windowsVersions = { '10.0': 'Windows 10', '6.3': 'Windows 8.1', '6.2': 'Windows 8', '6.1': 'Windows 7' }
     // NT 10.0 在 Windows 10/11 上都可能出现，不能据此断言具体是哪一代。
     os = windowsVersions[match[1]] || `Windows NT ${match[1]}`
-  } else if ((match = value.match(/Mac OS X (\\d+(?:[._]\\d+){1,2})/i))) {
+  } else if ((match = value.match(/Mac OS X (\d+(?:[._]\d+){1,2})/i))) {
     os = `macOS ${match[1].replace(/_/g, '.')}`
-  } else if ((match = value.match(/HarmonyOS?[ /-]?(\\d+(?:\\.\\d+)*)/i))) {
+  } else if ((match = value.match(/HarmonyOS?[ /-]?(\d+(?:\.\d+)*)/i))) {
     os = `HarmonyOS ${match[1]}`
   }
 
   const browserPatterns = [
-    /(?:EdgA?|EdgiOS|Edge)\\/(\\d+(?:\\.\\d+)*)/i,
-    /(?:OPR|Opera)\\/(\\d+(?:\\.\\d+)*)/i,
-    /SamsungBrowser\\/(\\d+(?:\\.\\d+)*)/i,
-    /(?:CriOS|Chrome)\\/(\\d+(?:\\.\\d+)*)/i,
-    /(?:FxiOS|Firefox)\\/(\\d+(?:\\.\\d+)*)/i,
-    /Version\\/(\\d+(?:\\.\\d+)*).*Safari\\//i,
-    /(?:MSIE |rv:)(\\d+(?:\\.\\d+)*).*?(?:Trident|;)/i
+    /(?:EdgA?|EdgiOS|Edge)\/(\d+(?:\.\d+)*)/i,
+    /(?:OPR|Opera)\/(\d+(?:\.\d+)*)/i,
+    /SamsungBrowser\/(\d+(?:\.\d+)*)/i,
+    /(?:CriOS|Chrome)\/(\d+(?:\.\d+)*)/i,
+    /(?:FxiOS|Firefox)\/(\d+(?:\.\d+)*)/i,
+    /Version\/(\d+(?:\.\d+)*).*Safari\//i,
+    /(?:MSIE |rv:)(\d+(?:\.\d+)*).*?(?:Trident|;)/i
   ]
   for (const pattern of browserPatterns) {
     match = value.match(pattern)
@@ -1209,8 +1209,8 @@ function applyUaVersionDetails (comments, sourceComments, config) {
     if (!source || !source.ua) return
     const details = getUaVersionDetails(source.ua)
     // 只有当前解析结果没有版本号时才补齐，避免覆盖 Bowser 已识别的更友好名称/版本。
-    if (details.os && !/\\d/.test(comment.os || '')) comment.os = details.os
-    if (details.browserVersion && !/\\d/.test(comment.browser || '')) {
+    if (details.os && !/\d/.test(comment.os || '')) comment.os = details.os
+    if (details.browserVersion && !/\d/.test(comment.browser || '')) {
       comment.browser = [comment.browser, details.browserVersion].filter(Boolean).join(' ')
     }
   }
