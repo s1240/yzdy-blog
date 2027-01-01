@@ -570,51 +570,67 @@ span[class*="icon-[lucide--"] {
    INA · Oriental Gilt design tokens and global refinements
    ========================================================= */
 :root {
-  --page: 34 31% 90%;
-  --background: 38 44% 96%;
-  --foreground: 20 24% 17%;
-  --gold: 38 48% 43%;
-  --primary: 36 45% 38%;
-  --primary-foreground: 38 55% 97%;
-  --accent: 34 35% 86%;
-  --accent-foreground: 23 32% 27%;
-  --muted: 34 24% 91%;
-  --muted-foreground: 25 13% 43%;
-  --border: 31 22% 82%;
-  --line: 29 22% 76%;
-  --ring: 38 48% 43%;
-  --tag-bg: 36 38% 89%;
-  --tag-bg-hover: 35 35% 83%;
-  --tag-border: 31 25% 79%;
-  --tag-text: 29 37% 31%;
-  --skill-bg: 34 24% 91%;
-  --scrollbar: 37 38% 48%;
-  --scrollbar-bg: 34 31% 90%;
+  /*
+   * INA master palette controls (HSL channels).
+   * Change the brand hue/chroma/lightness here to retint all INA-owned
+   * semantic colors. Dark mode keeps its own contrast-tuned chroma/lightness.
+   */
+  --ina-brand-h: 38;
+  --ina-brand-s: 48%;
+  --ina-brand-l: 43%;
+
+  /* Light theme: derived from the master brand color. */
+  --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --page: calc(var(--ina-brand-h) - 4) 31% 90%;
+  --background: var(--ina-brand-h) 44% 96%;
+  --foreground: calc(var(--ina-brand-h) - 18) 24% 17%;
+  --primary: calc(var(--ina-brand-h) - 2) calc(var(--ina-brand-s) - 3%) calc(var(--ina-brand-l) - 5%);
+  --primary-foreground: var(--ina-brand-h) 55% 97%;
+  --accent: calc(var(--ina-brand-h) - 4) 35% 86%;
+  --accent-foreground: calc(var(--ina-brand-h) - 15) 32% 27%;
+  --muted: calc(var(--ina-brand-h) - 4) 24% 91%;
+  --muted-foreground: calc(var(--ina-brand-h) - 13) 13% 43%;
+  --border: calc(var(--ina-brand-h) - 7) 22% 82%;
+  --line: calc(var(--ina-brand-h) - 9) 22% 76%;
+  --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --tag-bg: calc(var(--ina-brand-h) - 2) 38% 89%;
+  --tag-bg-hover: calc(var(--ina-brand-h) - 3) 35% 83%;
+  --tag-border: calc(var(--ina-brand-h) - 7) 25% 79%;
+  --tag-text: calc(var(--ina-brand-h) - 9) 37% 31%;
+  --skill-bg: calc(var(--ina-brand-h) - 4) 24% 91%;
+  --scrollbar: calc(var(--ina-brand-h) - 1) 38% 48%;
+  --scrollbar-bg: var(--page);
   --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", serif;
   --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-numeric: "GeistMono", "SFMono-Regular", Consolas, monospace;
 }
+
 .dark {
-  --page: 18 24% 9%;
-  --background: 19 25% 12%;
-  --foreground: 38 36% 91%;
-  --gold: 39 54% 61%;
-  --primary: 39 54% 61%;
-  --primary-foreground: 19 25% 12%;
-  --accent: 20 27% 22%;
-  --accent-foreground: 40 57% 76%;
-  --muted: 19 22% 17%;
-  --muted-foreground: 30 18% 65%;
-  --border: 23 21% 27%;
-  --line: 25 23% 32%;
-  --ring: 39 54% 61%;
-  --tag-bg: 20 24% 21%;
-  --tag-bg-hover: 21 25% 28%;
-  --tag-border: 23 22% 30%;
-  --tag-text: 40 57% 76%;
-  --skill-bg: 19 22% 17%;
-  --scrollbar: 38 35% 46%;
-  --scrollbar-bg: 18 24% 9%;
+  /* Dark brand is contrast-tuned independently; keep its hue aligned to the light brand. */
+  --ina-brand-h: 39;
+  --ina-brand-s: 54%;
+  --ina-brand-l: 61%;
+
+  --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --page: calc(var(--ina-brand-h) - 21) 24% 9%;
+  --background: calc(var(--ina-brand-h) - 20) 25% 12%;
+  --foreground: calc(var(--ina-brand-h) - 1) 36% 91%;
+  --primary: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --primary-foreground: calc(var(--ina-brand-h) - 20) 25% 12%;
+  --accent: calc(var(--ina-brand-h) - 19) 27% 22%;
+  --accent-foreground: calc(var(--ina-brand-h) + 1) 57% 76%;
+  --muted: calc(var(--ina-brand-h) - 20) 22% 17%;
+  --muted-foreground: calc(var(--ina-brand-h) - 9) 18% 65%;
+  --border: calc(var(--ina-brand-h) - 16) 21% 27%;
+  --line: calc(var(--ina-brand-h) - 14) 23% 32%;
+  --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --tag-bg: calc(var(--ina-brand-h) - 19) 24% 21%;
+  --tag-bg-hover: calc(var(--ina-brand-h) - 18) 25% 28%;
+  --tag-border: calc(var(--ina-brand-h) - 16) 22% 30%;
+  --tag-text: calc(var(--ina-brand-h) + 1) 57% 76%;
+  --skill-bg: calc(var(--ina-brand-h) - 20) 22% 17%;
+  --scrollbar: calc(var(--ina-brand-h) - 1) 35% 46%;
+  --scrollbar-bg: var(--page);
 }
 @theme {
   --font-serif: var(--font-display);
