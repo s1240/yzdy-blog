@@ -15,8 +15,8 @@ import type {
 export const SITE: Site = {
   title: 'INA.隐雅博客',
   description:
-    '大隐隐于市　至雅雅于心',
-  website: 'https://blog.186023.xyz',
+    '大隐隐于市，至雅存于心。记录生活，收藏时光，沉淀思想。',
+  website: 'https://blog.186033.xyz',
   lang: 'zh-CN',
   base: '/',
   author: 'DingYin',
@@ -43,14 +43,14 @@ export const HEADER_LINKS: Link[] = [
     url: '/photos',
   },
   {
-    name: 'Guestbook',
+    name: 'Guest',
     url: '/guestbook',
   },
 ]
 
 export const FOOTER_LINKS: Link[] = [
   {
-    name: 'xyz',
+    name: 'INA',
     url: '/',
   },
   {
@@ -106,34 +106,34 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
     {
       direction: 'left',
       skills: [
-        { name: '徒步', icon: 'icon-[mdi--hiking]' },
-        { name: '摄影', icon: 'icon-[tabler--camera]' },
-        { name: '访寺', icon: 'icon-[mdi--temple-buddhist]' },
-        { name: '鲜花', icon: 'icon-[lucide--rose]' },
-        { name: '绿植', icon: 'icon-[tabler--plant-2]' },
-        { name: '闲逛', icon: 'icon-[tabler--walk]' },
+        { name: '徒步', icon: 'icon-[lucide--mountain]' },
+        { name: '摄影', icon: 'icon-[lucide--camera]' },
+        { name: '访寺', icon: 'icon-[lucide--landmark]' },
+        { name: '鲜花', icon: 'icon-[lucide--flower-2]' },
+        { name: '绿植', icon: 'icon-[lucide--sprout]' },
+        { name: '闲逛', icon: 'icon-[lucide--footprints]' },
       ],
     },
     {
       direction: 'right',
       skills: [
-        { name: 'Writing', icon: 'icon-[tabler--pencil]' },
-        { name: '读书', icon: 'icon-[tabler--book]' },
-        { name: 'Digital', icon: 'icon-[tabler--device-laptop]' },
-        { name: '博客', icon: 'icon-[tabler--world]' },
-        { name: 'AI Tech', icon: 'icon-[tabler--robot]' },
-        { name: '旅游', icon: 'icon-[tabler--plane]' },
+        { name: 'Writing', icon: 'icon-[lucide--pen-line]' },
+        { name: '读书', icon: 'icon-[lucide--book-open]' },
+        { name: 'Digital', icon: 'icon-[lucide--laptop]' },
+        { name: '博客', icon: 'icon-[lucide--globe]' },
+        { name: 'AI Tech', icon: 'icon-[lucide--bot]' },
+        { name: '旅游', icon: 'icon-[lucide--plane]' },
       ],
     },
     {
       direction: 'left',
       skills: [
-        { name: '厨艺', icon: 'icon-[tabler--chef-hat]' },
-        { name: '家居', icon: 'icon-[tabler--home]' },
-        { name: 'Sports', icon: 'icon-[tabler--run]' },
-        { name: '健康', icon: 'icon-[tabler--heartbeat]' },
-        { name: '地铁', icon: 'icon-[mdi--subway-variant]' },
-        { name: '通信', icon: 'icon-[tabler--broadcast]' },
+        { name: '厨艺', icon: 'icon-[lucide--chef-hat]' },
+        { name: '家居', icon: 'icon-[lucide--house]' },
+        { name: 'Sports', icon: 'icon-[lucide--activity]' },
+        { name: '健康', icon: 'icon-[lucide--heart-pulse]' },
+        { name: '地铁', icon: 'icon-[lucide--train-front]' },
+        { name: '通信', icon: 'icon-[lucide--radio-tower]' },
       ],
     },
   ],
@@ -156,8 +156,8 @@ export const GITHUB_CONFIG: GithubConfig = {
 //--- Posts Page Config ---
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
-  description: 'Posts by DingYin',
-  introduce: 'Mountain walks, life in Chongqing, digital tinkering and everyday essays.',
+  description: 'Collected writings on life, work, journeys and quiet reflections.',
+  introduce: 'Notes from everyday life, journeys through Chongqing, thoughtful discoveries and moments worth keeping.',
   author: 'DingYin',
   homePageConfig: {
     size: 5,
@@ -193,14 +193,14 @@ export const COMMENT_CONFIG: CommentConfig = {
 
 export const TAGS_CONFIG: TagsConfig = {
   title: 'Tags',
-  description: 'All tags of Posts',
-  introduce: 'Browse all posts grouped by topics, tech stacks, and tags.',
+  description: 'Explore the themes behind the stories.',
+  introduce: 'A quiet index of interests, ideas and moments collected over time.',
 }
 
 export const PHOTOS_CONFIG: PhotosConfig = {
   title: 'Photos',
-  description: 'Here I will record some photos taken in daily life.',
-  introduce: 'Capturing the lovely, interesting moments of life.',
+  description: 'A collection of moments from everyday life.',
+  introduce: 'Small scenes, familiar places and memories worth keeping.',
   pageSize: 8, // 每页显示几个相册
 }
 
