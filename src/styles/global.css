@@ -326,11 +326,7 @@ main section.border-line > div:only-child:empty { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.4rem;
-  background: hsl(var(--tag-bg));
-  color: hsl(var(--primary));
+  color: hsl(var(--gold));
 }
 .title-arrow {
   margin-left: 0.4rem;
@@ -501,11 +497,7 @@ header ~ section.border-line { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.4rem;
-  background: hsl(var(--tag-bg));
-  color: hsl(var(--primary));
+  color: hsl(var(--gold));
 }
 
 .title-arrow {
