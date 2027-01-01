@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-// 点击后切换到另一种主题；图标始终表示“可切换到的目标主题”。
+// 图标表示可切换到的目标主题：浅色显示月亮，深色显示太阳。
 const ThemeToggle = () => {
   const handleClick = () => {
     const toDark = !document.documentElement.classList.contains('dark')
@@ -24,12 +24,12 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={handleClick}
-      className="relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90"
+      className="ina-theme-toggle relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90"
       aria-label="切换深浅色主题"
       title="切换深浅色主题"
     >
-      <span className="icon-[lucide--moon] size-5 dark:hidden" aria-hidden="true"></span>
-      <span className="icon-[lucide--sun] size-5 hidden dark:inline-block" aria-hidden="true"></span>
+      <span className="ina-theme-icon-moon icon-[lucide--moon] size-5" aria-hidden="true"></span>
+      <span className="ina-theme-icon-sun icon-[lucide--sun] size-5" aria-hidden="true"></span>
     </button>
   )
 }
