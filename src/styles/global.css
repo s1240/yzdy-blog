@@ -382,30 +382,30 @@ span[class*="icon-[lucide--"] {
    * semantic colors. Dark mode keeps its own contrast-tuned chroma/lightness.
    */
   --ina-brand-h: 210;
-  --ina-brand-s: 92%;
-  --ina-brand-l: 60%;
+  --ina-brand-s: 100%;
+  --ina-brand-l: 56%;
 
   /* Light theme: derived from the master brand color. */
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --page: calc(var(--ina-brand-h) - 4) 31% 90%;
-  --background: var(--ina-brand-h) 44% 96%;
-  --foreground: calc(var(--ina-brand-h) - 18) 24% 17%;
+  --page: 0 0% 95%;
+  --background: 0 0% 99%;
+  --foreground: 220 18% 15%;
   --primary: calc(var(--ina-brand-h) - 2) calc(var(--ina-brand-s) - 3%) calc(var(--ina-brand-l) - 5%);
   --primary-foreground: var(--ina-brand-h) 55% 97%;
-  --accent: calc(var(--ina-brand-h) - 4) 55% 88%;
-  --accent-foreground: calc(var(--ina-brand-h) - 15) 32% 27%;
-  --muted: calc(var(--ina-brand-h) - 4) 24% 91%;
-  --muted-foreground: calc(var(--ina-brand-h) - 13) 13% 43%;
-  --border: calc(var(--ina-brand-h) - 7) 22% 82%;
-  --line: calc(var(--ina-brand-h) - 9) 22% 76%;
+  --accent: 210 65% 93%;
+  --accent-foreground: 215 70% 28%;
+  --muted: 210 12% 95%;
+  --muted-foreground: 215 10% 43%;
+  --border: 215 12% 86%;
+  --line: 215 12% 80%;
   --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --shadow-color: calc(var(--ina-brand-h) - 18) 24% 15%;
-  --tag-bg: calc(var(--ina-brand-h) - 2) 52% 90%;
-  --tag-bg-hover: calc(var(--ina-brand-h) - 3) 58% 84%;
-  --tag-border: calc(var(--ina-brand-h) - 7) 46% 76%;
-  --tag-text: calc(var(--ina-brand-h) - 9) 62% 30%;
-  --skill-bg: calc(var(--ina-brand-h) - 4) 24% 91%;
-  --scrollbar: calc(var(--ina-brand-h) - 1) 38% 48%;
+  --shadow-color: 220 18% 15%;
+  --tag-bg: 210 70% 94%;
+  --tag-bg-hover: 210 75% 88%;
+  --tag-border: 210 55% 80%;
+  --tag-text: 215 80% 30%;
+  --skill-bg: 210 12% 95%;
+  --scrollbar: 210 80% 48%;
   --scrollbar-bg: var(--page);
   --font-display: var(--font-serif);
   --font-numeric: var(--font-mono);
