@@ -840,7 +840,6 @@ image-figure-polaroid {
 .markdown h2 { font-size: clamp(1.45rem, 3vw, 1.7rem); }
 .markdown h3 { font-size: clamp(1.2rem, 2.5vw, 1.35rem); }
 .markdown p { margin-block: 1.15em; }
-.markdown :is(ul,ol) { padding-inline-start: 0.15rem; }
 .markdown blockquote {
   border-inline-start: 2px solid hsl(var(--gold) / 0.62);
   background: hsl(var(--accent) / 0.28);
@@ -853,7 +852,6 @@ image-figure-polaroid {
   border-radius: 0.8rem;
   box-shadow: 0 0.35rem 1rem hsl(22 26% 12% / 0.08);
 }
-.dark .markdown img:not(.noDarken) { filter: brightness(0.9) contrast(1.04); }
 .markdown hr { border-color: hsl(var(--line) / 0.85); }
 .markdown a:not(.card-github) { text-underline-offset: 0.2em; }
 .markdown .callout[data-callout="tip"] { --accent: #a58a55; }
