@@ -606,7 +606,7 @@ const { manual = false, countdown = false, sunriseOnly = false } = Astro.props
       const close = ease((t - 4) / 1.2)
       him({ x: 38, dir: 1, front: [9, 16] })
       her({ x: 57, dir: 1, back: [-9, 15], lean: close ? -close * 5 : undefined })
-      if (t > 2.6) bubble(extra, '第一缕光', 72, 50, (t - 2.6) / 0.4)
+      if (t > 2.6) bubble(extra, '快看太阳出来了', 72, 50, (t - 2.6) / 0.4)
       if (t > 5.4) bubble(extra, '真好看', 118, 68, (t - 5.4) / 0.4)
       if (t > 6.6) heart(extra, 50, 72 - (t - 6.6) * 2, 1, ease((t - 6.6) / 0.6), '#ff5c84')
     }
