@@ -1,23 +1,23 @@
 ---
 name: ina-gilded-aesthetics
-description: Apply and maintain the INA 隐雅博客's 东方鎏金 visual design system across INA-owned Astro pages and components. Use for visual audits, styling, master-color palettes, typography, navigation, cards, article pages, the Guestbook outer page, responsive behavior, and light/dark theme consistency; exclude third-party component internals from first-phase palette changes.
+description: Apply and maintain the INA 美学 visual design system across INA 隐雅博客 pages and components. Use for visual audits, styling, master-color palettes, typography, navigation, cards, article pages, the Guestbook outer page, responsive behavior, and light/dark theme consistency; exclude third-party component internals from first-phase palette changes.
 ---
 
-# INA · 东方鎏金美学 Skill
+# INA 美学 Skill
 
 ## 1. Purpose and identity
 
 This Skill is the canonical visual-design and implementation standard for **INA 隐雅博客**.
 
-- Chinese name: **INA · 东方鎏金美学**
-- English name: **INA · Oriental Gilded Aesthetics**
-- Skill identifier: `ina-gilded-aesthetics`
+- Official Skill name: **INA 美学 Skill**
+- English name: **INA Aesthetics Skill**
+- Skill identifier: `ina-gilded-aesthetics` (stable internal path/identifier; not the displayed Skill name)
 - Brand spelling: **INA**. The Chinese name is **隐雅** (never 阴雅).
 - Brand character: 东方雅韵、温润、精致、克制的华丽感；有辨识度，耐看，不俗艳。
 - Brand phrase: **大隐隐于市，至雅存于心。**
 - English phrase: **Hidden in the World, Grace Within.**
 
-The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic.
+The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic. The master color is variable and may be changed by explicit user instruction; the design principles and visual identity remain consistent when the palette changes.
 
 ## 2. Global design governance (highest-priority rule)
 
@@ -33,8 +33,8 @@ This Skill is mandatory for every task that changes the visual presentation of t
 ## 3. Design principles
 
 1. **Consistency before novelty.** A new component must look like it belongs to the existing site.
-2. **Elegant restraint.** Use gold for emphasis, active states, fine borders and small details. Avoid excessive gradients, glow, bevels and ornamental clutter.
-3. **Warm, readable surfaces.** Prefer warm porcelain and walnut/espresso neutrals. Do not introduce blue-toned palettes or washed-out pale-yellow backgrounds.
+2. **Elegant restraint.** Use the currently selected brand accent for emphasis, active states, fine borders and small details. Avoid excessive gradients, glow, bevels and ornamental clutter.
+3. **Cohesive, readable surfaces.** Use the active INA palette with clear hierarchy and readable contrast. Do not introduce unrelated color families or washed-out low-contrast backgrounds.
 4. **Content first.** Typography, line length, contrast and spacing must support comfortable reading.
 5. **Real assets stay real.** Do not recolor, distort, crop destructively or add filters to photographs unless explicitly requested. Preserve the original character of user-provided images.
 6. **Responsive by default.** Check mobile and desktop layouts; do not solve wrapping issues by shrinking text without evidence.
@@ -48,12 +48,12 @@ Use the existing CSS custom properties as the source of truth. Prefer semantic v
 - `--page`: outer page canvas
 - `--background`: main content/surface
 - `--foreground`: primary text
-- `--gold`: signature gold accent
+- `--gold`: signature accent token (its actual hue follows the active palette)
 - `--primary` / `--primary-foreground`: primary actions and emphasis
 - `--accent` / `--accent-foreground`: subtle highlighted surfaces
 - `--muted` / `--muted-foreground`: secondary surfaces and text
 - `--border`, `--line`, `--ring`: borders, dividers and focus indication
-- `--shadow-color`: theme-aware warm shadow tint for cards, image frames and elevation
+- `--shadow-color`: theme-aware shadow tint for cards, image frames and elevation
 - `--tag-bg`, `--tag-bg-hover`, `--tag-border`, `--tag-text`: tags and chips
 - `--scrollbar`, `--scrollbar-bg`: scrollbar accents
 
@@ -83,11 +83,11 @@ When the user names a new master color (for example, “全站主色改为翡翠
 
 1. Resolve the requested color to an explicit HSL hue, saturation and lightness. If the name is ambiguous, ask which shade they mean instead of guessing.
 2. Change the master HSL channels in both light and dark theme definitions. Keep the hue consistent; tune dark-mode saturation/lightness separately for contrast.
-3. Preserve the semantic role of every token: page/background remain quiet surfaces, foreground remains readable, gold/primary remain accents and actions, border/line remain subtle. Do not tint every surface with the same strong color.
+3. Preserve the semantic role of every token: page/background remain quiet surfaces, foreground remains readable, primary/accent remain emphasis and actions, border/line remain subtle. Do not tint every surface with the same strong color.
 4. Verify contrast for normal text, small text, controls, focus indicators and disabled states in both themes. Adjust derived token offsets only when contrast or visual hierarchy requires it.
-5. Keep the default INA Oriental Gilt palette unchanged unless the user explicitly requests a palette switch.
+5. Keep the current default INA palette unchanged unless the user explicitly requests a palette switch.
 
-This is a source-controlled palette workflow, not a browser-side arbitrary color picker. The user may name a color in natural language; Codex must resolve it to explicit HSL channel values, update the two master definitions and verify the derived palette.
+This is a source-controlled palette workflow, not a browser-side arbitrary color picker. The user may name a color in natural language; the coding agent must resolve it to explicit HSL channel values, update the master definitions and verify the derived palette.
 
 ### Twikoo legacy color reference (out of first-phase scope)
 
@@ -104,7 +104,6 @@ The following values document the existing Twikoo skin only. They are not part o
 
 For a separately authorized **Twikoo color-only** request outside the first-phase palette scope, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
 
-
 ### First-phase scope boundary
 
 The first phase of the master-color system covers **INA-owned code and components only**:
@@ -117,11 +116,10 @@ The first phase of the master-color system covers **INA-owned code and component
 
 If a third-party component is visually embedded inside an included page, theme only the INA-owned container around it; leave the third-party component's own internals untouched.
 
-
 ### Color ownership: interface versus illustration
 
 - INA-owned interface colors must use the semantic palette: page/surface backgrounds, text, borders, controls, tooltips, image-frame surfaces, timeline outlines and elevation shadows.
-- Use `--shadow-color` for warm, theme-aware shadows; do not leave component shadows tied to a fixed brown hue or invert them into pale shadows in dark mode.
+- Use `--shadow-color` for theme-aware shadows; do not leave component shadows tied to a fixed hue or invert them into pale shadows in dark mode.
 - Preserve intentional artwork palettes in authored SVG illustrations and animated scenes (for example, character skin/clothing, flowers, props, game icon artwork and story-scene lighting). These are illustration colors, not interface palette tokens. Do not flatten or recolor them when switching the site's master color.
 - Preserve semantic status colors where their meaning depends on the status (for example warning, caution, error, success and syntax-highlighting palettes), unless the user explicitly asks to redesign those semantics.
 - Preserve purpose-built game palettes where color communicates game state, progression or tile values (for example the traditional-color progression in Meet2048). Theme the surrounding board, controls and overlays with INA tokens, but do not replace the game's value colors with the site's master color.
@@ -159,14 +157,14 @@ Apply the same design logic across:
 
 Component guidance:
 
-- Use restrained champagne/antique gold for active, hover and focus accents.
-- Use warm neutral surfaces and espresso text in light mode; walnut/espresso surfaces and warm ivory text in dark mode.
+- Use restrained accents from the active INA palette for active, hover and focus states.
+- Use surfaces and text colors derived from the active palette while maintaining readable contrast.
 - Keep icon family, optical weight, alignment and stroke style consistent.
 - Buttons should have clear hierarchy and accessible contrast, without changing established geometry unless explicitly requested.
-- Buttons with different action priority must be visually distinguishable. In Twikoo comment actions, **Send** is the primary filled INA-gold action; **Preview** is secondary and must use a visibly lighter, softer warm-gold surface in light mode and a muted bronze surface in dark mode. Preserve button dimensions and interaction behavior.
+- Buttons with different action priority must be visually distinguishable. In Twikoo comment actions, **Send** is the primary filled INA action; **Preview** is secondary and must use a visibly softer surface. Preserve button dimensions and interaction behavior.
 - Preserve visitor-uploaded avatar geometry unless explicitly requested otherwise. On the Guestbook, generated fallback/cartoon avatars must use a square silhouette to match the established square comment-avatar treatment; mark and style only the generated fallback avatar, not user-uploaded avatars or unrelated profile images.
 - Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
-- Photo framing may use a subtle gold edge and warm shadow, but photographs themselves should retain their natural colors.
+- Photo framing may use a subtle edge and palette-derived shadow, but photographs themselves should retain their natural colors.
 
 ### Story chapter headings
 
@@ -176,12 +174,12 @@ Component guidance:
 
 ### Photos subtitle Day counter
 
-The **Day** label and its live numeric count mark an emotionally significant shared date. Treat this as a small **gilded date plaque**, not a generic pill badge or dashboard chip.
+The **Day** label and its live numeric count mark an emotionally significant shared date. Treat this as a small commemorative date plaque, not a generic pill badge or dashboard chip.
 
-- Use a compact, softly squared plaque with a fine champagne-gold outline, a barely tinted warm-gold surface and a restrained inset hairline. Avoid fully rounded capsule geometry.
-- Begin with a refined commemorative icon: a delicate heart outline paired with a tiny star accent, rendered as a restrained gold line icon. Follow it with a small uppercase “DAY” label and a larger, confident serif numeral. Keep “DAY” and the number close together with a compact natural gap; do not insert a vertical divider or other separator. The number is the focal point; the icon is only a quiet accent.
+- Use a compact, softly squared plaque with a fine border, a barely tinted surface and a restrained inset hairline. Avoid fully rounded capsule geometry.
+- Begin with a refined commemorative icon: a delicate heart outline paired with a tiny star accent, rendered as a restrained line icon. Follow it with a small uppercase “DAY” label and a larger, confident serif numeral. Keep “DAY” and the number close together with a compact natural gap; do not insert a vertical divider or other separator. The number is the focal point; the icon is only a quiet accent.
 - Keep the plaque inline before the Photos subtitle and optically aligned with its baseline. Maintain compact dimensions so it reads as a refined date insignia rather than a button or card.
-- Use existing INA semantic gold tokens with controlled transparency. No unrelated colors, heavy gradients, metallic gloss, glow or oversized padding.
+- Use existing INA semantic tokens with controlled transparency. No unrelated colors, heavy gradients, metallic gloss, glow or oversized padding.
 - Preserve the existing start date, Beijing-date calculation and counting meaning. Keep `data-days-since` on the wrapper and update only the dedicated `[data-days-value]` element; never replace the wrapper's `textContent`, because that would destroy its internal ornament and typography.
 - Check contrast in light and dark themes and natural alignment/wrapping on mobile and desktop.
 - This specific Day plaque is an intentional commemorative exception; it does not authorize similar decoration for ordinary dates, counts or metadata elsewhere.
@@ -191,10 +189,10 @@ The **Day** label and its live numeric count mark an emotionally significant sha
 
 Apply one coherent INA visual language to dates, counts, statistics, metadata, tags, badges and status labels throughout the site.
 
-- Numeric counters and ordinary metadata (for example Day counts, photo totals, dates, reading counts and social statistics) are typographic information, not decorative UI controls. Prefer inline text, the established numeric font and tabular numerals; use restrained champagne-gold emphasis where appropriate.
+- Numeric counters and ordinary metadata (for example Day counts, photo totals, dates, reading counts and social statistics) are typographic information, not decorative UI controls. Prefer inline text, the established numeric font and tabular numerals; use restrained emphasis from the active palette where appropriate.
 - Do not wrap ordinary metadata or counts in independent pills, capsules, filled chips, mini-cards or colored icon tiles merely to make them stand out. Keep icons and values aligned naturally with surrounding text.
 - Semantic interactive tags may remain visually identifiable as links, and genuine status/recommendation badges may retain a compact treatment when it improves meaning. They must use the INA semantic tokens and a consistent type scale, border weight, spacing and hover language; never introduce a one-off palette or unrelated decorative treatment.
-- Progress indicators, timelines and data visualizations should use the existing INA tokens (`--gold`, `--primary`, `--muted`, `--border`) rather than unrelated hard-coded colors or gradients.
+- Progress indicators, timelines and data visualizations should use the existing INA tokens rather than unrelated hard-coded colors or gradients.
 - Preserve meaning, accessibility, interaction, responsive behavior and the information hierarchy. Unify the skin; do not flatten distinct functions into identical components.
 - During a site-wide audit, search shared components and page-specific markup for duplicated badge/chip/counter styles, inspect effective CSS and all theme overrides, then fix the shared source where possible.
 
