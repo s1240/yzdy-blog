@@ -151,7 +151,7 @@ Twikoo is part of the INA comment experience, not an exception to the site theme
 - Map Twikoo text, metadata, comment/reply surfaces, editor fields, borders, links, icons, tags and action buttons to INA semantic tokens in both themes.
 - The Send action is the primary filled INA action; Preview is secondary and visibly quieter. Preserve the existing button dimensions and behavior.
 - Keep Guestbook and article comments visually consistent while respecting an explicit request that scopes a change to only one location.
-- Existing hard-coded Twikoo colors in `src/styles/global.css` are legacy implementation details, not canonical design tokens. Do not copy or extend that fixed palette. When Twikoo styling is next modified, migrate the relevant color declarations to semantic tokens and verify the effective cascade in light and dark themes.
+- Twikoo colors in `src/styles/global.css` are mapped to the active INA semantic tokens; preserve this token-based mapping and do not reintroduce a separate fixed light/dark palette. Verify the effective cascade in both themes whenever the comment skin changes.
 
 ### Palette scope
 
