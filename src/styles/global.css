@@ -562,8 +562,17 @@ header ~ section.border-line { display: none; }
 
 .home-photos .polaroid,
 .dark .home-photos .polaroid {
-  background: #F2E9DA;
-  border-color: #C69B52;
+  background: hsl(var(--background));
+  border-color: hsl(var(--gold) / 0.55);
+  box-shadow: 0 0.45rem 1.15rem hsl(22 28% 12% / 0.16);
+}
+.home-photos .polaroid > div {
+  background: hsl(var(--muted));
+}
+.home-photos .polaroid img {
+  display: block;
+  border-radius: 1px;
+  /* 保留照片原色，不加统一滤镜 */
 }
 
 .twikoo .el-button--primary,
