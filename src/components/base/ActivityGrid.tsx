@@ -94,7 +94,7 @@ function Board() {
           <div
             key={i}
             style={{ aspectRatio: '1 / 1' }}
-            className={cn('rounded-[2px]', column[y] === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[#ececef] dark:bg-[#33333a]')}
+            className={cn('rounded-[2px]', column[y] === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--muted))]')}
           />
         )
       })}
@@ -147,7 +147,7 @@ export default function ActivityGrid({ activity, start, end, tooltipEnabled }: P
                       'size-2 relative transition-colors duration-500 rounded-[1px]',
                       // 颜色写成旧版浏览器也认识的格式（不用 oklch / color-mix）
                       count === 0
-                        ? 'bg-[#e4e4e7] dark:bg-[#3f3f46]'
+                        ? 'bg-[hsl(var(--border))]'
                         : count < 5
                           ? 'bg-[hsl(var(--foreground)/0.45)]'
                           : count < 10
