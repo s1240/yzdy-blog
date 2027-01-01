@@ -17,6 +17,7 @@ export default defineConfig({
       { protocol: 'https', hostname: 'storage.ghost.io' },
       { protocol: 'https', hostname: 'eltonlabs.org' },
       { protocol: 'https', hostname: 'www.ssp.sh' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
   prefetch: {
