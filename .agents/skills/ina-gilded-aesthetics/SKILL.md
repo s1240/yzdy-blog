@@ -1,0 +1,209 @@
+---
+name: ina-gilded-aesthetics
+description: Apply and maintain the INA 隐雅博客's 东方鎏金 visual design system across Astro pages and components. Use for visual audits, styling, color, typography, navigation, cards, article pages, Guestbook, Twikoo comments, responsive behavior, and light/dark theme consistency.
+---
+
+# INA · 东方鎏金美学 Skill
+
+## 1. Purpose and identity
+
+This Skill is the canonical visual-design and implementation standard for **INA 隐雅博客**.
+
+- Chinese name: **INA · 东方鎏金美学**
+- English name: **INA · Oriental Gilded Aesthetics**
+- Skill identifier: `ina-gilded-aesthetics`
+- Brand spelling: **INA**. The Chinese name is **隐雅** (never 阴雅).
+- Brand character: 东方雅韵、温润、精致、克制的华丽感；有辨识度，耐看，不俗艳。
+- Brand phrase: **大隐隐于市，至雅存于心。**
+- English phrase: **Hidden in the World, Grace Within.**
+
+The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic.
+
+## 2. Design principles
+
+1. **Consistency before novelty.** A new component must look like it belongs to the existing site.
+2. **Elegant restraint.** Use gold for emphasis, active states, fine borders and small details. Avoid excessive gradients, glow, bevels and ornamental clutter.
+3. **Warm, readable surfaces.** Prefer warm porcelain and walnut/espresso neutrals. Do not introduce blue-toned palettes or washed-out pale-yellow backgrounds.
+4. **Content first.** Typography, line length, contrast and spacing must support comfortable reading.
+5. **Real assets stay real.** Do not recolor, distort, crop destructively or add filters to photographs unless explicitly requested. Preserve the original character of user-provided images.
+6. **Responsive by default.** Check mobile and desktop layouts; do not solve wrapping issues by shrinking text without evidence.
+7. **Light and dark themes are a matched pair.** Every meaningful component state must remain legible and branded in both themes.
+8. **No unrelated regressions.** Change only the requested scope. Do not silently alter avatar shape, button dimensions, radii, spacing, layout, animation or component behavior during a color-only task.
+
+## 3. Color system
+
+Use the existing CSS custom properties as the source of truth. Prefer semantic variables over scattered hard-coded colors:
+
+- `--page`: outer page canvas
+- `--background`: main content/surface
+- `--foreground`: primary text
+- `--gold`: signature gold accent
+- `--primary` / `--primary-foreground`: primary actions and emphasis
+- `--accent` / `--accent-foreground`: subtle highlighted surfaces
+- `--muted` / `--muted-foreground`: secondary surfaces and text
+- `--border`, `--line`, `--ring`: borders, dividers and focus indication
+- `--tag-bg`, `--tag-bg-hover`, `--tag-border`, `--tag-text`: tags and chips
+- `--scrollbar`, `--scrollbar-bg`: scrollbar accents
+
+### Current canonical theme tokens
+
+The final INA token block in `src/styles/global.css` is the current implementation reference. Its light-theme HSL values are:
+
+| Token | HSL |
+|---|---|
+| `--page` | `34 31% 90%` |
+| `--background` | `38 44% 96%` |
+| `--foreground` | `20 24% 17%` |
+| `--gold` | `38 48% 43%` |
+| `--primary` | `36 45% 38%` |
+| `--primary-foreground` | `38 55% 97%` |
+| `--accent` | `34 35% 86%` |
+| `--accent-foreground` | `23 32% 27%` |
+| `--muted` | `34 24% 91%` |
+| `--muted-foreground` | `25 13% 43%` |
+| `--border` | `31 22% 82%` |
+| `--line` | `29 22% 76%` |
+| `--ring` | `38 48% 43%` |
+| `--tag-bg` | `36 38% 89%` |
+| `--tag-bg-hover` | `35 35% 83%` |
+| `--tag-border` | `31 25% 79%` |
+| `--tag-text` | `29 37% 31%` |
+| `--skill-bg` | `34 24% 91%` |
+| `--scrollbar` | `37 38% 48%` |
+| `--scrollbar-bg` | `34 31% 90%` |
+
+Dark-theme HSL values:
+
+| Token | HSL |
+|---|---|
+| `--page` | `18 24% 9%` |
+| `--background` | `19 25% 12%` |
+| `--foreground` | `38 36% 91%` |
+| `--gold` | `39 54% 61%` |
+| `--primary` | `39 54% 61%` |
+| `--primary-foreground` | `19 25% 12%` |
+| `--accent` | `20 27% 22%` |
+| `--accent-foreground` | `40 57% 76%` |
+| `--muted` | `19 22% 17%` |
+| `--muted-foreground` | `30 18% 65%` |
+| `--border` | `23 21% 27%` |
+| `--line` | `25 23% 32%` |
+| `--ring` | `39 54% 61%` |
+| `--tag-bg` | `20 24% 21%` |
+| `--tag-bg-hover` | `21 25% 28%` |
+| `--tag-border` | `23 22% 30%` |
+| `--tag-text` | `40 57% 76%` |
+| `--skill-bg` | `19 22% 17%` |
+| `--scrollbar` | `38 35% 46%` |
+| `--scrollbar-bg` | `18 24% 9%` |
+
+When editing theme variables, inspect the complete cascade in `src/styles/global.css`. This file has historical and later override blocks; do not assume the first declaration is effective. Avoid adding another duplicate token block. Consolidate only when explicitly requested and after verifying every dependent component.
+
+### Twikoo color reference
+
+The current color-only Twikoo styling in `src/styles/global.css` uses these established values:
+
+- Light text: `#332719`; secondary text: `#8B765B`
+- Light comment surface: `#FFFCF6`; reply surface: `#F5EDE0`
+- Light input border: `#D8C29D`
+- Button background: `#8B642F`; hover: `#A77D43`
+- Button text: `#FFF9EF`; border: `#C6A46A`
+- Dark text: `#E9DDC8`; secondary text: `#BBA98C`
+- Dark comment surface: `#28221A`; reply surface: `#332A1F`
+- Dark button background: `#D0AE70`; hover: `#E1C18A`
+
+For a **color-only** comment request, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
+
+## 4. Typography
+
+Current site font intent in `src/styles/global.css`:
+
+- Chinese and general UI: Inter with Noto Sans SC / PingFang SC / Microsoft YaHei fallbacks.
+- Latin display headings: Iowan Old Style, Baskerville, Times New Roman, Songti SC, STSong, serif fallbacks.
+- Numeric and code-like data: GeistMono, SFMono-Regular, Consolas, monospace fallbacks.
+
+Rules:
+
+- Keep Simplified Chinese as the default Chinese script.
+- Use display serif sparingly for editorial headings; use the sans-serif stack for navigation, controls and body copy.
+- Use tabular/lining numerals for dates, counts and measurements where alignment matters.
+- Do not reduce font size merely to force a heading onto one line.
+- Short article titles should not wrap prematurely. Inspect the actual container width, intrinsic sizing, flex/grid constraints, word-breaking and CSS wrapping rules before changing typography.
+- Long titles may wrap naturally when they genuinely exceed the available width.
+- Preserve readable line height and adequate contrast in both themes.
+
+## 5. Component language
+
+Apply the same design logic across:
+
+- Header and navigation, including the full label **Guestbook** and its `/guestbook` destination.
+- Homepage modules, dashboard tiles, cards and photo frames.
+- Article list, article detail, title, metadata, tags, cover images and reading controls.
+- Guestbook page and article-level comment sections.
+- Twikoo comments, reply threads, input fields, action buttons, labels and metadata.
+- Theme toggle, search, icons, focus states, dividers and scrollbars.
+
+Component guidance:
+
+- Use restrained champagne/antique gold for active, hover and focus accents.
+- Use warm neutral surfaces and espresso text in light mode; walnut/espresso surfaces and warm ivory text in dark mode.
+- Keep icon family, optical weight, alignment and stroke style consistent.
+- Buttons should have clear hierarchy and accessible contrast, without changing established geometry unless explicitly requested.
+- Avatars must retain their existing shape and dimensions unless the user explicitly asks to change them.
+- Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
+- Photo framing may use a subtle gold edge and warm shadow, but photographs themselves should retain their natural colors.
+
+## 6. Mandatory implementation workflow
+
+Before editing:
+
+1. Identify the exact page/component and the requested scope.
+2. Inspect the actual source files, imports, DOM structure and existing CSS selectors.
+3. Trace CSS specificity, source order, theme overrides and responsive breakpoints.
+4. Confirm whether the target is shared by other pages (for example, a shared comment component).
+5. Record what must not change. For color-only work, explicitly preserve geometry and behavior.
+
+While editing:
+
+1. Make the smallest complete change that meets the request.
+2. Prefer existing semantic tokens and component classes.
+3. Scope selectors narrowly; avoid broad selectors that unexpectedly recolor unrelated controls.
+4. Add both light and dark states when applicable.
+5. Do not invent class names or assume a selector matches. Verify it against the actual markup.
+6. Do not duplicate CSS overrides as a quick fix. Locate and correct the effective rule.
+7. Do not change unrelated files, copy, content, routes or functionality.
+
+After editing:
+
+1. Review the diff and confirm every changed line is within scope.
+2. Run the available formatter, type check, lint and/or production build when the environment permits.
+3. Check desktop and mobile, light and dark themes, hover/focus/active/disabled states.
+4. Inspect the actual rendered result or computed styles when possible; source code alone does not prove the browser result.
+5. Check headings for premature wrapping, overflow and clipped content.
+6. Check images for distortion, unwanted filters and poor crop.
+7. Report what was verified and what could not be verified. Never claim a visual check or build passed if it was not run.
+
+## 7. Publishing and deployment discipline
+
+- Do not deploy or publish unless the user asks.
+- When asked to publish, distinguish clearly between: file edited, GitHub commit created, deployment started, deployment succeeded, and production site verified.
+- A GitHub commit alone does **not** prove Cloudflare Pages deployment has completed.
+- Verify the deployment's commit SHA/status where access is available. If deployment status cannot be checked, say so plainly.
+- Never invent preview URLs, deployment IDs, build results or production effects.
+- Preserve existing project configuration and deployment settings unless the user explicitly asks to change them.
+
+## 8. User communication
+
+- Respond in Simplified Chinese unless asked otherwise.
+- Be direct and precise. Separate verified facts from assumptions.
+- If uncertain, say what is unknown instead of filling gaps.
+- Explain the exact files and scope changed; do not bury regressions or limitations.
+- Do not ask the user to repeat information already present in the repository or current task context.
+
+## 9. Invocation examples
+
+- “使用 INA 美学 Skill，审查首页视觉并提出问题清单，先不要修改。”
+- “使用 INA 美学 Skill，统一 Guestbook 和文章评论区的配色。”
+- “使用 INA 美学 Skill，只调整评论按钮颜色，不改变头像、尺寸、圆角和布局。”
+- “使用 INA 美学 Skill，检查文章标题提前换行的原因并修复。”
+- “使用 INA 美学 Skill，检查深浅主题的一致性，先报告，不要上线。”
