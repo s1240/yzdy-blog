@@ -381,9 +381,9 @@ span[class*="icon-[lucide--"] {
    * Change the brand hue/chroma/lightness here to retint all INA-owned
    * semantic colors. Dark mode keeps its own contrast-tuned chroma/lightness.
    */
-  --ina-brand-h: 38;
-  --ina-brand-s: 48%;
-  --ina-brand-l: 43%;
+  --ina-brand-h: 208;
+  --ina-brand-s: 72%;
+  --ina-brand-l: 48%;
 
   /* Light theme: derived from the master brand color. */
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
@@ -413,8 +413,8 @@ span[class*="icon-[lucide--"] {
 
 .dark {
   /* Share the single master hue; tune only saturation and lightness for dark-mode contrast. */
-  --ina-brand-s: 54%;
-  --ina-brand-l: 61%;
+  --ina-brand-s: 66%;
+  --ina-brand-l: 66%;
 
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
   --page: calc(var(--ina-brand-h) - 21) 24% 9%;
