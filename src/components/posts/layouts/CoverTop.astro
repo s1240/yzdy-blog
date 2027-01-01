@@ -15,7 +15,7 @@ const { frontmatter, minutesRead, wordCount } = Astro.props
 const recommendText = POSTS_CONFIG.recommendText
 ---
 
-<article class="relative post-detail-title">
+<article class="relative">
   <div class="fade-up">
     {
       frontmatter.cover && (
@@ -45,7 +45,7 @@ const recommendText = POSTS_CONFIG.recommendText
         <div class="space-y-3 sm:space-y-4">
           <h1
             data-pagefind-body
-            class="!text-2xl lg:!text-3xl font-semibold leading-tight tracking-wide text-foreground text-wrap"
+            class="!text-2xl lg:!text-3xl font-semibold leading-tight tracking-wide text-foreground text-wrap post-detail-title"
           >
             {frontmatter.title}
           </h1>
