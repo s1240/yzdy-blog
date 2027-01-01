@@ -65,7 +65,7 @@ When editing theme variables, inspect the complete cascade in `src/styles/global
 The master color is controlled by the HSL channel variables in the final INA palette block in `src/styles/global.css`:
 
 - Light theme: `--ina-brand-h`, `--ina-brand-s`, `--ina-brand-l`.
-- Dark theme: the same three variables are overridden with contrast-tuned saturation and lightness; keep the hue aligned with the selected brand hue.
+- Dark theme: inherit the single shared `--ina-brand-h` from `:root`; override only `--ina-brand-s` and `--ina-brand-l` for contrast. Do not define a second dark-mode hue.
 - `--gold`, `--primary`, `--accent`, `--muted`, `--border`, `--line`, `--ring`, tags, skill surfaces and scrollbar colors derive from these master channels. Do not create another independent palette block.
 
 When the user names a new master color (for example, “全站主色改为翡翠绿”):
