@@ -924,18 +924,24 @@ const { manual = false, countdown = false } = Astro.props
   .dark .story-stage .ny-dim { opacity: 0.24; }
 
   /*
-   * 首页小剧场横屏适配：
-   * 竖屏保留原有 520px 上限；横屏时突破首页正文列宽度，
-   * 依据视口宽、高约束舞台尺寸。SVG 保持原 viewBox 比例，
-   * 只改变舞台整体尺寸，不拉伸或裁切角色与场景。
+   * 首页当前动画的横屏响应式舞台：
+   * 所有横屏宽度（包含窄屏手机）都突破正文列宽限制，
+   * 同时按视口高度限制舞台高度，避免横屏时挤占整个首屏。
+   * SVG 沿用原始 360:138 比例，不裁切、不拉伸，也不改动人物剪影。
    */
-  @media (orientation: landscape) and (min-width: 600px) {
+  @media (orientation: landscape) {
     .story-stage {
-      width: min(88vw, 960px, 187.8vh);
+      width: min(94vw, 960px, 187.8vh);
       max-width: none;
       position: relative;
       left: 50%;
       transform: translateX(-50%);
+    }
+
+    @supports (height: 100svh) {
+      .story-stage {
+        width: min(94vw, 960px, 187.8svh);
+      }
     }
 
     .story-stage > svg {
