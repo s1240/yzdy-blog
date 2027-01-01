@@ -392,3 +392,82 @@ header ~ section.border-line { display: none; }
   background: #fff;
   border-color: #fff;
 }
+
+
+/* ===== INA 东方鎏金 · 全站品牌色（预览分支） ===== */
+/* 浅色模式：暖瓷白内容面 + 胡桃棕文字，保持东方暖调 */
+:root {
+  --gold: 38 50% 43%;
+  --page: 34 34% 86%;
+  --background: 37 50% 94%;
+  --foreground: 19 28% 19%;
+  --primary: 35 50% 39%;
+  --primary-foreground: 38 60% 97%;
+  --accent: 34 40% 85%;
+  --accent-foreground: 25 48% 30%;
+  --muted: 34 32% 89%;
+  --muted-foreground: 27 17% 43%;
+  --border: 31 25% 78%;
+  --line: 30 24% 72%;
+  --ring: 38 50% 43%;
+  --tag-bg: 35 45% 88%;
+  --tag-bg-hover: 34 42% 81%;
+  --tag-border: 31 28% 78%;
+  --tag-text: 30 48% 32%;
+  --skill-bg: 34 30% 88%;
+  --scrollbar: 35 40% 48%;
+  --scrollbar-bg: 34 34% 86%;
+}
+
+/* 深色模式：深咖黑 + 胡桃棕 + 香槟金 */
+.dark {
+  --gold: 38 50% 55%;
+  --page: 16 22% 9%;
+  --background: 15 22% 12%;
+  --foreground: 36 42% 90%;
+  --primary: 38 50% 55%;
+  --primary-foreground: 15 22% 12%;
+  --accent: 19 33% 24%;
+  --accent-foreground: 41 65% 72%;
+  --muted: 17 23% 16%;
+  --muted-foreground: 30 23% 63%;
+  --border: 24 23% 28%;
+  --line: 27 27% 35%;
+  --ring: 38 50% 55%;
+  --tag-bg: 19 25% 21%;
+  --tag-bg-hover: 20 27% 29%;
+  --tag-border: 24 22% 30%;
+  --tag-text: 41 65% 72%;
+  --skill-bg: 17 23% 16%;
+  --scrollbar: 36 38% 48%;
+  --scrollbar-bg: 16 22% 9%;
+}
+
+/* 统一评论按钮、相册拍立得与页面细节 */
+.twikoo .el-button--primary,
+.twikoo .el-button--primary.is-disabled {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.dark .twikoo .el-button--primary,
+.dark .twikoo .el-button--primary.is-disabled {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.home-photos .polaroid,
+.dark .home-photos .polaroid {
+  background: #F2E9DA;
+  border-color: #C69B52;
+}
+header .header-row {
+  box-shadow: 0 1px 0 hsl(var(--line) / 0.45);
+}
+main.global-layout-width {
+  box-shadow: 0 0.5rem 2rem hsl(20 25% 10% / 0.045);
+}
+::selection {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--gold) / 0.28);
+}
