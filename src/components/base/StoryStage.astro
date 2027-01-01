@@ -610,61 +610,7 @@ const { manual = false, countdown = false } = Astro.props
       if (t > 6.6) heart(extra, 50, 72 - (t - 6.6) * 2, 1, ease((t - 6.6) / 0.6), '#ff5c84')
     }
 
-    // ---------- 元旦第二天：沿用原有男女主角剪影的迎新健步场景 ----------
-    let parkScenery: (() => void) | null = null
-    let clockSeconds = 0
-    function paintPark() {
-      const root = el(bg, 'g', { 'data-park-scene': '1' })
-      // 冬日南方城市公园：暖阳、常绿树木、步道；不使用雪景或节庆布景堆叠。
-      el(root, 'rect', { x: 0, y: 12, width: 360, height: 138, fill: '#ead8bd' })
-      el(root, 'circle', { cx: 278, cy: 39, r: 19, fill: '#d7a45a', opacity: 0.5 })
-      el(root, 'path', { d: 'M0 91Q52 68 102 83T205 78T360 84V150H0Z', fill: '#b9a184', opacity: 0.45 })
-      // 远处城市轮廓压低对比度，只交代山城公园的环境。
-      el(root, 'path', { d: 'M0 88V64h18V54h14v31h18V68h22v18h18V57h15v31h20V70h20v18h18V60h16v28h18V72h22v16h18V56h16v32h18V68h20v20Z', fill: '#8e7969', opacity: 0.22 })
-      // 公园常绿树与冬季枝条，保留自然比例，不添加积雪。
-      el(root, 'path', { d: 'M24 117V65m0 15Q7 72 9 58q13 2 15 15Q27 53 42 48q2 17-15 28M324 117V57m0 22q-18-8-15-24q13 2 15 18q4-23 20-26q2 18-17 31', fill: 'none', stroke: '#64715a', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.75 })
-      el(root, 'path', { d: 'M70 80l-9-16m9 16l10-18m-10 18l-1-23M292 76l-10-16m10 16l11-20m-11 20l-1-24', fill: 'none', stroke: '#89765f', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: 0.6 })
-      // 步道从远处自然延伸到画面前方。
-      el(root, 'path', { d: 'M104 150Q136 112 164 94Q191 112 224 150Z', fill: '#c5a77f', opacity: 0.8 })
-      el(root, 'path', { d: 'M104 150Q136 112 164 94M224 150Q191 112 164 94', fill: 'none', stroke: '#f4e8d6', 'stroke-width': 1.5, opacity: 0.8 })
-      el(root, 'path', { d: 'M0 145q42-5 78 0t78 0t78 0t78 0t78 0', fill: 'none', stroke: '#8f775f', 'stroke-width': 1, opacity: 0.45 })
-      // 小型活动指示牌，不做大型节庆装饰。
-      el(root, 'path', { d: 'M278 72h57v25h-57z', fill: '#9b5943', opacity: 0.9 })
-      const sign = el(root, 'text', { x: 306.5, y: 82, 'text-anchor': 'middle', 'font-size': 6.2, 'font-weight': 600, fill: '#fff2df' })
-      sign.textContent = '元旦迎新'
-      const sub = el(root, 'text', { x: 306.5, y: 91, 'text-anchor': 'middle', 'font-size': 5.2, fill: '#fff2df' })
-      sub.textContent = '健步走'
-      const birds = [0, 1, 2].map(() => el(root, 'path', { d: '', fill: 'none', stroke: '#6f5845', 'stroke-width': 1, 'stroke-linecap': 'round' }))
-      return () => {
-        birds.forEach((bird, n) => {
-          const x = 102 + ((clockSeconds * 8 + n * 22) % 150)
-          const y = 43 + n * 7 + Math.sin(clockSeconds * 1.7 + n) * 2
-          const wing = 1.5 + Math.sin(clockSeconds * 7 + n) * 1.2
-          bird.setAttribute('d', 'M' + (x - 3.5) + ' ' + (y - wing) + 'Q' + (x - 1) + ' ' + (y - wing) + ' ' + x + ' ' + y + 'Q' + (x + 1) + ' ' + (y - wing) + ' ' + (x + 3.5) + ' ' + (y - wing))
-        })
-      }
-    }
-    function parkDayScene(time: number) {
-      const t = still ? 5.5 : time % 11
-      clockSeconds = still ? 5.5 : t
-      if (!parkScenery) parkScenery = paintPark()
-      parkScenery()
-      fade.setAttribute('opacity', Math.min(ease(t / 0.5), ease((11 - t) / 0.5)).toFixed(2))
-      people.setAttribute('display', 'inline')
-      people.style.color = '#34251e'
-      scenes.forEach((g) => g.setAttribute('display', 'none'))
-      while (extra.firstChild) extra.removeChild(extra.firstChild)
-      // 直接调用现有 him / her 模型：保留原头型、发型、身体、服饰剪影、女主挎包及身高比例。
-      const stride = t * 4.2
-      const drift = Math.sin(t * Math.PI / 5.5) * 2.2
-      him({ x: 143 + drift, dir: 1, walk: stride })
-      her({ x: 168 + drift, dir: 1, walk: stride + 0.35 })
-      label('元旦迎新 · 一起向前', 25, 10, 0.9)
-    }
-
     function sunriseScene(time: number) {
-      const dayIndex = Math.floor(Math.max(0, -newYear().left) / 86400000)
-      if (dayIndex === 1) return parkDayScene(time)
       const t = still ? 8.6 : time % LOOP
       fade.setAttribute('opacity', Math.min(ease(t / 0.5), ease((LOOP - t) / 0.5)).toFixed(2))
       people.setAttribute('display', 'inline')
@@ -922,27 +868,4 @@ const { manual = false, countdown = false } = Astro.props
   /* 日出背景画：深色模式压暗一些 */
   .story-stage .ny-dim { opacity: 0; pointer-events: none; }
   .dark .story-stage .ny-dim { opacity: 0.24; }
-
-  /*
-   * 首页当前动画横屏布局：
-   * 舞台直接占满首页主内容栏宽度，左右边缘使用同一容器基准。
-   * 不再用视口高度或 94vw 限制宽度，避免舞台缩小后只贴合一侧。
-   * SVG 保持 360:138 原始比例，不裁切、不拉伸，不改动男女主角剪影。
-   */
-  @media (orientation: landscape) {
-    .story-stage.story-stage {
-      width: 100%;
-      max-width: 960px;
-      margin-inline: auto;
-      position: static;
-      left: auto;
-      transform: none;
-    }
-
-    .story-stage > svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  }
 </style>
