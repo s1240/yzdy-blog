@@ -98,6 +98,11 @@ import logo from '~/assets/logo.svg?url'
     box-sizing: border-box;
   }
 
+  /* 导航英文栏目首字母使用品牌金色，其余文字保持原色 */
+  .site-nav :global(a.nav-link::first-letter) {
+    color: #c6a15b;
+  }
+
   .site-nav :global(a.nav-link:hover),
   .site-nav :global(a.nav-link:active) {
     color: hsl(var(--primary));
