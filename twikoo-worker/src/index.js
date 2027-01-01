@@ -1173,7 +1173,7 @@ function getUaVersionDetails (ua) {
   } else if ((match = value.match(/Android[ /-](\d+(?:\.\d+){0,2})/i))) {
     os = `Android ${match[1]}`
   } else if ((match = value.match(/Windows NT (\d+\.\d+)/i))) {
-    const windowsVersions = { '10.0': 'Windows 10', '6.3': 'Windows 8.1', '6.2': 'Windows 8', '6.1': 'Windows 7' }
+    const windowsVersions = { '6.3': 'Windows 8.1', '6.2': 'Windows 8', '6.1': 'Windows 7' }
     // NT 10.0 在 Windows 10/11 上都可能出现，不能据此断言具体是哪一代。
     os = windowsVersions[match[1]] || `Windows NT ${match[1]}`
   } else if ((match = value.match(/Mac OS X (\d+(?:[._]\d+){1,2})/i))) {
