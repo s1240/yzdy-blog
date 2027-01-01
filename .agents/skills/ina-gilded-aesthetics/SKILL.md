@@ -19,7 +19,18 @@ This Skill is the canonical visual-design and implementation standard for **INA 
 
 The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic.
 
-## 2. Design principles
+## 2. Global design governance (highest-priority rule)
+
+This Skill is mandatory for every task that changes the visual presentation of the INA blog. It is not limited to explicit color or redesign requests.
+
+- **Before every blog task with a visual impact**, read this Skill and apply the relevant rules before inspecting or editing implementation details. This includes new pages/components and changes to existing pages, copy presentation, images, icons, typography, spacing, layout, responsive behavior, animations, controls and interaction states.
+- Treat this Skill as the single design authority. Do not introduce an isolated visual language, one-off component skin or aesthetic preference that conflicts with the established INA system.
+- For a purely functional change with no visual impact, follow the project's engineering conventions and preserve the existing INA presentation. If the functional change affects visible states, feedback, controls or content presentation, apply this Skill to those affected states.
+- If the user's explicit instruction conflicts with a general design rule, follow the user's instruction only within the explicitly authorized scope; preserve all unrelated properties.
+- If a requested visual treatment is not covered by this Skill or the source does not make the intended behavior clear, inspect existing site patterns first. Ask one focused question when a material design decision cannot be resolved safely; do not invent a new style.
+- After implementation, perform the applicable consistency review in both light and dark themes and report any checks that could not be completed. Do not claim compliance based only on having read the Skill.
+
+## 3. Design principles
 
 1. **Consistency before novelty.** A new component must look like it belongs to the existing site.
 2. **Elegant restraint.** Use gold for emphasis, active states, fine borders and small details. Avoid excessive gradients, glow, bevels and ornamental clutter.
