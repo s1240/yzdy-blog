@@ -469,7 +469,15 @@ header ~ section.border-line { display: none; }
     font-feature-settings: "kern" 1;
   }
 
-  body { color: hsl(var(--foreground)); }
+  body {
+    color: hsl(var(--foreground));
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  time, .post-day, .post-month, .reading-time, .word-count {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
