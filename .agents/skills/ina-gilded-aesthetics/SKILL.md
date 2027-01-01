@@ -171,6 +171,51 @@ The master-color system covers the complete user-facing site interface, not only
 - A standalone slide player or embedded interactive experience may have its own deliberate visual system. Treat it as an embedded application and leave its internal palette alone unless the user explicitly includes it in the requested scope.
 - If an illustration contains a separate UI surface (such as a tooltip or speech bubble), theme that surface only when it is part of the site's interface; do not recolor the illustrated subject itself.
 
+## 3.1 Responsive design across devices and orientations
+
+Responsive behavior is a site-wide design requirement, not an optional mobile polish pass. It applies to **every user-facing page, section, component, interaction and animated scene** in INA 隐雅博客.
+
+### Required device and orientation coverage
+
+- Support phones, tablets and desktop computers. Do not treat a single phone width and a single desktop width as sufficient coverage.
+- Support both portrait and landscape orientations wherever the device/browser can use them. A layout that works only in portrait is incomplete; landscape must not produce clipped content, unusable controls or broken composition.
+- Apply this requirement across the complete site, including (but not limited to) the homepage, homepage story animation, navigation, Story, Photos, article lists, article details, Guestbook, article comment areas, embedded widgets, dialogs, menus, forms, galleries and all future sections.
+- Responsive behavior must preserve the intended content, hierarchy, visual identity and functionality. Do not hide meaningful content or controls merely to avoid solving a layout problem.
+
+### Layout and content adaptation
+
+- Use fluid layouts and content-appropriate breakpoints. Let columns, grids, spacing, typography and media sizing adapt to the available viewport instead of relying on fixed desktop dimensions.
+- Reflow multi-column compositions naturally on narrow screens; use the available width effectively on tablets and desktops without stretching content beyond comfortable reading measures.
+- Keep headings, paragraphs, metadata, buttons and navigation readable and reachable. Allow natural text wrapping; prevent premature wrapping, clipped text, horizontal page overflow and overlapping elements.
+- Ensure images and media retain their intended subject and aspect relationship. Choose responsive sizing or a deliberate alternate composition rather than destructive cropping or distortion.
+- Keep touch targets usable on touch devices and pointer/keyboard interaction usable on computers. Menus, controls, forms, galleries and interactive content must remain operable in both orientations.
+- Respect safe areas and viewport changes on mobile devices. Avoid layouts that depend on a fixed viewport height when browser chrome or device rotation can change the available space.
+
+### Homepage animation and scene adaptation
+
+The homepage story-stage animation is a first-class responsive experience and must be designed and verified for phone, tablet and desktop viewports in both portrait and landscape orientations.
+
+- Adapt scene composition to the available aspect ratio. Do not merely scale down a wide scene or crop its sides/top/bottom to force it into a portrait viewport.
+- Preserve the narrative focal point and the spatial relationships among the lead characters, other characters, scenery and moving objects. Recompose positions, spacing, camera framing and motion paths when the aspect ratio changes.
+- Keep the male and female lead silhouettes visually unchanged and recognizable in every viewport and orientation. Responsive adaptation may change their placement, scale as required for legibility, staging and camera framing, but must not redesign their established shapes, proportions, clothing silhouettes or signature features.
+- Keep all meaningful animation elements inside the visible scene bounds. Motion paths, entrances/exits, vehicles, birds, sun, decorations, captions and other moving elements must not disappear off-screen or collide unintentionally after rotation or resizing.
+- Ensure animation timing, movement distances and visual hierarchy remain coherent at different viewport sizes. Do not let text overlap characters or important scene elements.
+- If portrait and landscape require different staging, create intentional responsive compositions that tell the same story and preserve the scene's defining visual idea. Do not invent unrelated content simply to fill a different aspect ratio.
+- Account for reduced-motion preferences where the implementation supports them; preserve the scene's meaning when motion is reduced.
+
+### Verification and acceptance
+
+A responsive task is not complete because CSS media queries exist or because one screenshot looks correct. Verify the actual rendered experience at representative phone, tablet and desktop sizes, in both portrait and landscape orientations. At minimum:
+
+1. Check the homepage and every page/component affected by the change.
+2. Check portrait and landscape behavior, including after rotating the device or resizing the browser.
+3. Check text wrapping, image framing, scene composition, animation bounds, navigation, touch targets, controls and horizontal overflow.
+4. Check both light and dark themes at the relevant viewport sizes.
+5. Where a physical device is unavailable, use browser/device emulation and state that limitation accurately; do not claim physical-device verification.
+6. Record which viewport classes and orientations were actually tested. If any combination could not be tested, report it explicitly rather than marking full responsive acceptance.
+
+The acceptance target is a coherent, usable and visually intentional experience across **phone + tablet + desktop × portrait + landscape**, not a single desktop layout with a narrow-screen fallback.
+
 ## 4. Typography
 
 Current site font intent in `src/styles/global.css`:
