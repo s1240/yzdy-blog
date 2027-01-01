@@ -43,10 +43,10 @@ const NEW_YEAR_HOURS = 5
 const HEARTS = [toColumns('♡'), toColumns('❥'), toColumns('♥')]
 const BLANK = '0000000'
 
-// 点阵列数和原配色保持不变，重点精修每个方格的边缘与表面
+// 点阵格子略微缩小、排列更细密；保持原配色和点击交互
 function Board() {
   const ref = useRef<HTMLDivElement>(null)
-  const [cols, setCols] = useState(35)
+  const [cols, setCols] = useState(43)
   const [label, setLabel] = useState(BEFORE)
   const beat = 2 // 爱心固定为完整形态，不再跳动
 
@@ -61,7 +61,7 @@ function Board() {
   }, [])
 
   useEffect(() => {
-    const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 49 : 35)
+    const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 61 : 43)
     fit()
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
@@ -77,7 +77,7 @@ function Board() {
       role="img"
       aria-label={label}
       className="grid w-full"
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 35 ? 2.5 : 1.5 }}
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols > 43 ? 2.5 : 1.5 }}
     >
       {Array.from({ length: cols * 9 }, (_, i) => {
         const column = TEXT[(i % cols) - left] ?? BLANK
