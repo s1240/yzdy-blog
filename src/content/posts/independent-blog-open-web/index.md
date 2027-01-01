@@ -1,15 +1,17 @@
 ---
-title: "在信息流之外，保留一个自己的网络角落"
-description: "独立博客的意义，不只是发布文章，更是拥有自己的地址、内容和表达节奏。"
+title: 在信息流之外，保留一个自己的网络角落
+description: 独立博客的意义，不只是发布文章，更是拥有自己的地址、内容和表达节奏。
 pubDate: 2026-12-31T09:20
 tags:
-  - "独立博客"
-  - "互联网"
-cover: "https://www.ssp.sh/blog/why-i-still-blog/featured-image_hu_e283838a96599da8.webp"
-draft: false
+  - 独立博客
+  - 互联网
+cover: ../../../assets/uploads/923c5fc38997bdd0c13e9307.jpeg
+pinned: false
 recommend: false
+draft: false
+video:
+  autoplay: false
 ---
-
 ![十年公开写作与个人博客主题封面](https://www.ssp.sh/blog/why-i-still-blog/featured-image_hu_e283838a96599da8.webp)
 
 <small>图片来源：Simon Späti，原文《Ten Years of Writing in Public: Why I still Blog》。图片保留原作者标题与设计。</small>
