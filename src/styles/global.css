@@ -543,11 +543,18 @@ span[class*="icon-[lucide--"] {
 
 /* =========================================================
    INA · 东方鎏金评论系统
-   仅调整颜色：不修改头像形状、尺寸、圆角、间距、布局或动效。
+   仅调整颜色；Guestbook 默认回退头像按明确设计要求使用方形。
    ========================================================= */
 .ina-twikoo {
   color: #332719;
   background-color: transparent;
+}
+
+/* Only generated fallback cartoons are squared; visitor-uploaded avatars keep their own shape. */
+.ina-twikoo .tk-avatar.ina-default-avatar,
+.ina-twikoo .tk-avatar.ina-default-avatar img,
+.ina-twikoo img.tk-avatar-img.ina-default-avatar {
+  border-radius: 0 !important;
 }
 
 .ina-twikoo .tk-comments,
