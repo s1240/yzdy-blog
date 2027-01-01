@@ -161,7 +161,7 @@ const PhotoGalleryModal: React.FC<Props> = ({ photos, title, description, isOpen
             transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94], opacity: { duration: 0.25 } }}
           >
             {/* 头部标题区域 */}
-            <div className="border-gray-100 mb-6 phone-landscape:mb-1">
+            <div className="border-border mb-6 phone-landscape:mb-1">
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-lg font-semibold text-foreground phone-landscape:text-sm">{title}</h3>
