@@ -870,14 +870,12 @@ const { manual = false, countdown = false, sunriseOnly = false } = Astro.props
   /* 日出背景画：深色模式压暗一些 */
   .story-stage .ny-dim { opacity: 0; pointer-events: none; }
   .dark .story-stage .ny-dim { opacity: 0.24; }
-  /* 首页日出场景：横屏手机、平板、电脑上铺满内容区，左右与下面各栏目对齐；
-     按屏幕高度收窄，保证横屏时整幅画面在一屏内（画面等比缩放，不裁切） */
-  @media (min-width: 600px) {
+  /* 首页日出场景：横屏手机、平板、电脑上铺满内容区，左右与下面各栏目对齐（画面等比缩放，不裁切） */
+  @media (min-width: 600px), (orientation: landscape) {
     .story-stage[data-sunrise-only] {
       --stage-pad: 1.5rem;
       padding-inline: var(--stage-pad);
-      max-width: max(520px, calc((100vh - 7rem) * 360 / 138 + var(--stage-pad) * 2));
-      max-width: max(520px, calc((100svh - 7rem) * 360 / 138 + var(--stage-pad) * 2));
+      max-width: none;
     }
   }
   @media (min-width: 768px) {
