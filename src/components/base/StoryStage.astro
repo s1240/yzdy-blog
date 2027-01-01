@@ -922,4 +922,26 @@ const { manual = false, countdown = false } = Astro.props
   /* 日出背景画：深色模式压暗一些 */
   .story-stage .ny-dim { opacity: 0; pointer-events: none; }
   .dark .story-stage .ny-dim { opacity: 0.24; }
+
+  /*
+   * 首页小剧场横屏适配：
+   * 竖屏保留原有 520px 上限；横屏时突破首页正文列宽度，
+   * 依据视口宽、高约束舞台尺寸。SVG 保持原 viewBox 比例，
+   * 只改变舞台整体尺寸，不拉伸或裁切角色与场景。
+   */
+  @media (orientation: landscape) and (min-width: 600px) {
+    .story-stage {
+      width: min(88vw, 960px, 187.8vh);
+      max-width: none;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .story-stage > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
 </style>
