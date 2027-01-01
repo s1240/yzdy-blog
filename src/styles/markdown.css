@@ -359,9 +359,7 @@
   }
 }
 
-.dark .markdown img:not(.noDarken) {
-  filter: brightness(0.75) contrast(1.1);
-}
+/* Keep original photograph colors in both themes; only the surrounding surface changes. */
 
 /* ===== 表格样式 ===== */
 .markdown {
@@ -636,7 +634,9 @@ image-figure-polaroid {
 /* ===== 响应式设计 ===== */
 @media (width <= 768px) {
   image-figure-polaroid {
-    margin-inline: 10%;
+    inline-size: min(100%, 300px);
+    min-inline-size: 0;
+    margin-inline: auto;
   }
 
   .markdown {
