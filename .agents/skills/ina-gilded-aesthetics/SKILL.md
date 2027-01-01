@@ -113,6 +113,8 @@ If a third-party component is visually embedded inside an included page, theme o
 - Use `--shadow-color` for warm, theme-aware shadows; do not leave component shadows tied to a fixed brown hue or invert them into pale shadows in dark mode.
 - Preserve intentional artwork palettes in authored SVG illustrations and animated scenes (for example, character skin/clothing, flowers, props, game icon artwork and story-scene lighting). These are illustration colors, not interface palette tokens. Do not flatten or recolor them when switching the site's master color.
 - Preserve semantic status colors where their meaning depends on the status (for example warning, caution, error, success and syntax-highlighting palettes), unless the user explicitly asks to redesign those semantics.
+- Preserve purpose-built game palettes where color communicates game state, progression or tile values (for example the traditional-color progression in Meet2048). Theme the surrounding board, controls and overlays with INA tokens, but do not replace the game's value colors with the site's master color.
+- A standalone slide player or embedded interactive experience may have its own deliberate visual system. Treat it as an embedded application and leave its internal palette alone unless the user explicitly includes it in the requested scope.
 - If an illustration contains a separate UI surface (such as a tooltip or speech bubble), theme that surface only when it is part of the site's interface; do not recolor the illustrated subject itself.
 
 ## 4. Typography
