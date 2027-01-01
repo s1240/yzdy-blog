@@ -155,14 +155,15 @@ Component guidance:
 
 ### Photos subtitle Day counter
 
-The Photos section includes a **Day counter** immediately before or alongside its subtitle. Treat the English label **Day** and its numeric count as one intentional UI component, not as ordinary subtitle text or a disposable decoration.
+The **Day** label and its live numeric count belong to the Photos subtitle's typography and must be visually integrated into the INA · Oriental Gilded design system. They are inline subtitle metadata, **not a standalone badge, pill, chip or button**.
 
-- Preserve the existing Day label, numeric value, visual hierarchy, typography, color treatment, spacing, alignment and responsive behavior when making unrelated Photos changes.
-- Keep the label and number visually grouped and ensure the counter remains clearly associated with the Photos subtitle.
-- The number must continue to use the existing data source and counting logic; never hard-code a displayed count or change its meaning as part of a visual-only task.
-- When the user requests a style change to this counter, inspect the actual Photos component and effective CSS first. Reuse the site's INA semantic color tokens and maintain legibility in light and dark themes.
-- Do not invent exact font sizes, colors, dimensions, selectors or counter logic. Derive those details from the current implementation before editing.
-- Verify the counter on mobile and desktop, including spacing, wrapping, alignment and whether the Day label and number remain visible.
+- Do not give the Day/count group its own filled background, border, capsule, rounded badge surface or independent card treatment.
+- Keep “Day” and the number together inline with the subtitle, aligned to its text baseline and with restrained spacing.
+- Use the existing INA semantic tokens: champagne gold for the subtle emphasis, and the site's established typography. Use the numeric font stack and tabular numerals for the count; avoid introducing a new decorative font or unrelated color.
+- Keep the label and number visually coherent as one typographic detail. The number may carry slightly stronger weight, but must not look like a separate UI control.
+- Preserve the existing data source, start date and counting logic. Never hard-code the displayed count or change its meaning during a visual-only task.
+- Check legibility in light and dark themes and confirm that the inline group wraps naturally with the subtitle on mobile and desktop.
+- When changing this component, inspect the actual Photos page markup and effective styles first. Do not invent selectors or override unrelated PageTitle styling.
 
 ## 6. Mandatory implementation workflow
 
