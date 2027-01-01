@@ -74,8 +74,7 @@ const { path } = Astro.props
     const scan = () => {
       root.querySelectorAll<HTMLImageElement>('img.tk-avatar-img, .tk-avatar img').forEach(useCartoonAvatar)
 
-      // 只保留操作系统对应的图标；浏览器与地区信息不显示。
-      // 通过 Twikoo 返回的系统名称识别图标，兼容 1.6.44 的原始 DOM。
+      // 保留原有的操作系统图标筛选；不隐藏系统名称文字。
       root.querySelectorAll<HTMLElement>('.tk-extras > .tk-extra').forEach((extra) => {
         const label = extra.querySelector('.tk-extra-text')?.textContent?.trim() || ''
         const isOperatingSystem = /^(Windows|Windows NT|macOS|Mac OS|iOS|Android|HarmonyOS|Ubuntu|Linux)/i.test(label)
