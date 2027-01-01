@@ -1157,7 +1157,7 @@ span[class*="icon-[lucide--"] {
   display: flex;
   flex-direction: column;
 }
-.twikoo .tk-row { order: 0; }
+.twikoo .tk-row { flex: 0 0 auto; order: 0; }
 .twikoo .tk-content { order: 1; }
 .twikoo .tk-extras {
   order: 2;
