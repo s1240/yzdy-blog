@@ -1,8 +1,12 @@
 # INA 隐雅博客 — Agent 项目规则
 
+**唯一项目仓库：** https://github.com/s1240/yzdy-blog
+**唯一视觉规范 INA 美学 Skill：** https://github.com/s1240/yzdy-blog/blob/main/.agents/skills/ina-gilded-aesthetics/SKILL.md
+**多工具接入指南：** https://github.com/s1240/yzdy-blog/blob/main/AI-TOOLS.md
+
 本文件适用于所有在本仓库中工作的 AI 编程代理。无论使用 Codex、Claude Code、Google Antigravity 或其他工具，都必须遵守。
 
-不同工具的接入方式见仓库根目录 `AI-TOOLS.md`。该指南不替代本文件或 INA 美学 Skill；Claude 手机 App 等不能自动发现仓库文件的工具，必须按指南手动导入最新版项目知识和指令。
+不同工具的接入方式见仓库根目录 `AI-TOOLS.md`。该指南不替代本文件或 INA 美学 Skill；Claude 手机 App 等不能自动发现仓库文件的工具，必须按指南手动导入最新版项目知识和指令。工具如果可以访问 GitHub，应从上方链接读取 `main` 分支的最新版本；不能访问时必须说明，不得声称已读取。
 
 ## 最高优先级：INA 美学 Skill
 
