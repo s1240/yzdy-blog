@@ -153,9 +153,15 @@ Component guidance:
 - Keep icon family, optical weight, alignment and stroke style consistent.
 - Buttons should have clear hierarchy and accessible contrast, without changing established geometry unless explicitly requested.
 - Buttons with different action priority must be visually distinguishable. In Twikoo comment actions, **Send** is the primary filled INA-gold action; **Preview** is secondary and must use a visibly lighter, softer warm-gold surface in light mode and a muted bronze surface in dark mode. Preserve button dimensions and interaction behavior.
-- Avatars must retain their existing shape and dimensions unless the user explicitly asks to change them.
+- Preserve visitor-uploaded avatar geometry unless explicitly requested otherwise. On the Guestbook, generated fallback/cartoon avatars must use a square silhouette to match the established square comment-avatar treatment; mark and style only the generated fallback avatar, not user-uploaded avatars or unrelated profile images.
 - Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle gold edge and warm shadow, but photographs themselves should retain their natural colors.
+
+### Story chapter headings
+
+- In the Story page, each chapter index (for example, “01”) must sit inline immediately before its chapter title (for example, “初秋相遇”); never render the index as a separate line above the title.
+- Give the chapter index a clearly readable, deliberately sized type scale (at least a medium emphasis, not tiny metadata text) while keeping it visually subordinate to the chapter title. Align both on a shared baseline and preserve natural wrapping on narrow screens.
+- Keep the chapter title as the primary typographic focus. Do not change chapter content, sequence, spacing or animation when fixing this label treatment.
 
 ### Photos subtitle Day counter
 
