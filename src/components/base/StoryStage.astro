@@ -924,27 +924,19 @@ const { manual = false, countdown = false } = Astro.props
   .dark .story-stage .ny-dim { opacity: 0.24; }
 
   /*
-   * 首页当前动画的横屏响应式舞台：
-   * 舞台从首页内容栏左边缘起排，不再使用 left:50% / translateX(-50%)
-   * 相对父容器二次偏移，避免横屏时视觉左边缘错位。
-   * 按视口宽度与高度约束舞台尺寸；SVG 保持原始 360:138 比例，
-   * 不裁切、不拉伸，也不改动固定男女主角剪影。
+   * 首页当前动画横屏布局：
+   * 舞台直接占满首页主内容栏宽度，左右边缘使用同一容器基准。
+   * 不再用视口高度或 94vw 限制宽度，避免舞台缩小后只贴合一侧。
+   * SVG 保持 360:138 原始比例，不裁切、不拉伸，不改动男女主角剪影。
    */
   @media (orientation: landscape) {
     .story-stage {
-      width: min(94vw, 960px, 187.8vh);
-      max-width: none;
-      margin-left: 0;
-      margin-right: 0;
+      width: 100%;
+      max-width: 960px;
+      margin-inline: auto;
       position: static;
       left: auto;
       transform: none;
-    }
-
-    @supports (height: 100svh) {
-      .story-stage {
-        width: min(94vw, 960px, 187.8svh);
-      }
     }
 
     .story-stage > svg {
