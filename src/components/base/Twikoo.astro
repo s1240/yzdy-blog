@@ -71,7 +71,17 @@ const { path } = Astro.props
   let avatarObserver: MutationObserver | undefined
 
   function watchAvatars(root: HTMLElement) {
-    const scan = () => root.querySelectorAll<HTMLImageElement>('img.tk-avatar-img, .tk-avatar img').forEach(useCartoonAvatar)
+    const scan = () => {
+      root.querySelectorAll<HTMLImageElement>('img.tk-avatar-img, .tk-avatar img').forEach(useCartoonAvatar)
+
+      // 只保留操作系统对应的图标；浏览器与地区信息不显示。
+      // 通过 Twikoo 返回的系统名称识别图标，兼容 1.6.44 的原始 DOM。
+      root.querySelectorAll<HTMLElement>('.tk-extras > .tk-extra').forEach((extra) => {
+        const label = extra.querySelector('.tk-extra-text')?.textContent?.trim() || ''
+        const isOperatingSystem = /^(Windows|Windows NT|macOS|Mac OS|iOS|Android|HarmonyOS|Ubuntu|Linux)/i.test(label)
+        extra.style.display = isOperatingSystem ? 'inline-flex' : 'none'
+      })
+    }
     avatarObserver?.disconnect()
     avatarObserver = new MutationObserver(scan)
     avatarObserver.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] })
