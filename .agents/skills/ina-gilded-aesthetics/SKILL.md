@@ -16,6 +16,7 @@ This Skill is the canonical visual-design and implementation standard for **INA 
 - Brand character: 东方雅韵、温润、精致、克制的华丽感；有辨识度，耐看，不俗艳。
 - Brand phrase: **大隐隐于市，至雅雅于心。**
 - English phrase: **Hidden in the World, Grace Within.**
+- Site address: **https://blog.186023.xyz** (the correct domain, confirmed by the owner). `SITE.website` in `src/config.ts` must match it; never change the domain as part of visual work.
 
 The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic. The master color is variable and may be changed by explicit user instruction; the design principles and visual identity remain consistent when the palette changes.
 
