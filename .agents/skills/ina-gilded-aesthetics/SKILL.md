@@ -153,6 +153,17 @@ Component guidance:
 - Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle gold edge and warm shadow, but photographs themselves should retain their natural colors.
 
+### Photos subtitle Day counter
+
+The Photos section includes a **Day counter** immediately before or alongside its subtitle. Treat the English label **Day** and its numeric count as one intentional UI component, not as ordinary subtitle text or a disposable decoration.
+
+- Preserve the existing Day label, numeric value, visual hierarchy, typography, color treatment, spacing, alignment and responsive behavior when making unrelated Photos changes.
+- Keep the label and number visually grouped and ensure the counter remains clearly associated with the Photos subtitle.
+- The number must continue to use the existing data source and counting logic; never hard-code a displayed count or change its meaning as part of a visual-only task.
+- When the user requests a style change to this counter, inspect the actual Photos component and effective CSS first. Reuse the site's INA semantic color tokens and maintain legibility in light and dark themes.
+- Do not invent exact font sizes, colors, dimensions, selectors or counter logic. Derive those details from the current implementation before editing.
+- Verify the counter on mobile and desktop, including spacing, wrapping, alignment and whether the Day label and number remain visible.
+
 ## 6. Mandatory implementation workflow
 
 Before editing:
