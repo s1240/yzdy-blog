@@ -14,7 +14,7 @@ This Skill is the canonical visual-design and implementation standard for **INA 
 - Skill identifier: `ina-gilded-aesthetics` (stable internal path/identifier; not the displayed Skill name)
 - Brand spelling: **INA**. The Chinese name is **隐雅** (never 阴雅).
 - Brand character: 东方雅韵、温润、精致、克制的华丽感；有辨识度，耐看，不俗艳。
-- Brand phrase: **大隐隐于市，至雅存于心。**
+- Brand phrase: **大隐隐于市，至雅雅于心。**
 - English phrase: **Hidden in the World, Grace Within.**
 
 The visual system should feel like refined walnut, espresso, warm porcelain, aged bronze and champagne gold. Gold is an accent and focal detail, not a reason to turn every surface metallic. The master color is variable and may be changed by explicit user instruction; the design principles and visual identity remain consistent when the palette changes.

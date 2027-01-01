@@ -15,7 +15,7 @@ import type {
 export const SITE: Site = {
   title: 'INA.隐雅博客',
   description:
-    '大隐隐于市，至雅存于心。记录生活，收藏时光，沉淀思想。',
+    '大隐隐于市，至雅雅于心。记录生活，收藏时光，沉淀思想。',
   website: 'https://blog.186033.xyz',
   lang: 'zh-CN',
   base: '/',
