@@ -30,7 +30,7 @@ const pageOfAlbum = Object.fromEntries(
 <Layout {title} {description} disableViewTransition>
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
     <PageTitle {title} {introduce}>
-      <span slot="before" class="mr-2 inline-flex items-baseline gap-1 whitespace-nowrap text-sm font-medium tracking-wide text-[hsl(var(--gold))]"><span>Day</span><span class="font-numeric font-semibold tabular-nums">{days}</span></span>
+      <span slot="before" data-days-since={START} class="mr-2 inline-flex items-baseline gap-1 whitespace-nowrap rounded-full border border-[hsl(var(--gold)/0.45)] bg-[hsl(var(--gold)/0.12)] px-3 py-1 text-sm font-medium tracking-wide text-[hsl(var(--gold))] shadow-sm"><span>Day</span><span class="font-numeric font-semibold tabular-nums">{days}</span></span>
     </PageTitle>
     <script is:inline>
       ;(function () {
