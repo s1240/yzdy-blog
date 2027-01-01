@@ -133,6 +133,33 @@ const games = [
   @media (orientation: landscape) and (max-width: 760px) {
     .home-games .name { font-size: 11px; }
   }
+  /* 首页手机端：固定两排，超出部分横向滑动；Now 页面保持原布局。 */
+  @media (max-width: 767px) {
+    .home-games-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .home-games-scroll::-webkit-scrollbar { display: none; }
+    .home-games-scroll .home-games {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-template-rows: repeat(2, minmax(2.5rem, auto));
+      grid-auto-columns: calc((100% - 0.5rem) / 3);
+      gap: 0.35rem 0.25rem;
+      width: max-content;
+      min-width: 100%;
+      padding-right: 0.5rem;
+    }
+    .home-games-scroll .home-games a {
+      scroll-snap-align: start;
+    }
+    .home-games-scroll { scroll-snap-type: x proximity; }
+  }
+
   .home-games a:hover, .home-games a:active, .home-games a:focus-visible, .home-games a.on { color: hsl(var(--primary)); }
   .home-games a:hover .art,
   .home-games a:active .art,
