@@ -30,12 +30,13 @@ const pageOfAlbum = Object.fromEntries(
 <Layout {title} {description} disableViewTransition>
   <div class="relative z-[1] py-8 pb-10 px-6 sm:px-8">
     <PageTitle {title} {introduce}>
-      <span slot="before" data-days-since={START} class="mr-2 inline-flex items-baseline gap-1 whitespace-nowrap rounded-full border border-[hsl(var(--gold)/0.45)] bg-[hsl(var(--gold)/0.12)] px-3 py-1 text-sm font-medium tracking-wide text-[hsl(var(--gold))] shadow-sm"><span>Day</span><span class="font-numeric font-semibold tabular-nums">{days}</span></span>
+      <span slot="before" data-days-since={START} class="mr-2 inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[hsl(var(--gold)/0.48)] bg-[hsl(var(--gold)/0.07)] px-2.5 py-1 shadow-[inset_0_0_0_1px_hsl(var(--gold)/0.08)]"><span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 border border-[hsl(var(--gold)/0.8)]"></span><span class="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--gold))]">Day</span><span aria-hidden="true" class="h-4 w-px bg-[hsl(var(--gold)/0.42)]"></span><span data-days-value class="font-serif text-base font-semibold leading-none tabular-nums text-[hsl(var(--gold))]">{days}</span></span>
     </PageTitle>
     <script is:inline>
       ;(function () {
         var el = document.querySelector('[data-days-since]')
-        if (el) el.textContent = Math.floor((Date.now() + 8 * 3600000 - Date.parse(el.getAttribute('data-days-since'))) / 86400000) + 1
+        var value = el && el.querySelector('[data-days-value]')
+        if (value) value.textContent = Math.floor((Date.now() + 8 * 3600000 - Date.parse(el.getAttribute('data-days-since'))) / 86400000) + 1
       })()
     </script>
     <div class="mt-12">
