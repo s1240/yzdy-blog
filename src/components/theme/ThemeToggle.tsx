@@ -10,8 +10,7 @@ declare global {
   }
 }
 
-// 点一下就在浅色、深色之间切换。没点过时跟随系统；
-// 切回到和系统一致的颜色时，恢复为跟随系统。
+// 点击后切换到另一种主题；图标始终表示“可切换到的目标主题”。
 const ThemeToggle = () => {
   const handleClick = () => {
     const toDark = !document.documentElement.classList.contains('dark')
@@ -23,9 +22,14 @@ const ThemeToggle = () => {
   }
 
   return (
-    <button onClick={handleClick} className="relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90" aria-label="切换深浅色">
-      <span className="icon-[lucide--sun] size-5 dark:hidden"></span>
-      <span className="icon-[lucide--moon] size-5 hidden dark:inline-block"></span>
+    <button
+      onClick={handleClick}
+      className="relative size-5 flex items-center justify-center cursor-pointer hover:scale-105 active:scale-90"
+      aria-label="切换深浅色主题"
+      title="切换深浅色主题"
+    >
+      <span className="icon-[lucide--moon] size-5 dark:hidden" aria-hidden="true"></span>
+      <span className="icon-[lucide--sun] size-5 hidden dark:inline-block" aria-hidden="true"></span>
     </button>
   )
 }
