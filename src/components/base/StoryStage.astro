@@ -481,40 +481,13 @@ const { manual = false, countdown = false } = Astro.props
       bubble(extra, '新年快乐', 276, 68, (t - 1.6) / 0.4)
     }
 
-    // 跨年画面：零点前倒数，零点后只演 20 分钟，之后换回原来的故事
+    // 跨年画面：零点前倒数，零点后只演 20 分钟，之后固定为新年日出
     const isFestive = () => countdown && newYear().left > -20 * 60000
 
-    // ---------- 元旦三天：一天一个场景，1 月 4 日起回到原来的故事 ----------
-    // 预览用：网址后加 ?day=1、2、3，?day=off 取消
-    let testDay = 0
-    try {
-      const d = new URLSearchParams(location.search).get('day')
-      if (d === 'off') sessionStorage.removeItem('ny-day')
-      else if (d) sessionStorage.setItem('ny-day', d)
-      testDay = Number(sessionStorage.getItem('ny-day')) || 0
-    } catch {}
-    function holiday() {
-      if (!countdown) return 0
-      if (testDay >= 1 && testDay <= 3) return testDay
-      const passed = -newYear().left
-      // 零点后的 20 分钟留给烟花
-      return passed >= 20 * 60000 && passed < 3 * 86400000 ? Math.floor(passed / 86400000) + 1 : 0
-    }
+    // ---------- 跨年之后：首页固定播放新年日出 ----------
+    // 零点后的 20 分钟留给烟花
+    const isSunrise = () => countdown && newYear().left <= -20 * 60000
     const LOOP = 12
-    const path = (d: string, attrs: Record<string, string | number> = {}) =>
-      el(extra, 'path', Object.assign({ d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attrs))
-    const dot = (x: number, y: number, r: number, fill: string, o = 1) =>
-      el(extra, 'circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r, fill: fill, stroke: 'none', opacity: o.toFixed(2) })
-    function cup(x: number, y: number) {
-      const g = el(extra, 'g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')', stroke: 'currentColor', 'stroke-width': 1.3 })
-      el(g, 'path', { d: 'M-4.5-6h9l-2 12h-5z', class: 'fill-background' })
-      el(g, 'path', { d: 'M-5.5-6h11M1-6l3-7', fill: 'none' })
-    }
-    function card(x: number, y: number) {
-      el(extra, 'rect', { x: (x - 4).toFixed(1), y: y.toFixed(1), width: 8, height: 12, rx: 1.5, fill: '#e5484d' })
-      el(extra, 'circle', { cx: x.toFixed(1), cy: (y + 6).toFixed(1), r: 1.6, fill: '#e8bd62' })
-    }
-
     // 晨雾里的山城：只搭一次，之后只动太阳、轻轨、波光和车
     let scenery: ((t: number, clock: number) => void) | null = null
     function paint() {
@@ -637,81 +610,19 @@ const { manual = false, countdown = false } = Astro.props
       if (t > 6.6) heart(extra, 50, 72 - (t - 6.6) * 2, 1, ease((t - 6.6) / 0.6), '#ff5c84')
     }
 
-    function stroll(t: number) {
-      // 灯笼和老街屋檐
-      path('M20 26Q180 58 340 26', { opacity: 0.45 })
-      ;[60, 120, 180, 240, 300].forEach((x, n) => {
-        const u = (x - 20) / 320
-        const y = 26 + 64 * u * (1 - u)
-        const sway = Math.sin(t * 1.8 + n) * 2
-        path('M' + x + ' ' + y + 'L' + (x + sway) + ' ' + (y + 6), { opacity: 0.6 })
-        el(extra, 'ellipse', { cx: (x + sway).toFixed(1), cy: (y + 11).toFixed(1), rx: 6, ry: 5, fill: '#e5484d', opacity: 0.85 })
-      })
-      path('M262 149V112H344V149M254 112Q303 90 352 112M290 149V128H312V149', { opacity: 0.4 })
-      const q = ease(t / 5.5)
-      const moving = t < 5.5
-      const x = mix(46, 150, q)
-      const give = ease((t - 6.2) / 0.8)
-      if (moving) {
-        him({ x: x, dir: 1, walk: t * 5.2, front: [12, 14] })
-        her({ x: x + 22, dir: 1, walk: t * 5.2 + 1.2, back: [-12, 13] })
-      } else {
-        him({ x: 150, dir: 1, front: [mix(4, 15, give), mix(18, 8, give)] })
-        her({ x: 186, dir: -1, front: give >= 1 ? [15, 9] : [3, 19] })
-        cup(mix(156, 169, give), mix(116, 107, give))
-      }
-      if (t > 6.4) bubble(extra, '暖一暖手', 128, 66, (t - 6.4) / 0.4)
-      if (t > 8.2) bubble(extra, '今年也慢慢走', 214, 66, (t - 8.2) / 0.4)
-      if (t > 9.4) heart(extra, 169, 52 - (t - 9.4) * 2, 1.1, ease((t - 9.4) / 0.6), '#ff6f91')
-    }
-
-    function wishes(t: number) {
-      // 梅枝和已经挂上的心愿卡
-      path('M354 34Q322 44 306 62T272 72M322 45Q314 34 298 34M306 62Q308 72 304 80', { 'stroke-width': 2 })
-      ;[[298, 34], [314, 40], [290, 70], [272, 72], [330, 45], [305, 82]].forEach((b) => dot(b[0], b[1], 3, '#ff8fab'))
-      path('M322 48V56M286 71V78', { opacity: 0.6 })
-      card(322, 56)
-      card(286, 78)
-      // 小凳和小桌
-      path('M120 129h18M123 129v20M135 129v20M222 130h18M225 130v19M237 130v19', { opacity: 0.6 })
-      path('M150 122H210M157 122V149M203 122V149', { 'stroke-width': 1.8 })
-      const writing = t < 5
-      const pen = (p: number) => (writing ? [16 + Math.sin(t * 9 + p) * 1.6, 13] : [12, 12])
-      him({ x: 130, dir: 1, sit: true, front: pen(0), back: [14, 13] })
-      her({ x: 232, dir: -1, sit: true, front: pen(2), back: [14, 13], noBag: true })
-      el(extra, 'rect', { x: 156, y: 119, width: 14, height: 3, fill: '#e5484d' })
-      // 写好的一张飞上梅枝
-      const fly = ease((t - 5.6) / 2)
-      if (fly <= 0) el(extra, 'rect', { x: 192, y: 119, width: 14, height: 3, fill: '#e5484d' })
-      else {
-        const cx = mix(199, 304, fly), cyy = mix(108, 88, fly) - Math.sin(fly * Math.PI) * 46
-        if (fly >= 1) path('M304 80V88', { opacity: 0.6 })
-        card(cx, cyy)
-      }
-      if (t > 4.4) bubble(extra, '写好啦', 118, 74, (t - 4.4) / 0.4)
-      if (t > 7.8) bubble(extra, '2027 要一起完成', 222, 56, (t - 7.8) / 0.4)
-      if (t > 9) heart(extra, 180, 92 - (t - 9) * 4, 1.2, ease((t - 9) / 0.6), '#ff6f91')
-    }
-
-    function dayScene(time: number, day: number) {
+    function sunriseScene(time: number) {
       const t = still ? 8.6 : time % LOOP
       fade.setAttribute('opacity', Math.min(ease(t / 0.5), ease((LOOP - t) / 0.5)).toFixed(2))
       people.setAttribute('display', 'inline')
       scenes.forEach((g) => g.setAttribute('display', 'none'))
       while (extra.firstChild) extra.removeChild(extra.firstChild)
-      label(['1月1日 · 新年日出', '1月2日 · 冬日散步', '1月3日 · 写下心愿'][day - 1], 22, 10, 0.65)
-      if (day === 1) return sunrise(t, time)
-      // 过了零点换到下一天时，清掉日出背景
-      while (bg.firstChild) bg.removeChild(bg.firstChild)
-      scenery = null
-      people.style.color = ''
-      ;[stroll, wishes][day - 2](t)
+      label('新年日出', 22, 10, 0.65)
+      sunrise(t, time)
     }
 
     function render(time: number) {
       if (countdown) {
-        const day = holiday()
-        if (day) return dayScene(time, day)
+        if (isSunrise()) return sunriseScene(time)
         const ny = newYear()
         if (isFestive()) return newYearScene(time, ny.left, ny.phase === 'after')
         link.removeAttribute('display')
@@ -886,7 +797,7 @@ const { manual = false, countdown = false } = Astro.props
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ENDING = TOTAL - 2
     const manual = stage.dataset.manual === '1'
-    const festive = isFestive() || holiday() > 0
+    const festive = isFestive() || isSunrise()
     let playing = festive || (!still && !manual)
     let visible = true
     let clock = 0
@@ -916,7 +827,7 @@ const { manual = false, countdown = false } = Astro.props
     }
     svg.addEventListener('click', () => {
       // 跨年画面里点一下：再炸一次
-      if (holiday()) return
+      if (isSunrise()) return
       if (isFestive()) {
         sawBefore = true
         boomAt = 0
