@@ -38,14 +38,6 @@ This Skill is mandatory for every task that changes the visual presentation of t
 4. **Content first.** Typography, line length, contrast and spacing must support comfortable reading.
 5. **Real assets stay real.** Do not recolor, distort, crop destructively or add filters to photographs unless explicitly requested. Preserve the original character of user-provided images.
 
-### Image composition and cover fitting
-
-- **Subject integrity takes priority over filling a frame.** Do not crop away meaningful parts of a photograph's main subject (for example, a flower, person, building or other focal object) merely to fill a fixed-ratio container.
-- Inspect the source image's orientation, aspect ratio and focal composition before choosing its fitting behavior. Do not assume every editorial image is a landscape 16:9/1.9:1 asset.
-- Prefer `object-contain` when the complete subject or original composition must remain visible. Use a restrained INA semantic surface or quiet frame behind the image to handle any remaining space; do not stretch or distort the image.
-- Use `object-cover` only when the crop is intentional and demonstrably preserves the complete meaningful subject and the photograph's visual intent. Check the actual focal area at desktop and mobile sizes.
-- Do not solve a crop problem by changing the original image, applying filters, or altering unrelated layout. If the design requires a crop, use a deliberate focal position only when it keeps the subject intact.
-- Apply this rule consistently to article covers, cards, photo galleries and other image containers; choose the fitting mode per image and context rather than imposing one global mode.
 6. **Responsive by default.** Check mobile and desktop layouts; do not solve wrapping issues by shrinking text without evidence.
 7. **Light and dark themes are a matched pair.** Every meaningful component state must remain legible and branded in both themes.
 8. **No unrelated regressions.** Change only the requested scope. Do not silently alter avatar shape, button dimensions, radii, spacing, layout, animation or component behavior during a color-only task.
