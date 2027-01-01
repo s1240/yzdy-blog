@@ -99,6 +99,24 @@ Dark-theme HSL values:
 
 When editing theme variables, inspect the complete cascade in `src/styles/global.css`. This file has historical and later override blocks; do not assume the first declaration is effective. Avoid adding another duplicate token block. Consolidate only when explicitly requested and after verifying every dependent component.
 
+### Master-color switching contract
+
+The master color is controlled by the HSL channel variables in the final INA palette block in `src/styles/global.css`:
+
+- Light theme: `--ina-brand-h`, `--ina-brand-s`, `--ina-brand-l`.
+- Dark theme: the same three variables are overridden with contrast-tuned saturation and lightness; keep the hue aligned with the selected brand hue.
+- `--gold`, `--primary`, `--accent`, `--muted`, `--border`, `--line`, `--ring`, tags, skill surfaces and scrollbar colors derive from these master channels. Do not create another independent palette block.
+
+When the user names a new master color (for example, “全站主色改为翡翠绿”):
+
+1. Resolve the requested color to an explicit HSL hue, saturation and lightness. If the name is ambiguous, ask which shade they mean instead of guessing.
+2. Change the master HSL channels in both light and dark theme definitions. Keep the hue consistent; tune dark-mode saturation/lightness separately for contrast.
+3. Preserve the semantic role of every token: page/background remain quiet surfaces, foreground remains readable, gold/primary remain accents and actions, border/line remain subtle. Do not tint every surface with the same strong color.
+4. Verify contrast for normal text, small text, controls, focus indicators and disabled states in both themes. Adjust derived token offsets only when contrast or visual hierarchy requires it.
+5. Keep the default INA Oriental Gilt palette unchanged unless the user explicitly requests a palette switch.
+
+This is a source-controlled palette workflow, not a browser-side arbitrary color picker. The user may name a color in natural language; Codex must resolve it to explicit HSL channel values, update the two master definitions and verify the derived palette.
+
 ### Twikoo color reference
 
 The current color-only Twikoo styling in `src/styles/global.css` uses these established values:
@@ -113,6 +131,19 @@ The current color-only Twikoo styling in `src/styles/global.css` uses these esta
 - Dark button background: `#D0AE70`; hover: `#E1C18A`
 
 For a **color-only** comment request, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
+
+
+### First-phase scope boundary
+
+The first phase of the master-color system covers **INA-owned code and components only**:
+
+- Include the homepage, navigation, Dashboard, article lists and article details, Photos and its timeline, and the Guestbook page's own outer layout and visual surfaces.
+- The Guestbook page is included. Its page background, title, wrappers and INA-owned elements must follow the active semantic palette.
+- Exclude Twikoo internals, including its comment cards, editor, avatars, buttons and internal metadata. Do not change Twikoo selectors or hard-coded Twikoo colors as part of this phase.
+- Also exclude third-party plugins, embedded applications and externally hosted website components.
+- Do not change layout, avatar shape, component dimensions, spacing, radii, imagery or interaction behavior as a side effect of palette work.
+
+If a third-party component is visually embedded inside an included page, theme only the INA-owned container around it; leave the third-party component's own internals untouched.
 
 ## 4. Typography
 
@@ -139,8 +170,8 @@ Apply the same design logic across:
 - Header and navigation, including the full label **Guestbook** and its `/guestbook` destination.
 - Homepage modules, dashboard tiles, cards and photo frames.
 - Article list, article detail, title, metadata, tags, cover images and reading controls.
-- Guestbook page and article-level comment sections.
-- Twikoo comments, reply threads, input fields, action buttons, labels and metadata.
+- Guestbook page-owned surfaces and layout, including its page title, spacing container and surrounding background.
+- Article pages and other INA-owned comment-section wrappers, but not third-party comment-engine internals.
 - Theme toggle, search, icons, focus states, dividers and scrollbars.
 
 Component guidance:
@@ -228,7 +259,8 @@ After editing:
 ## 9. Invocation examples
 
 - “使用 INA 美学 Skill，审查首页视觉并提出问题清单，先不要修改。”
-- “使用 INA 美学 Skill，统一 Guestbook 和文章评论区的配色。”
+- “使用 INA 美学 Skill，将全站主色切换为翡翠绿，保持浅色/深色主题协调。”
+- “使用 INA 美学 Skill，统一 Guestbook 页面外层配色；不要修改 Twikoo 内部样式。”
 - “使用 INA 美学 Skill，只调整评论按钮颜色，不改变头像、尺寸、圆角和布局。”
 - “使用 INA 美学 Skill，检查文章标题提前换行的原因并修复。”
 - “使用 INA 美学 Skill，检查深浅主题的一致性，先报告，不要上线。”
