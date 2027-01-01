@@ -33,12 +33,12 @@ const previews = await Promise.all(photoData.map((timeline) => withThumbs(timeli
             <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
               {timeline.date && (
                 <time datetime={timeline.date} class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1">
-                  <span class="icon-[ph--calendar-blank] size-3.5" />
+                  <span class="icon-[lucide--calendar-days] size-3.5" />
                   {timeline.date.replaceAll('-', '.')}
                 </time>
               )}
               <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-1">
-                <span class="icon-[ph--image] size-3.5" />
+                <span class="icon-[lucide--images] size-3.5" />
                 {timeline.photos.length} 张
               </span>
               <ShareButton compact title={timeline.title} path={`/album/${timeline.id}/`} />
