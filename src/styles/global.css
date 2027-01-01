@@ -51,26 +51,8 @@
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, 'CJKEmDash', 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif;
     --font-geist-mono: 'GeistMono', 'PingFang SC', 'Noto Sans SC', monospace;
-    --gold: 37 55% 47%;
-    --skill-bg: 220 25% 94%;
-    --background: 255 100% 100%;
-    --foreground: 225 15% 12%;
-    --accent: 40 48% 93%;
-    --accent-foreground: 35 68% 31%;
-    --primary: 35 66% 36%;
-    --primary-foreground: 220 30% 98%;
-    --muted: 220 25% 92%;
-    --muted-foreground: 225 10% 40%;
-    --border: 220 20% 90%;
-    --line: 38 18% 78%;
-    --ring: 37 55% 47%;
-    --tag-bg: 220 25% 96%;
-    --tag-bg-hover: 220 25% 85%;
-    --tag-border: 220 25% 90%;
-    --tag-text: 225 15% 35%;
-    --scrollbar: 37 45% 62%;
-    --scrollbar-bg: 40 36% 95%;
-    --layout-width: 48rem;
+
+--layout-width: 48rem;
     --layout-half-width: calc(var(--layout-width) / 2);
     --layout-change-width: 136rem;
   }
@@ -78,28 +60,7 @@
     :root { --layout-width: 56rem; }
   }
   .global-layout-width { max-width: var(--layout-width); }
-  .dark {
-    --skill-bg: 240 3.7% 15.9%;
-    --gold: 39 62% 60%;
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --accent: 36 22% 14%;
-    --accent-foreground: 40 70% 68%;
-    --primary: 39 64% 64%;
-    --primary-foreground: 240 5.9% 10%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --border: 240 3.7% 15.9%;
-    --line: 38 9% 30%;
-    --ring: 39 62% 60%;
-    --tag-bg: 240 20% 13%;
-    --tag-bg-hover: 240 20% 25%;
-    --tag-border: 240 20% 20%;
-    --tag-text: 240 15% 85%;
-    --scrollbar: 38 35% 38%;
-    --scrollbar-bg: 36 15% 12%;
   }
-}
 
 @layer base {
   * { @apply border-border; }
@@ -260,50 +221,8 @@ input[type='search']::-moz-search-cancel-button { display: none; }
 }
 .animate-slide-down { animation: slide-down 0.3s ease-out forwards; }
 
-:root {
-  --gold: 38 67% 40%;
-  --page: 40 14% 93%;
-  --background: 0 0% 100%;
-  --foreground: 40 8% 13%;
-  --primary: 38 67% 39%;
-  --primary-foreground: 0 0% 100%;
-  --accent: 40 55% 93%;
-  --accent-foreground: 38 70% 32%;
-  --muted: 40 8% 95%;
-  --muted-foreground: 40 4% 44%;
-  --border: 40 8% 89%;
-  --line: 40 8% 85%;
-  --ring: 38 67% 40%;
-  --tag-bg: 40 50% 94%;
-  --tag-bg-hover: 40 50% 87%;
-  --tag-border: 40 50% 94%;
-  --tag-text: 38 65% 32%;
-  --skill-bg: 40 10% 94%;
-  --scrollbar: 38 45% 62%;
-  --scrollbar-bg: 40 10% 94%;
-}
-.dark {
-  --gold: 39 61% 56%;
-  --page: 40 8% 6%;
-  --background: 40 6% 11%;
-  --foreground: 40 8% 90%;
-  --primary: 39 63% 58%;
-  --primary-foreground: 40 8% 8%;
-  --accent: 39 24% 18%;
-  --accent-foreground: 39 66% 66%;
-  --muted: 40 5% 17%;
-  --muted-foreground: 40 4% 58%;
-  --border: 40 5% 20%;
-  --line: 40 5% 22%;
-  --ring: 39 63% 58%;
-  --tag-bg: 39 22% 18%;
-  --tag-bg-hover: 39 26% 26%;
-  --tag-border: 39 22% 18%;
-  --tag-text: 39 60% 66%;
-  --skill-bg: 40 5% 17%;
-  --scrollbar: 39 35% 36%;
-  --scrollbar-bg: 40 6% 9%;
-}
+/* Theme colors are defined once in the canonical INA master-palette block below. */
+
 html, body { background-color: hsl(var(--page)); }
 header .header-row {
   background: hsl(var(--background));
@@ -341,12 +260,8 @@ header ~ section.border-line { display: none; }
   color: inherit;
 }
 .home-photos .polaroid {
-  background: hsl(40 12% 96%);
-  border-color: hsl(40 8% 84%);
-}
-.dark .home-photos .polaroid {
-  background: #fff;
-  border-color: #fff;
+  background: hsl(var(--background));
+  border-color: hsl(var(--gold) / 0.55);
 }
 
 
