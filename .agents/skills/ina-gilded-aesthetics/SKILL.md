@@ -175,6 +175,15 @@ Component guidance:
 - Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle edge and palette-derived shadow, but photographs themselves should retain their natural colors.
 
+### Article tags and REC recommendation marker
+
+- Every published article must have **exactly two content tags** in its frontmatter `tags` array. Choose the two most specific, useful topics that accurately describe the article; avoid redundant, overly broad or decorative tags.
+- The `REC` marker is a separate recommendation indicator driven by the article's `recommend` field and `POSTS_CONFIG.recommendText`. It is not a content tag, does not count toward the two-tag limit, and must not be inserted into the `tags` array.
+- All content tags use one shared icon: the Lucide `tag` icon. Never assign different icons according to tag names. Keep the icon's size, stroke weight, alignment and INA semantic color consistent wherever article tags appear.
+- Keep tag names themselves meaningful and readable. The shared icon is a visual marker only; do not add extra pictograms, emoji or decorative icon backgrounds to individual tags.
+- When editing or publishing an article, inspect its frontmatter and ensure there are exactly two content tags. If the article currently has more than two, retain the two most relevant tags; if it has fewer, add only tags supported by the article's actual subject. Never invent a tag merely to satisfy the count.
+- Apply the same two-tag rule and shared icon to article detail pages and article cards. Do not change tag routes, tag names, filtering behavior or the separate REC recommendation treatment as a side effect.
+
 ### Story chapter headings
 
 - In the Story page, each chapter index (for example, “01”) must sit inline immediately before its chapter title (for example, “初秋相遇”); never render the index as a separate line above the title.
