@@ -149,20 +149,21 @@ Component guidance:
 - Use warm neutral surfaces and espresso text in light mode; walnut/espresso surfaces and warm ivory text in dark mode.
 - Keep icon family, optical weight, alignment and stroke style consistent.
 - Buttons should have clear hierarchy and accessible contrast, without changing established geometry unless explicitly requested.
+- Buttons with different action priority must be visually distinguishable. In Twikoo comment actions, **Send** is the primary filled INA-gold action; **Preview** is secondary and must use a visibly lighter, softer warm-gold surface in light mode and a muted bronze surface in dark mode. Preserve button dimensions and interaction behavior.
 - Avatars must retain their existing shape and dimensions unless the user explicitly asks to change them.
 - Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle gold edge and warm shadow, but photographs themselves should retain their natural colors.
 
 ### Photos subtitle Day counter
 
-The **Day** label and its live numeric count belong to the Photos subtitle's typography and must be visually integrated into the INA · Oriental Gilded design system. They are inline subtitle metadata, **not a standalone badge, pill, chip or button**.
+The **Day** label and its live numeric count mark an emotionally significant shared date and are an explicit, intentional exception to the general rule against decorative metadata chips. They must remain integrated into the INA · Oriental Gilded design system while receiving a distinct, refined capsule treatment.
 
-- Do not give the Day/count group its own filled background, border, capsule, rounded badge surface or independent card treatment.
-- Keep “Day” and the number together inline with the subtitle, aligned to its text baseline and with restrained spacing.
-- Use the existing INA semantic tokens: champagne gold for the subtle emphasis, and the site's established typography. Use the numeric font stack and tabular numerals for the count; avoid introducing a new decorative font or unrelated color.
-- Keep the label and number visually coherent as one typographic detail. The number may carry slightly stronger weight, but must not look like a separate UI control.
-- Preserve the existing data source, start date and counting logic. Never hard-code the displayed count or change its meaning during a visual-only task.
-- Check legibility in light and dark themes and confirm that the inline group wraps naturally with the subtitle on mobile and desktop.
+- Present “Day” and its number together inside one compact, warm champagne-gold capsule: a subtle gold-tinted surface, a fine gold border, fully rounded capsule geometry and restrained spacing. It should feel meaningful and elegant, not like a generic dashboard badge.
+- Use existing INA semantic gold tokens with controlled transparency; avoid unrelated colors, heavy gradients, excessive glow or oversized padding.
+- Keep the capsule inline before the Photos subtitle, aligned cleanly with the subtitle baseline. Use the established typography, numeric font stack and tabular numerals; the number may carry slightly stronger weight.
+- Preserve the existing data source, start date and counting meaning. The `data-days-since` attribute must remain on the counter element because the page-load script uses it to refresh the displayed count for the current Beijing date.
+- Check legibility in light and dark themes and natural alignment/wrapping on mobile and desktop.
+- This specific Day capsule is an approved exception; it does not authorize adding similar capsules to ordinary dates, counts or metadata elsewhere.
 - When changing this component, inspect the actual Photos page markup and effective styles first. Do not invent selectors or override unrelated PageTitle styling.
 
 ### Inline metadata, counters and standalone labels
