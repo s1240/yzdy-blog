@@ -626,7 +626,7 @@ const { manual = false, countdown = false, sunriseOnly = false } = Astro.props
       if (countdown) {
         if (isSunrise()) return sunriseScene(time)
         const ny = newYear()
-        if (isFestive()) return newYearScene(time, ny.left, ny.phase === 'after')
+        if (isFestive()) return newYearScene(time, ny.left, ny.left <= 0)
         link.removeAttribute('display')
       }
       let t = time % TOTAL
