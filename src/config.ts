@@ -156,8 +156,8 @@ export const GITHUB_CONFIG: GithubConfig = {
 //--- Posts Page Config ---
 export const POSTS_CONFIG: PostConfig = {
   title: 'Posts',
-  description: 'Posts by DingYin',
-  introduce: 'Mountain walks, life in Chongqing, digital tinkering and everyday essays.',
+  description: 'Collected writings on life, work, journeys and quiet reflections.',
+  introduce: 'Notes from everyday life, journeys through Chongqing, thoughtful discoveries and moments worth keeping.',
   author: 'DingYin',
   homePageConfig: {
     size: 5,
@@ -193,14 +193,14 @@ export const COMMENT_CONFIG: CommentConfig = {
 
 export const TAGS_CONFIG: TagsConfig = {
   title: 'Tags',
-  description: 'All tags of Posts',
-  introduce: 'Browse all posts grouped by topics, tech stacks, and tags.',
+  description: 'Explore the themes behind the stories.',
+  introduce: 'A quiet index of interests, ideas and moments collected over time.',
 }
 
 export const PHOTOS_CONFIG: PhotosConfig = {
   title: 'Photos',
-  description: 'Here I will record some photos taken in daily life.',
-  introduce: 'Capturing the lovely, interesting moments of life.',
+  description: 'A collection of moments from everyday life.',
+  introduce: 'Small scenes, familiar places and memories worth keeping.',
   pageSize: 8, // 每页显示几个相册
 }
 
