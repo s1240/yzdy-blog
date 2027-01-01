@@ -412,30 +412,30 @@ span[class*="icon-[lucide--"] {
 }
 
 .dark {
-  /* Share the single master hue; tune only saturation and lightness for dark-mode contrast. */
-  --ina-brand-s: 78%;
-  --ina-brand-l: 70%;
+  /* Dark theme: neutral charcoal surfaces; vivid blue remains the clear accent. */
+  --ina-brand-s: 100%;
+  --ina-brand-l: 65%;
 
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --page: calc(var(--ina-brand-h) - 21) 24% 9%;
-  --background: calc(var(--ina-brand-h) - 20) 25% 12%;
-  --foreground: calc(var(--ina-brand-h) - 1) 36% 91%;
+  --page: 0 0% 8%;
+  --background: 0 0% 11%;
+  --foreground: 0 0% 93%;
   --primary: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --primary-foreground: calc(var(--ina-brand-h) - 20) 25% 12%;
-  --accent: calc(var(--ina-brand-h) - 19) 48% 25%;
-  --accent-foreground: calc(var(--ina-brand-h) + 1) 57% 76%;
-  --muted: calc(var(--ina-brand-h) - 20) 22% 17%;
-  --muted-foreground: calc(var(--ina-brand-h) - 9) 18% 65%;
-  --border: calc(var(--ina-brand-h) - 16) 21% 27%;
-  --line: calc(var(--ina-brand-h) - 14) 23% 32%;
+  --primary-foreground: 0 0% 7%;
+  --accent: 210 42% 22%;
+  --accent-foreground: 210 100% 82%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 67%;
+  --border: 0 0% 25%;
+  --line: 0 0% 31%;
   --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --shadow-color: calc(var(--ina-brand-h) - 20) 24% 4%;
-  --tag-bg: calc(var(--ina-brand-h) - 19) 44% 23%;
-  --tag-bg-hover: calc(var(--ina-brand-h) - 18) 52% 30%;
-  --tag-border: calc(var(--ina-brand-h) - 16) 42% 34%;
-  --tag-text: calc(var(--ina-brand-h) + 1) 57% 76%;
-  --skill-bg: calc(var(--ina-brand-h) - 20) 22% 17%;
-  --scrollbar: calc(var(--ina-brand-h) - 1) 35% 46%;
+  --shadow-color: 0 0% 0%;
+  --tag-bg: 210 48% 21%;
+  --tag-bg-hover: 210 58% 29%;
+  --tag-border: 210 52% 38%;
+  --tag-text: 210 100% 84%;
+  --skill-bg: 0 0% 16%;
+  --scrollbar: 210 100% 62%;
   --scrollbar-bg: var(--page);
 }
 :where(button, a, input, textarea, select):focus-visible {
