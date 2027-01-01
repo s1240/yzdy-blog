@@ -412,30 +412,31 @@ span[class*="icon-[lucide--"] {
 }
 
 .dark {
-  /* Dark theme: neutral charcoal surfaces; vivid blue remains the clear accent. */
+  /* Bright-blue preview: neutral porcelain/gray surfaces in BOTH theme modes.
+     Keep vivid blue concentrated in primary actions, links, and key accents. */
   --ina-brand-s: 100%;
-  --ina-brand-l: 65%;
+  --ina-brand-l: 56%;
 
   --gold: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --page: 0 0% 8%;
-  --background: 0 0% 11%;
-  --foreground: 0 0% 93%;
-  --primary: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --primary-foreground: 0 0% 7%;
-  --accent: 210 42% 22%;
-  --accent-foreground: 210 100% 82%;
-  --muted: 0 0% 16%;
-  --muted-foreground: 0 0% 67%;
-  --border: 0 0% 25%;
-  --line: 0 0% 31%;
-  --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
-  --shadow-color: 0 0% 0%;
-  --tag-bg: 210 48% 21%;
-  --tag-bg-hover: 210 58% 29%;
-  --tag-border: 210 52% 38%;
-  --tag-text: 210 100% 84%;
-  --skill-bg: 0 0% 16%;
-  --scrollbar: 210 100% 62%;
+  --page: 0 0% 93%;
+  --background: 0 0% 99%;
+  --foreground: 220 18% 15%;
+  --primary: var(--ina-brand-h) 100% 52%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 210 80% 92%;
+  --accent-foreground: 215 85% 27%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 215 10% 43%;
+  --border: 215 12% 82%;
+  --line: 215 12% 76%;
+  --ring: var(--ina-brand-h) 100% 52%;
+  --shadow-color: 220 18% 15%;
+  --tag-bg: 210 75% 92%;
+  --tag-bg-hover: 210 82% 86%;
+  --tag-border: 210 65% 76%;
+  --tag-text: 215 85% 27%;
+  --skill-bg: 0 0% 95%;
+  --scrollbar: 210 100% 48%;
   --scrollbar-bg: var(--page);
 }
 :where(button, a, input, textarea, select):focus-visible {
