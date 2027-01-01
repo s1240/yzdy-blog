@@ -203,19 +203,6 @@ The homepage story-stage animation is a first-class responsive experience and mu
 - If portrait and landscape require different staging, create intentional responsive compositions that tell the same story and preserve the scene's defining visual idea. Do not invent unrelated content simply to fill a different aspect ratio.
 - Account for reduced-motion preferences where the implementation supports them; preserve the scene's meaning when motion is reduced.
 
-#### 元旦首页场景：冬日公园迎新健步走
-
-当前首页元旦第一日场景以“男女主角在冬日公园并肩健步走”为既定画面基准。后续维护、优化或制作连续日期场景时，必须遵守以下规则：
-
-- **男女主角造型锁定**：直接复用 `StoryStage.astro` 中既有的男主与女主角色模型。不得替换成随机人物、通用剪影或重新设计人物；不得改变两人的头型、发型、身体轮廓、服饰剪影、女主标志性挎包及既定身高关系。动作只能通过姿势、步态、肢体、位置和朝向表达。
-- **当前场景叙事固定**：两人并肩、同向行走，表现一起迎接新年的轻松与向前感。不得擅自改成分开行走、面对面交谈、奔跑或其他无关动作，也不得改变这一场景的核心叙事。
-- **环境基调**：表现南方城市的冬日公园，以温暖阳光、常绿树木、自然枝条、城市远景和向前延伸的步道建立空间。冬日氛围应清爽、温暖、自然；不得擅自添加积雪、冰霜、圣诞装饰或浓重节庆布景。
-- **景物层级**：男女主角是画面叙事主体；公园、城市轮廓和步道负责交代环境，不得喧宾夺主。远景降低对比度，步道提供明确纵深；活动指示牌保持小巧，作为环境信息，不得变成主视觉。
-- **动态细节**：飞鸟等环境动态应轻量、连续、自然，不得遮挡人物或文字，不得越出画面边界。人物步态要协调，保持并肩关系和稳定间距，循环衔接不得出现突跳。
-- **色彩与气质**：采用温暖、克制的冬日自然色调，与 INA 东方雅致气质协调。避免高饱和节庆色、卡通化装饰和无目的的粒子堆叠。插画本身可保留场景所需的自然固有色，不随网站主色切换而整体染色。
-- **横屏构图**：横屏时舞台应居中并充分利用首页主内容栏宽度，最大宽度不超过 960px；SVG 保持原始宽高比例，不因视口高度限制而无故缩小，不裁切、不拉伸，也不得只贴齐一侧。竖屏与横屏均须保留人物、步道和环境之间的空间关系。
-- **连续日期场景**：若制作元旦后续日期动画，必须延续同一对男女主角的既定造型和 INA 视觉语言；可以更换符合当天主题的场景、配角和环境事件，但不得把第一日的具体故事随意改写，也不得把后续日期场景未经确认替换为当前正式场景。
-
 ### Verification and acceptance
 
 A responsive task is not complete because CSS media queries exist or because one screenshot looks correct. Verify the actual rendered experience at representative phone, tablet and desktop sizes, in both portrait and landscape orientations. At minimum:
