@@ -220,6 +220,18 @@ Component guidance:
 - When editing or publishing an article, inspect its frontmatter and ensure there are exactly two content tags. If the article currently has more than two, retain the two most relevant tags; if it has fewer, add only tags supported by the article's actual subject. Never invent a tag merely to satisfy the count.
 - Apply the same two-tag rule and shared icon to article detail pages and article cards. Do not change tag routes, tag names, filtering behavior or the separate REC recommendation treatment as a side effect.
 
+### Homepage story-stage character silhouettes
+
+The homepage animated story has two recurring lead characters: the male lead and the female lead. Their existing silhouettes are fixed character-design assets and must remain visually recognizable and stylistically consistent across all scenes and future animation work.
+
+- Preserve the established male and female silhouette designs in `src/components/base/StoryStage.astro`. Treat the existing male body/head contour and the female body/hair contour as canonical character shapes, not disposable scene-specific drawings.
+- Do not redesign, replace, reinterpret or casually redraw either character. Preserve their recognizable head shapes, hairstyles, body contours, clothing silhouette, signature accessories and established visual character. In particular, retain the female lead's characteristic small crossbody bag where the scene calls for it, and preserve the established relative height relationship.
+- Keep both characters within the same established illustration language: clean, restrained, elegant silhouettes with coherent proportions and consistent visual weight. Their rendering must remain compatible with the active INA palette and the surrounding scene illustration; avoid unrelated cartoon styles, exaggerated anatomy, photorealism or decorative detail that changes their identity.
+- Animation may freely develop the story: new scenes, settings, events, gestures, expressions conveyed through posture, interactions, camera composition, pacing and narrative transitions are allowed when they fit the real story context and INA aesthetics.
+- For new actions, animate the existing character models through pose, limb movement, position, orientation and scene staging. Do not alter the underlying character design to fit a temporary action. Any necessary transformation must preserve the original silhouette identity and proportions.
+- Do not confuse character-design continuity with narrative restrictions: the story is allowed to evolve creatively; only the two lead characters' established visual identities are fixed.
+- Before changing the homepage animation, inspect the current character construction and compare the proposed result against the existing silhouettes. Afterward, verify both characters remain recognizable in every affected scene and at mobile and desktop sizes.
+
 ### Story chapter headings
 
 - In the Story page, each chapter index (for example, “01”) must sit inline immediately before its chapter title (for example, “初秋相遇”); never render the index as a separate line above the title.
