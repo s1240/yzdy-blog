@@ -841,3 +841,192 @@ span[class*="icon-[lucide--"] {
     border-radius: 0.8rem;
   }
 }
+
+/* =========================================================
+   INA · Twikoo 1.6.44 实际组件覆盖
+   Twikoo 使用 Element UI 输入组件及 tk-send/tk-preview 按钮；
+   这里提高选择器优先级，避免被 Twikoo 注入的默认样式覆盖。
+   外层 .ina-twikoo 不会被 twikoo.init 替换。
+   ========================================================= */
+.ina-twikoo .tk-comments,
+.ina-twikoo .tk-comments-container,
+.ina-twikoo .tk-comments-title,
+.ina-twikoo .tk-submit,
+.ina-twikoo .tk-comment,
+.ina-twikoo .tk-content,
+.ina-twikoo .tk-preview-container {
+  color: hsl(var(--foreground)) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.ina-twikoo .tk-submit,
+.ina-twikoo .tk-comments-container .tk-comment {
+  background: hsl(var(--background)) !important;
+  border: 1px solid hsl(var(--gold) / 0.34) !important;
+  border-radius: 0.9rem !important;
+  box-shadow: 0 0.3rem 1rem hsl(22 25% 12% / 0.07) !important;
+}
+
+.dark .ina-twikoo .tk-submit,
+.dark .ina-twikoo .tk-comments-container .tk-comment {
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--gold) / 0.26) !important;
+  box-shadow: 0 0.3rem 1rem hsl(0 0% 0% / 0.2) !important;
+}
+
+.ina-twikoo .tk-submit {
+  padding: 1rem !important;
+  margin-bottom: 1.2rem !important;
+}
+
+.ina-twikoo .tk-comments-container .tk-comment {
+  padding: 0.9rem 1rem !important;
+  margin-top: 0.8rem !important;
+}
+
+.ina-twikoo .tk-comments-container .tk-replies .tk-comment {
+  background: hsl(var(--muted) / 0.62) !important;
+  box-shadow: none !important;
+}
+
+.ina-twikoo .tk-avatar,
+.ina-twikoo .tk-avatar-img,
+.ina-twikoo img.tk-avatar-img {
+  border-radius: 50% !important;
+  border: 1px solid hsl(var(--gold) / 0.55) !important;
+  box-shadow: 0 0 0 2px hsl(var(--gold) / 0.1) !important;
+}
+
+.ina-twikoo .tk-nick,
+.ina-twikoo .tk-commentator {
+  color: hsl(var(--primary)) !important;
+  font-weight: 650 !important;
+}
+
+.ina-twikoo .tk-time,
+.ina-twikoo .tk-meta,
+.ina-twikoo .tk-footer,
+.ina-twikoo .tk-comments-count,
+.ina-twikoo .tk-action-count,
+.ina-twikoo .tk-extra-text {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.ina-twikoo .tk-content,
+.ina-twikoo .tk-content p,
+.ina-twikoo .tk-preview-container {
+  color: hsl(var(--foreground)) !important;
+  line-height: 1.75 !important;
+  overflow-wrap: anywhere;
+}
+
+.ina-twikoo .tk-tag,
+.ina-twikoo .tk-meta .tk-tag,
+.ina-twikoo .tk-tag-green,
+.ina-twikoo .tk-tag-blue {
+  color: hsl(var(--accent-foreground)) !important;
+  background: hsl(var(--accent)) !important;
+  border: 1px solid hsl(var(--gold) / 0.28) !important;
+  border-radius: 999px !important;
+}
+
+.ina-twikoo .tk-submit .el-textarea__inner,
+.ina-twikoo .tk-submit textarea,
+.ina-twikoo .tk-meta-input .el-input__inner,
+.ina-twikoo .tk-meta-input input {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--background)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.65rem !important;
+  box-shadow: none !important;
+  caret-color: hsl(var(--gold)) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.ina-twikoo .tk-submit .el-textarea__inner {
+  min-height: 118px !important;
+  padding: 0.8rem 0.9rem !important;
+}
+
+.ina-twikoo .tk-meta-input .el-input-group__prepend {
+  color: hsl(var(--muted-foreground)) !important;
+  background: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+  border-radius: 0.65rem 0 0 0.65rem !important;
+}
+
+.ina-twikoo .tk-submit .el-textarea__inner::placeholder,
+.ina-twikoo .tk-meta-input .el-input__inner::placeholder {
+  color: hsl(var(--muted-foreground) / 0.82) !important;
+}
+
+.ina-twikoo .tk-submit .el-textarea__inner:focus,
+.ina-twikoo .tk-meta-input .el-input__inner:focus {
+  border-color: hsl(var(--gold)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--gold) / 0.14) !important;
+  outline: none !important;
+}
+
+.ina-twikoo .tk-row.actions .el-button,
+.ina-twikoo .tk-row.actions button,
+.ina-twikoo .tk-submit .el-button--primary,
+.ina-twikoo .tk-send,
+.ina-twikoo .tk-preview,
+.ina-twikoo .tk-cancel {
+  min-height: 2.25rem !important;
+  padding: 0.45rem 1rem !important;
+  color: hsl(var(--primary-foreground)) !important;
+  background: hsl(var(--primary)) !important;
+  border: 1px solid hsl(var(--gold) / 0.72) !important;
+  border-radius: 0.65rem !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0.2rem 0.6rem hsl(var(--gold) / 0.16) !important;
+}
+
+.ina-twikoo .tk-row.actions .el-button:hover,
+.ina-twikoo .tk-row.actions button:hover,
+.ina-twikoo .tk-send:hover,
+.ina-twikoo .tk-preview:hover,
+.ina-twikoo .tk-cancel:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.ina-twikoo .tk-action-icon,
+.ina-twikoo .tk-action-icon svg,
+.ina-twikoo .tk-comments-title svg {
+  color: hsl(var(--primary)) !important;
+  fill: hsl(var(--primary)) !important;
+}
+
+.ina-twikoo a {
+  color: hsl(var(--primary)) !important;
+  text-decoration-color: hsl(var(--gold) / 0.48) !important;
+  text-underline-offset: 3px;
+}
+
+.ina-twikoo a:hover {
+  color: hsl(var(--gold)) !important;
+}
+
+.ina-twikoo hr {
+  border-color: hsl(var(--border)) !important;
+}
+
+@media (max-width: 640px) {
+  .ina-twikoo .tk-submit {
+    padding: 0.8rem !important;
+    border-radius: 0.8rem !important;
+  }
+  .ina-twikoo .tk-comments-container .tk-comment {
+    padding: 0.75rem !important;
+    border-radius: 0.8rem !important;
+  }
+  .ina-twikoo .tk-row.actions .el-button,
+  .ina-twikoo .tk-row.actions button {
+    min-height: 2.1rem !important;
+    padding-inline: 0.8rem !important;
+  }
+}
+
