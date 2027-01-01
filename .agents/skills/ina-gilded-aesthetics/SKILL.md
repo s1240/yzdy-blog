@@ -42,6 +42,7 @@ Use the existing CSS custom properties as the source of truth. Prefer semantic v
 - `--accent` / `--accent-foreground`: subtle highlighted surfaces
 - `--muted` / `--muted-foreground`: secondary surfaces and text
 - `--border`, `--line`, `--ring`: borders, dividers and focus indication
+- `--shadow-color`: theme-aware warm shadow tint for cards, image frames and elevation
 - `--tag-bg`, `--tag-bg-hover`, `--tag-border`, `--tag-text`: tags and chips
 - `--scrollbar`, `--scrollbar-bg`: scrollbar accents
 
@@ -55,7 +56,7 @@ The palette exposes three HSL master channels in each theme:
 - `--ina-brand-s`: brand saturation.
 - `--ina-brand-l`: brand lightness.
 
-Semantic tokens are derived from those channels for page/background, foreground, primary, accent, muted, border/line, focus ring, tags, skill surfaces and scrollbar. Typography and layout variables are separate from color tokens and must not be removed during palette cleanup.
+Semantic tokens are derived from those channels for page/background, foreground, primary, accent, muted, border/line, focus ring, shadow tint, tags, skill surfaces and scrollbar. Typography and layout variables are separate from color tokens and must not be removed during palette cleanup.
 
 When editing theme variables, inspect the complete cascade in `src/styles/global.css`. This file has historical and later override blocks; do not assume the first declaration is effective. Avoid adding another duplicate token block. Consolidate only when explicitly requested and after verifying every dependent component.
 
@@ -104,6 +105,15 @@ The first phase of the master-color system covers **INA-owned code and component
 - Do not change layout, avatar shape, component dimensions, spacing, radii, imagery or interaction behavior as a side effect of palette work.
 
 If a third-party component is visually embedded inside an included page, theme only the INA-owned container around it; leave the third-party component's own internals untouched.
+
+
+### Color ownership: interface versus illustration
+
+- INA-owned interface colors must use the semantic palette: page/surface backgrounds, text, borders, controls, tooltips, image-frame surfaces, timeline outlines and elevation shadows.
+- Use `--shadow-color` for warm, theme-aware shadows; do not leave component shadows tied to a fixed brown hue or invert them into pale shadows in dark mode.
+- Preserve intentional artwork palettes in authored SVG illustrations and animated scenes (for example, character skin/clothing, flowers, props, game icon artwork and story-scene lighting). These are illustration colors, not interface palette tokens. Do not flatten or recolor them when switching the site's master color.
+- Preserve semantic status colors where their meaning depends on the status (for example warning, caution, error, success and syntax-highlighting palettes), unless the user explicitly asks to redesign those semantics.
+- If an illustration contains a separate UI surface (such as a tooltip or speech bubble), theme that surface only when it is part of the site's interface; do not recolor the illustrated subject itself.
 
 ## 4. Typography
 
