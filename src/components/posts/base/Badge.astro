@@ -31,39 +31,39 @@ const finalVariant = variant === 'default' ? defaultVariant : variant
 
 // 图标配置
 const iconConfig = {
-  tag: 'icon-[ph--book]',
-  recommend: 'icon-[garden--sparkle-fill-16] ',
+  tag: 'icon-[lucide--book-open]',
+  recommend: 'icon-[lucide--sparkles]',
 }
 
 // 每个标签自己的图标；没写在这里的新标签用书本图标
 const tagIcons: Record<string, string> = {
-  'AI': 'icon-[ph--brain]',
-  'AI Tech': 'icon-[ph--robot]',
-  'Digital': 'icon-[ph--device-mobile]',
-  'Sports': 'icon-[ph--basketball]',
-  'Writing': 'icon-[ph--pencil-line]',
-  '互联网': 'icon-[ph--globe]',
-  '健康': 'icon-[ph--heartbeat]',
-  '博客': 'icon-[ph--notebook]',
-  '厨艺': 'icon-[ph--cooking-pot]',
-  '地铁': 'icon-[ph--subway]',
-  '宠物': 'icon-[ph--paw-print]',
-  '家居': 'icon-[ph--house-line]',
-  '徒步': 'icon-[ph--mountains]',
-  '思考': 'icon-[ph--lightbulb]',
-  '摄影': 'icon-[ph--camera]',
-  '数字生活': 'icon-[ph--cpu]',
-  '旅游': 'icon-[ph--airplane-tilt]',
-  '独立博客': 'icon-[ph--rss]',
-  '生活': 'icon-[ph--coffee]',
-  '生活方式': 'icon-[ph--leaf]',
-  '花草': 'icon-[ph--flower-tulip]',
-  '记录': 'icon-[ph--note-pencil]',
-  '访寺': 'icon-[ph--flower-lotus]',
-  '读书': 'icon-[ph--book-open]',
-  '通信': 'icon-[ph--broadcast]',
-  '闲逛': 'icon-[ph--sneaker-move]',
-  '阅读': 'icon-[ph--books]',
+  'AI': 'icon-[lucide--brain]',
+  'AI Tech': 'icon-[lucide--bot]',
+  'Digital': 'icon-[lucide--smartphone]',
+  'Sports': 'icon-[lucide--basketball]',
+  'Writing': 'icon-[lucide--pen-line]',
+  '互联网': 'icon-[lucide--globe]',
+  '健康': 'icon-[lucide--heart-pulse]',
+  '博客': 'icon-[lucide--notebook-pen]',
+  '厨艺': 'icon-[lucide--cooking-pot]',
+  '地铁': 'icon-[lucide--train-front]',
+  '宠物': 'icon-[lucide--paw-print]',
+  '家居': 'icon-[lucide--house]',
+  '徒步': 'icon-[lucide--mountain]',
+  '思考': 'icon-[lucide--lightbulb]',
+  '摄影': 'icon-[lucide--camera]',
+  '数字生活': 'icon-[lucide--cpu]',
+  '旅游': 'icon-[lucide--plane]',
+  '独立博客': 'icon-[lucide--rss]',
+  '生活': 'icon-[lucide--coffee]',
+  '生活方式': 'icon-[lucide--leaf]',
+  '花草': 'icon-[lucide--flower-2]',
+  '记录': 'icon-[lucide--notebook-pen]',
+  '访寺': 'icon-[lucide--flower-2]',
+  '读书': 'icon-[lucide--book-open]',
+  '通信': 'icon-[lucide--radio-tower]',
+  '闲逛': 'icon-[lucide--footprints]',
+  '阅读': 'icon-[lucide--library]',
 }
 
 const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
@@ -101,5 +101,5 @@ const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
 
 <style>
   /* 标签图标：金色图标 + 一层半透明金色圆角底 */
-  .tag-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; border-radius: 0.4rem; background: hsl(var(--primary) / 0.12); color: hsl(var(--primary) / 0.85); font-size: 1rem; }
+  .tag-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border-radius: 0.4rem; background: hsl(var(--primary) / 0.12); color: hsl(var(--primary) / 0.85); font-size: 0.9rem; }
 </style>
