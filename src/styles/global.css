@@ -462,6 +462,8 @@ span[class*="icon-[lucide--"] {
   --border: calc(var(--ina-brand-h) - 7) 22% 82%;
   --line: calc(var(--ina-brand-h) - 9) 22% 76%;
   --ring: var(--ina-brand-h) var(--ina-brand-s) var(--ina-brand-l);
+  --shadow-color: calc(var(--ina-brand-h) - 20) 24% 4%;
+  --shadow-color: calc(var(--ina-brand-h) - 18) 24% 15%;
   --tag-bg: calc(var(--ina-brand-h) - 2) 38% 89%;
   --tag-bg-hover: calc(var(--ina-brand-h) - 3) 35% 83%;
   --tag-border: calc(var(--ina-brand-h) - 7) 25% 79%;
