@@ -1150,3 +1150,38 @@ span[class*="icon-[lucide--"] {
     padding-left: 0.65rem;
   }
 }
+
+
+/* 访客留言设备标识：只保留操作系统图标，并紧跟留言正文；适用于留言板与文章评论区 */
+.twikoo .tk-main {
+  display: flex;
+  flex-direction: column;
+}
+.twikoo .tk-row { flex: 0 0 auto; order: 0; }
+.twikoo .tk-content { order: 1; }
+.twikoo .tk-extras {
+  order: 2;
+  display: flex;
+  align-items: center;
+  margin-top: 0.45rem;
+  min-height: 1rem;
+}
+.twikoo .tk-extra {
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.twikoo .tk-extra-text { display: none !important; }
+.twikoo .tk-expand-wrap,
+.twikoo .tk-collapse-wrap { order: 3; }
+.twikoo .tk-extras .tk-icon.__comment {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--color-primary, #c69b52);
+  opacity: 0.9;
+}
+.twikoo .tk-extras .tk-icon.__comment svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
