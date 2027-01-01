@@ -112,7 +112,7 @@ The palette exposes three HSL master channels in each theme:
 
 Semantic tokens are derived from those channels for page/background, foreground, primary, accent, muted, border/line, focus ring, shadow tint, tags, skill surfaces and scrollbar. Typography and layout variables are separate from color tokens and must not be removed during palette cleanup.
 
-When editing theme variables, inspect the complete cascade in `src/styles/global.css`. This file has historical and later override blocks; do not assume the first declaration is effective. Avoid adding another duplicate token block. Consolidate only when explicitly requested and after verifying every dependent component.
+`src/styles/global.css` keeps one `@theme` font definition and one INA master HSL palette. Component rules must consume semantic tokens rather than define parallel palettes. Before any further edit, inspect the target selector and its theme-specific rules, preserve intentional light/dark differences, and correct the canonical declaration rather than appending a duplicate override.
 
 ### Master-color switching contract
 
