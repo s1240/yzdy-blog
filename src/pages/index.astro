@@ -26,12 +26,9 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
 
 <Layout title="xyz" description={SITE.description}>
   <div class="relative z-[1]">
-    <!-- 上下布局：横幅在上，小剧场在下，地面就是下面的栏目横线 -->
-    <div class="relative pt-9 flex flex-col gap-4">
-      <div class="px-6 sm:px-8">
-        <Banner />
-        <h1 class="sr-only">INA.隐雅博客</h1>
-      </div>
+    <!-- 小剧场在最上面，地面就是下面的栏目横线；横幅放在页面底部 -->
+    <div class="relative pt-9">
+      <h1 class="sr-only">INA.隐雅博客</h1>
       <StoryStage countdown />
     </div>
     {
@@ -79,6 +76,10 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
       </p>
       {/* 标题/日期悬停变金逻辑在 TimeLine 卡片内统一处理 */}
       <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
+    </div>
+    <SectionDivider />
+    <div class="py-8 px-6 sm:px-8">
+      <Banner />
     </div>
   </div>
 </Layout>
