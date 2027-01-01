@@ -62,11 +62,16 @@ const { path } = Astro.props
     // 先问头像服务有没有本人头像：有就显示本人的，返回 404 就用卡通头像
     const real = src.replace(/d=initials.*$/, 'd=404')
     const probe = new Image()
-    const apply = (url: string) => {
-      if (img.getAttribute('src') === src) img.src = url
+    const apply = (url: string, isDefault = false) => {
+      if (img.getAttribute('src') !== src) return
+      img.src = url
+      if (isDefault) {
+        img.classList.add('ina-default-avatar')
+        img.closest('.tk-avatar')?.classList.add('ina-default-avatar')
+      }
     }
     probe.onload = () => apply(real)
-    probe.onerror = () => apply(cartoonFor(src))
+    probe.onerror = () => apply(cartoonFor(src), true)
     probe.src = real
   }
 
