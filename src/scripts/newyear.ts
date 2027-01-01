@@ -1,7 +1,6 @@
-// 2027 跨年：按北京时间倒计时，元旦三天过后自动结束。
+// 2027 跨年：按北京时间倒计时。
 // 预览用：网址后加 ?ny=10，表示“10 秒后跨年”；?ny=off 取消预览。
 const NEW_YEAR = Date.parse('2027-01-01T00:00:00+08:00')
-const DAYS_3 = 3 * 86400000
 
 function target() {
   try {
@@ -19,6 +18,5 @@ function target() {
 
 export function newYear() {
   const left = target() - Date.now()
-  const phase: 'before' | 'after' | 'off' = left > 0 ? 'before' : left > -DAYS_3 ? 'after' : 'off'
-  return { left, phase }
+  return { left }
 }
