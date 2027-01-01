@@ -179,7 +179,7 @@ Responsive behavior is a site-wide design requirement, not an optional mobile po
 
 - Support phones, tablets and desktop computers. Do not treat a single phone width and a single desktop width as sufficient coverage.
 - Support both portrait and landscape orientations wherever the device/browser can use them. A layout that works only in portrait is incomplete; landscape must not produce clipped content, unusable controls or broken composition.
-- Apply this requirement across the complete site, including (but not limited to) the homepage interface, navigation, Story, Photos, article lists, article details, Guestbook, article comment areas, embedded widgets, dialogs, menus, forms, galleries and all future sections. The homepage scene animation is explicitly governed by the fixed full-screen scene rules below, not by responsive scene adaptation.
+- Apply this requirement across the complete site, including (but not limited to) the homepage, homepage story animation, navigation, Story, Photos, article lists, article details, Guestbook, article comment areas, embedded widgets, dialogs, menus, forms, galleries and all future sections.
 - Responsive behavior must preserve the intended content, hierarchy, visual identity and functionality. Do not hide meaningful content or controls merely to avoid solving a layout problem.
 
 ### Layout and content adaptation
@@ -191,17 +191,18 @@ Responsive behavior is a site-wide design requirement, not an optional mobile po
 - Keep touch targets usable on touch devices and pointer/keyboard interaction usable on computers. Menus, controls, forms, galleries and interactive content must remain operable in both orientations.
 - Respect safe areas and viewport changes on mobile devices. Avoid layouts that depend on a fixed viewport height when browser chrome or device rotation can change the available space.
 
-### Homepage animation: fixed characters and full-screen scene
+### Homepage animation and scene adaptation
 
-The homepage scene animation follows two owner-defined rules that take precedence over general responsive-design guidance:
+The homepage story-stage animation is a first-class responsive experience and must be designed and verified for phone, tablet and desktop viewports in both portrait and landscape orientations.
 
-1. **Lock the two lead-character silhouettes.** The existing male and female lead silhouettes are fixed character assets. Do not replace, redesign, redraw, reinterpret or casually modify either silhouette. The owner may create more realistic character representations in the future; until the owner supplies and explicitly approves those new assets, the current silhouettes remain locked. Only the owner may authorize replacing them.
-2. **Fill the screen without responsive scene adaptation.** The animated scene must fill the available screen. Keep the scene composition and staging fixed; do not create portrait/landscape variants, recompose the scene, or reposition scene elements in response to viewport dimensions or orientation. Scale the scene uniformly as needed to fill the screen while preserving the artwork's proportions. Do not distort the characters or scene to force a fit.
+- Adapt scene composition to the available aspect ratio. Do not merely scale down a wide scene or crop its sides/top/bottom to force it into a portrait viewport.
+- Preserve the narrative focal point and the spatial relationships among the lead characters, other characters, scenery and moving objects. Recompose positions, spacing, camera framing and motion paths when the aspect ratio changes.
+- Keep the male and female lead silhouettes visually unchanged and recognizable in every viewport and orientation. Responsive adaptation may change their placement, scale as required for legibility, staging and camera framing, but must not redesign their established shapes, proportions, clothing silhouettes or signature features.
+- Keep all meaningful animation elements inside the visible scene bounds. Motion paths, entrances/exits, vehicles, birds, sun, decorations, captions and other moving elements must not disappear off-screen or collide unintentionally after rotation or resizing.
+- Ensure animation timing, movement distances and visual hierarchy remain coherent at different viewport sizes. Do not let text overlap characters or important scene elements.
+- If portrait and landscape require different staging, create intentional responsive compositions that tell the same story and preserve the scene's defining visual idea. Do not invent unrelated content simply to fill a different aspect ratio.
+- Account for reduced-motion preferences where the implementation supports them; preserve the scene's meaning when motion is reduced.
 
-- Animate the existing lead-character assets through scene actions only when needed; movement must not alter their underlying silhouette design.
-- Do not treat viewport changes or device rotation as permission to redesign or adapt the scene composition.
-- The full-screen scene rule applies specifically to the animated scene; the surrounding homepage interface remains subject to the site's normal responsive-layout requirements.
-- Verify that the animation fills the screen and that both locked silhouettes remain unchanged. Report any viewport or device behavior that could not be verified.
 ### Verification and acceptance
 
 A responsive task is not complete because CSS media queries exist or because one screenshot looks correct. Verify the actual rendered experience at representative phone, tablet and desktop sizes, in both portrait and landscape orientations. At minimum:
