@@ -476,8 +476,7 @@ span[class*="icon-[lucide--"] {
 }
 
 .dark {
-  /* Dark brand is contrast-tuned independently; keep its hue aligned to the light brand. */
-  --ina-brand-h: 39;
+  /* Share the single master hue; tune only saturation and lightness for dark-mode contrast. */
   --ina-brand-s: 54%;
   --ina-brand-l: 61%;
 
