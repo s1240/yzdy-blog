@@ -10,9 +10,9 @@
 
 /* ===== 主题变量 ===== */
 @theme {
-  --font-serif: var(--font-sans);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-sans);
+  --font-serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "GeistMono", "SFMono-Regular", Consolas, monospace;
   --color-border: hsl(var(--border));
   --color-line: hsl(var(--line));
   --color-ring: hsl(var(--ring));
@@ -49,8 +49,7 @@
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, 'CJKEmDash', 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif;
-    --font-geist-mono: 'GeistMono', 'PingFang SC', 'Noto Sans SC', monospace;
+    --font-geist-mono: var(--font-mono);
 
 --layout-width: 48rem;
     --layout-half-width: calc(var(--layout-width) / 2);
@@ -66,21 +65,15 @@
   * { @apply border-border; }
   html {
     color-scheme: light;
-    background-color: var(--color-background);
-    font-family: var(--font-sans);
     scroll-behavior: smooth;
     @variant dark { color-scheme: dark; }
   }
   body {
-    @apply min-h-screen bg-background text-foreground;
+    @apply min-h-screen;
     -webkit-text-size-adjust: 100% !important;
     text-size-adjust: 100% !important;
   }
-  h1, h2, h3, h4, h5, h6 { @apply font-serif font-medium; }
   a { @apply underline-offset-4; }
-  ::selection { background-color: hsl(var(--gold) / 0.28); }
-  input, textarea { caret-color: hsl(var(--gold)); }
-  :focus-visible { outline-color: hsl(var(--gold)); }
   .pro { @apply prose prose-zinc dark:prose-invert; }
 }
 
@@ -221,51 +214,6 @@ input[type='search']::-moz-search-cancel-button { display: none; }
 }
 .animate-slide-down { animation: slide-down 0.3s ease-out forwards; }
 
-/* Theme colors are defined once in the canonical INA master-palette block below. */
-
-html, body { background-color: hsl(var(--page)); }
-header .header-row {
-  background: hsl(var(--background));
-  border-radius: 0 0 1rem 1rem;
-  margin-bottom: 0.6rem;
-}
-header .header-row ~ div { display: none; }
-main.global-layout-width {
-  background: hsl(var(--background));
-  border: 0;
-  border-radius: 1rem 1rem 0 0;
-}
-main section.border-line {
-  margin-inline: 1.5rem;
-  border: 0;
-  border-top: 2px dashed hsl(var(--border));
-}
-main section.border-line > div:only-child:empty { display: none; }
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: hsl(var(--gold));
-}
-.title-arrow {
-  margin-left: 0.4rem;
-  color: hsl(var(--primary));
-  font-weight: 700;
-}
-header ~ section.border-line { display: none; }
-/* 标题颜色跟随链接（前景色 / 悬停金），与日期同亮 */
-.post-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: inherit;
-}
-.home-photos .polaroid {
-  background: hsl(var(--background));
-  border-color: hsl(var(--gold) / 0.55);
-}
-
-
-
 /* =========================================================
    INA 隐雅 · 东方鎏金视觉系统（全站正式样式）
    Palette: Espresso / Walnut / Champagne / Porcelain
@@ -275,18 +223,7 @@ header ~ section.border-line { display: none; }
 /* The canonical light/dark palette is defined once in the master-color block below. */
 
 /* Typography system: refined Latin, readable Simplified Chinese, tabular figures */
-@theme {
-  --font-serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-  --font-mono: "GeistMono", "SFMono-Regular", Consolas, monospace;
-}
-
 @layer base {
-  :root {
-    --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-    --font-numeric: "GeistMono", "SFMono-Regular", Consolas, monospace;
-  }
-
   html, body {
     background-color: hsl(var(--page));
     font-family: var(--font-sans);
@@ -307,7 +244,7 @@ header ~ section.border-line { display: none; }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.018em;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
@@ -470,9 +407,8 @@ span[class*="icon-[lucide--"] {
   --skill-bg: calc(var(--ina-brand-h) - 4) 24% 91%;
   --scrollbar: calc(var(--ina-brand-h) - 1) 38% 48%;
   --scrollbar-bg: var(--page);
-  --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", serif;
-  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-numeric: "GeistMono", "SFMono-Regular", Consolas, monospace;
+  --font-display: var(--font-serif);
+  --font-numeric: var(--font-mono);
 }
 
 .dark {
@@ -502,32 +438,6 @@ span[class*="icon-[lucide--"] {
   --scrollbar: calc(var(--ina-brand-h) - 1) 35% 46%;
   --scrollbar-bg: var(--page);
 }
-@theme {
-  --font-serif: var(--font-display);
-  --font-mono: var(--font-numeric);
-}
-html, body {
-  font-family: var(--font-sans);
-  font-kerning: normal;
-  font-feature-settings: "kern" 1;
-}
-body { font-variant-numeric: tabular-nums lining-nums; }
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-.site-nav, .menu-panel, button, input, textarea, select { font-family: var(--font-sans); }
-time, .post-day, .post-month, .reading-time, .word-count, [data-numeric="true"] {
-  font-family: var(--font-numeric);
-  font-variant-numeric: tabular-nums lining-nums;
-}
-span[class*="icon-[lucide--"] {
-  display: inline-block;
-  flex: none;
-  vertical-align: middle;
-}
 :where(button, a, input, textarea, select):focus-visible {
   outline: 2px solid hsl(var(--gold) / 0.75);
   outline-offset: 3px;
@@ -546,7 +456,7 @@ span[class*="icon-[lucide--"] {
    仅调整颜色；Guestbook 默认回退头像按明确设计要求使用方形。
    ========================================================= */
 .ina-twikoo {
-  color: #332719;
+  color: hsl(var(--foreground));
   background-color: transparent;
 }
 
@@ -563,7 +473,7 @@ span[class*="icon-[lucide--"] {
 .ina-twikoo .tk-preview-container,
 .ina-twikoo .tk-nick,
 .ina-twikoo .tk-commentator {
-  color: #332719 !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .ina-twikoo .tk-time,
@@ -572,17 +482,17 @@ span[class*="icon-[lucide--"] {
 .ina-twikoo .tk-comments-count,
 .ina-twikoo .tk-action-count,
 .ina-twikoo .tk-extra-text {
-  color: #8B765B !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 
 .ina-twikoo .tk-submit,
 .ina-twikoo .tk-comment {
-  background-color: #FFFCF6 !important;
-  border-color: #E5D5B8 !important;
+  background-color: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .ina-twikoo .tk-replies .tk-comment {
-  background-color: #F5EDE0 !important;
+  background-color: hsl(var(--muted)) !important;
 }
 
 .ina-twikoo .tk-input input,
@@ -590,9 +500,9 @@ span[class*="icon-[lucide--"] {
 .ina-twikoo .tk-meta-input input,
 .ina-twikoo .el-input__inner,
 .ina-twikoo .el-textarea__inner {
-  color: #332719 !important;
-  background-color: #FFFCF6 !important;
-  border-color: #D8C29D !important;
+  color: hsl(var(--foreground)) !important;
+  background-color: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .ina-twikoo .tk-input input::placeholder,
@@ -600,159 +510,62 @@ span[class*="icon-[lucide--"] {
 .ina-twikoo .tk-meta-input input::placeholder,
 .ina-twikoo .el-input__inner::placeholder,
 .ina-twikoo .el-textarea__inner::placeholder {
-  color: #A18B6D !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 
 .ina-twikoo .tk-row.actions button.el-button.tk-send,
 .ina-twikoo .tk-row.actions button.el-button.tk-cancel,
 .ina-twikoo .tk-row.actions .el-button--primary {
-  color: #FFF9EF !important;
-  background-color: #8B642F !important;
-  border-color: #C6A46A !important;
+  color: hsl(var(--primary-foreground)) !important;
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--gold)) !important;
 }
 
 .ina-twikoo .tk-row.actions button.el-button.tk-send:hover,
 .ina-twikoo .tk-row.actions button.el-button.tk-cancel:hover,
 .ina-twikoo .tk-row.actions .el-button--primary:hover {
-  color: #FFFFFF !important;
-  background-color: #A77D43 !important;
-  border-color: #D7B77D !important;
+  color: hsl(var(--primary-foreground)) !important;
+  background-color: hsl(var(--gold)) !important;
+  border-color: hsl(var(--gold)) !important;
 }
 
 /* Preview is secondary to Send: a lighter warm-gold surface. */
 .ina-twikoo .tk-row.actions button.el-button.tk-preview {
-  color: #76552C !important;
-  background-color: #F3E7D1 !important;
-  border-color: #DEC79F !important;
+  color: hsl(var(--accent-foreground)) !important;
+  background-color: hsl(var(--accent)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .ina-twikoo .tk-row.actions button.el-button.tk-preview:hover {
-  color: #5F421F !important;
-  background-color: #EAD8B7 !important;
-  border-color: #C6A46A !important;
+  color: hsl(var(--foreground)) !important;
+  background-color: hsl(var(--accent)) !important;
+  border-color: hsl(var(--gold)) !important;
 }
 
 .ina-twikoo .tk-row.actions button.el-button.is-disabled,
 .ina-twikoo .tk-row.actions button.el-button:disabled {
-  color: #F4E9D6 !important;
-  background-color: #B9A17D !important;
-  border-color: #D8C8AD !important;
+  color: hsl(var(--muted)) !important;
+  background-color: hsl(var(--muted-foreground)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .ina-twikoo .tk-tag,
 .ina-twikoo .tk-tag-green,
 .ina-twikoo .tk-tag-blue {
-  color: #76552C !important;
-  background-color: #F3E7D1 !important;
-  border-color: #DEC79F !important;
+  color: hsl(var(--accent-foreground)) !important;
+  background-color: hsl(var(--accent)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 .ina-twikoo a,
 .ina-twikoo .tk-action-icon,
 .ina-twikoo .tk-action-icon svg,
 .ina-twikoo .tk-comments-title svg {
-  color: #956D35 !important;
+  color: hsl(var(--primary)) !important;
   fill: currentColor !important;
 }
 
 .ina-twikoo a:hover,
 .ina-twikoo .tk-action-icon:hover {
-  color: #B18A4A !important;
-}
-
-.dark .ina-twikoo,
-.dark .ina-twikoo .tk-comments,
-.dark .ina-twikoo .tk-comment,
-.dark .ina-twikoo .tk-content,
-.dark .ina-twikoo .tk-preview-container,
-.dark .ina-twikoo .tk-nick,
-.dark .ina-twikoo .tk-commentator {
-  color: #E9DDC8 !important;
-}
-
-.dark .ina-twikoo .tk-time,
-.dark .ina-twikoo .tk-meta,
-.dark .ina-twikoo .tk-footer,
-.dark .ina-twikoo .tk-comments-count,
-.dark .ina-twikoo .tk-action-count,
-.dark .ina-twikoo .tk-extra-text {
-  color: #BBA98C !important;
-}
-
-.dark .ina-twikoo .tk-submit,
-.dark .ina-twikoo .tk-comment {
-  background-color: #28221A !important;
-  border-color: #655237 !important;
-}
-
-.dark .ina-twikoo .tk-replies .tk-comment {
-  background-color: #332A1F !important;
-}
-
-.dark .ina-twikoo .tk-input input,
-.dark .ina-twikoo .tk-input textarea,
-.dark .ina-twikoo .tk-meta-input input,
-.dark .ina-twikoo .el-input__inner,
-.dark .ina-twikoo .el-textarea__inner {
-  color: #E9DDC8 !important;
-  background-color: #211C16 !important;
-  border-color: #796342 !important;
-}
-
-.dark .ina-twikoo .tk-input input::placeholder,
-.dark .ina-twikoo .tk-input textarea::placeholder,
-.dark .ina-twikoo .tk-meta-input input::placeholder,
-.dark .ina-twikoo .el-input__inner::placeholder,
-.dark .ina-twikoo .el-textarea__inner::placeholder {
-  color: #A99779 !important;
-}
-
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-send,
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-cancel,
-.dark .ina-twikoo .tk-row.actions .el-button--primary {
-  color: #21190F !important;
-  background-color: #D0AE70 !important;
-  border-color: #E3C78F !important;
-}
-
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-send:hover,
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-cancel:hover,
-.dark .ina-twikoo .tk-row.actions .el-button--primary:hover {
-  color: #21190F !important;
-  background-color: #E1C18A !important;
-  border-color: #F0D9AC !important;
-}
-
-/* Keep Preview visibly secondary in dark mode as well. */
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview {
-  color: #E9D5AE !important;
-  background-color: #493A25 !important;
-  border-color: #80643B !important;
-}
-
-.dark .ina-twikoo .tk-row.actions button.el-button.tk-preview:hover {
-  color: #F5E5C5 !important;
-  background-color: #5A472D !important;
-  border-color: #A98750 !important;
-}
-
-.dark .ina-twikoo .tk-tag,
-.dark .ina-twikoo .tk-tag-green,
-.dark .ina-twikoo .tk-tag-blue {
-  color: #E9D5AE !important;
-  background-color: #493A25 !important;
-  border-color: #80643B !important;
-}
-
-.dark .ina-twikoo a,
-.dark .ina-twikoo .tk-action-icon,
-.dark .ina-twikoo .tk-action-icon svg,
-.dark .ina-twikoo .tk-comments-title svg {
-  color: #D0AE70 !important;
-  fill: currentColor !important;
-}
-
-.dark .ina-twikoo a:hover,
-.dark .ina-twikoo .tk-action-icon:hover {
-  color: #F0D39B !important;
+  color: hsl(var(--gold)) !important;
 }
