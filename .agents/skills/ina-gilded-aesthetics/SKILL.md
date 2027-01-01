@@ -1,6 +1,6 @@
 ---
 name: ina-gilded-aesthetics
-description: Apply and maintain the INA 隐雅博客's 东方鎏金 visual design system across Astro pages and components. Use for visual audits, styling, color, typography, navigation, cards, article pages, Guestbook, Twikoo comments, responsive behavior, and light/dark theme consistency.
+description: Apply and maintain the INA 隐雅博客's 东方鎏金 visual design system across INA-owned Astro pages and components. Use for visual audits, styling, master-color palettes, typography, navigation, cards, article pages, the Guestbook outer page, responsive behavior, and light/dark theme consistency; exclude third-party component internals from first-phase palette changes.
 ---
 
 # INA · 东方鎏金美学 Skill
@@ -117,9 +117,9 @@ When the user names a new master color (for example, “全站主色改为翡翠
 
 This is a source-controlled palette workflow, not a browser-side arbitrary color picker. The user may name a color in natural language; Codex must resolve it to explicit HSL channel values, update the two master definitions and verify the derived palette.
 
-### Twikoo color reference
+### Twikoo legacy color reference (out of first-phase scope)
 
-The current color-only Twikoo styling in `src/styles/global.css` uses these established values:
+The following values document the existing Twikoo skin only. They are not part of the master-color token system and must remain untouched during first-phase palette changes. The current color-only Twikoo styling in `src/styles/global.css` uses these established values:
 
 - Light text: `#332719`; secondary text: `#8B765B`
 - Light comment surface: `#FFFCF6`; reply surface: `#F5EDE0`
@@ -130,7 +130,7 @@ The current color-only Twikoo styling in `src/styles/global.css` uses these esta
 - Dark comment surface: `#28221A`; reply surface: `#332A1F`
 - Dark button background: `#D0AE70`; hover: `#E1C18A`
 
-For a **color-only** comment request, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
+For a separately authorized **Twikoo color-only** request outside the first-phase palette scope, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
 
 
 ### First-phase scope boundary
