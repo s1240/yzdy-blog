@@ -165,6 +165,17 @@ The **Day** label and its live numeric count belong to the Photos subtitle's typ
 - Check legibility in light and dark themes and confirm that the inline group wraps naturally with the subtitle on mobile and desktop.
 - When changing this component, inspect the actual Photos page markup and effective styles first. Do not invent selectors or override unrelated PageTitle styling.
 
+### Inline metadata, counters and standalone labels
+
+Apply one coherent INA visual language to dates, counts, statistics, metadata, tags, badges and status labels throughout the site.
+
+- Numeric counters and ordinary metadata (for example Day counts, photo totals, dates, reading counts and social statistics) are typographic information, not decorative UI controls. Prefer inline text, the established numeric font and tabular numerals; use restrained champagne-gold emphasis where appropriate.
+- Do not wrap ordinary metadata or counts in independent pills, capsules, filled chips, mini-cards or colored icon tiles merely to make them stand out. Keep icons and values aligned naturally with surrounding text.
+- Semantic interactive tags may remain visually identifiable as links, and genuine status/recommendation badges may retain a compact treatment when it improves meaning. They must use the INA semantic tokens and a consistent type scale, border weight, spacing and hover language; never introduce a one-off palette or unrelated decorative treatment.
+- Progress indicators, timelines and data visualizations should use the existing INA tokens (`--gold`, `--primary`, `--muted`, `--border`) rather than unrelated hard-coded colors or gradients.
+- Preserve meaning, accessibility, interaction, responsive behavior and the information hierarchy. Unify the skin; do not flatten distinct functions into identical components.
+- During a site-wide audit, search shared components and page-specific markup for duplicated badge/chip/counter styles, inspect effective CSS and all theme overrides, then fix the shared source where possible.
+
 ## 6. Mandatory implementation workflow
 
 Before editing:
