@@ -574,6 +574,89 @@ span[class*="icon-[lucide--"] {
 .dark .ina-theme-toggle .ina-theme-icon-sun { display: inline-block; }
 
 
+/* =========================================================
+   INA · Oriental Gilt design tokens and global refinements
+   ========================================================= */
+:root {
+  --page: 34 31% 90%;
+  --background: 38 44% 96%;
+  --foreground: 20 24% 17%;
+  --gold: 38 48% 43%;
+  --primary: 36 45% 38%;
+  --primary-foreground: 38 55% 97%;
+  --accent: 34 35% 86%;
+  --accent-foreground: 23 32% 27%;
+  --muted: 34 24% 91%;
+  --muted-foreground: 25 13% 43%;
+  --border: 31 22% 82%;
+  --line: 29 22% 76%;
+  --ring: 38 48% 43%;
+  --tag-bg: 36 38% 89%;
+  --tag-bg-hover: 35 35% 83%;
+  --tag-border: 31 25% 79%;
+  --tag-text: 29 37% 31%;
+  --skill-bg: 34 24% 91%;
+  --scrollbar: 37 38% 48%;
+  --scrollbar-bg: 34 31% 90%;
+  --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", "STSong", serif;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-numeric: "GeistMono", "SFMono-Regular", Consolas, monospace;
+}
+.dark {
+  --page: 18 24% 9%;
+  --background: 19 25% 12%;
+  --foreground: 38 36% 91%;
+  --gold: 39 54% 61%;
+  --primary: 39 54% 61%;
+  --primary-foreground: 19 25% 12%;
+  --accent: 20 27% 22%;
+  --accent-foreground: 40 57% 76%;
+  --muted: 19 22% 17%;
+  --muted-foreground: 30 18% 65%;
+  --border: 23 21% 27%;
+  --line: 25 23% 32%;
+  --ring: 39 54% 61%;
+  --tag-bg: 20 24% 21%;
+  --tag-bg-hover: 21 25% 28%;
+  --tag-border: 23 22% 30%;
+  --tag-text: 40 57% 76%;
+  --skill-bg: 19 22% 17%;
+  --scrollbar: 38 35% 46%;
+  --scrollbar-bg: 18 24% 9%;
+}
+@theme {
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-numeric);
+}
+html, body {
+  font-family: var(--font-sans);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+}
+body { font-variant-numeric: tabular-nums lining-nums; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.site-nav, .menu-panel, button, input, textarea, select { font-family: var(--font-sans); }
+time, .post-day, .post-month, .reading-time, .word-count, [data-numeric="true"] {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+span[class*="icon-[lucide--"] {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid hsl(var(--gold) / 0.75);
+  outline-offset: 3px;
+}
+
+
+
 /* 访客留言设备标识：只保留操作系统图标，并紧跟留言正文；适用于留言板与文章评论区 */
 .twikoo .tk-main {
   display: flex;
