@@ -53,7 +53,7 @@ function Board() {
   const ref = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState(35)
   const [label, setLabel] = useState(BEFORE)
-  const [beat, setBeat] = useState(2)
+  const beat = 2 // 爱心固定为完整形态，不再跳动
 
   useEffect(() => {
     // 页面一直开着，到零点自动换字
@@ -66,12 +66,6 @@ function Board() {
     return () => window.clearInterval(timer)
   }, [])
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // 小 → 中 → 大，大的多停一下再从小开始
-    const timer = window.setTimeout(() => setBeat((b) => (b + 1) % 3), beat === 2 ? 650 : 280)
-    return () => window.clearTimeout(timer)
-  }, [beat])
 
   useEffect(() => {
     const fit = () => ref.current && setCols(ref.current.clientWidth >= 560 ? 49 : 35)
