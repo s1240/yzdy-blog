@@ -57,8 +57,10 @@ let n = 0
             ))}
           </div>
           <header class="mb-5 px-2 sm:px-0">
-            <p class="text-sm font-semibold text-primary">0{ci + 1}</p>
-            <h2 class="text-2xl tracking-tight">{c.title}</h2>
+            <h2 class="flex flex-wrap items-baseline gap-x-3 text-2xl tracking-tight">
+              <span class="text-lg font-semibold text-primary tabular-nums">0{ci + 1}</span>
+              <span>{c.title}</span>
+            </h2>
             <p class="text-muted-foreground mt-1 text-sm">{c.sub}</p>
           </header>
           {c.panels.map(([place, note, ...lines]) => {
