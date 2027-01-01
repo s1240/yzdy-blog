@@ -544,7 +544,7 @@ span[class*="icon-[lucide--"] {
 
 .ina-twikoo .tk-row.actions button.el-button.is-disabled,
 .ina-twikoo .tk-row.actions button.el-button:disabled {
-  color: hsl(var(--muted)) !important;
+  color: hsl(var(--primary-foreground)) !important;
   background-color: hsl(var(--muted-foreground)) !important;
   border-color: hsl(var(--border)) !important;
 }
