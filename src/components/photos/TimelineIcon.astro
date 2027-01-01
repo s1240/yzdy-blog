@@ -21,5 +21,5 @@ const { icon, index } = Astro.props
 
   {icon.type === 'number' && <span class="text-sm font-bold text-primary">{icon.value || index + 1}</span>}
 
-  {icon.type === 'image' && <img src={icon.value} class="w-6 h-6 rounded-full object-cover border border-gray-200" alt="" />}
+  {icon.type === 'image' && <img src={icon.value} class="w-6 h-6 rounded-full object-cover border border-border" alt="" />}
 </div>
