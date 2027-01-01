@@ -43,7 +43,7 @@ export const HEADER_LINKS: Link[] = [
     url: '/photos',
   },
   {
-    name: 'Guest',
+    name: 'Guestbook',
     url: '/guestbook',
   },
 ]
