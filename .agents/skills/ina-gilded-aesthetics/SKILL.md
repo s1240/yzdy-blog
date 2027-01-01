@@ -47,55 +47,15 @@ Use the existing CSS custom properties as the source of truth. Prefer semantic v
 
 ### Current canonical theme tokens
 
-The final INA token block in `src/styles/global.css` is the current implementation reference. Its light-theme HSL values are:
+The single canonical INA palette is the final master-color block in `src/styles/global.css`. Do not maintain separate legacy light/dark color palettes elsewhere in the stylesheet.
 
-| Token | HSL |
-|---|---|
-| `--page` | `34 31% 90%` |
-| `--background` | `38 44% 96%` |
-| `--foreground` | `20 24% 17%` |
-| `--gold` | `38 48% 43%` |
-| `--primary` | `36 45% 38%` |
-| `--primary-foreground` | `38 55% 97%` |
-| `--accent` | `34 35% 86%` |
-| `--accent-foreground` | `23 32% 27%` |
-| `--muted` | `34 24% 91%` |
-| `--muted-foreground` | `25 13% 43%` |
-| `--border` | `31 22% 82%` |
-| `--line` | `29 22% 76%` |
-| `--ring` | `38 48% 43%` |
-| `--tag-bg` | `36 38% 89%` |
-| `--tag-bg-hover` | `35 35% 83%` |
-| `--tag-border` | `31 25% 79%` |
-| `--tag-text` | `29 37% 31%` |
-| `--skill-bg` | `34 24% 91%` |
-| `--scrollbar` | `37 38% 48%` |
-| `--scrollbar-bg` | `34 31% 90%` |
+The palette exposes three HSL master channels in each theme:
 
-Dark-theme HSL values:
+- `--ina-brand-h`: brand hue.
+- `--ina-brand-s`: brand saturation.
+- `--ina-brand-l`: brand lightness.
 
-| Token | HSL |
-|---|---|
-| `--page` | `18 24% 9%` |
-| `--background` | `19 25% 12%` |
-| `--foreground` | `38 36% 91%` |
-| `--gold` | `39 54% 61%` |
-| `--primary` | `39 54% 61%` |
-| `--primary-foreground` | `19 25% 12%` |
-| `--accent` | `20 27% 22%` |
-| `--accent-foreground` | `40 57% 76%` |
-| `--muted` | `19 22% 17%` |
-| `--muted-foreground` | `30 18% 65%` |
-| `--border` | `23 21% 27%` |
-| `--line` | `25 23% 32%` |
-| `--ring` | `39 54% 61%` |
-| `--tag-bg` | `20 24% 21%` |
-| `--tag-bg-hover` | `21 25% 28%` |
-| `--tag-border` | `23 22% 30%` |
-| `--tag-text` | `40 57% 76%` |
-| `--skill-bg` | `19 22% 17%` |
-| `--scrollbar` | `38 35% 46%` |
-| `--scrollbar-bg` | `18 24% 9%` |
+Semantic tokens are derived from those channels for page/background, foreground, primary, accent, muted, border/line, focus ring, tags, skill surfaces and scrollbar. Typography and layout variables are separate from color tokens and must not be removed during palette cleanup.
 
 When editing theme variables, inspect the complete cascade in `src/styles/global.css`. This file has historical and later override blocks; do not assume the first declaration is effective. Avoid adding another duplicate token block. Consolidate only when explicitly requested and after verifying every dependent component.
 
