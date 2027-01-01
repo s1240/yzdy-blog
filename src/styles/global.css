@@ -657,3 +657,8 @@ span[class*="icon-[lucide--"] {
 
 
 
+
+/* Article detail titles should use normal left-to-right wrapping, not balanced line breaks. */
+.post-detail-title {
+  text-wrap: wrap;
+}
