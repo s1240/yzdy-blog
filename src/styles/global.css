@@ -645,3 +645,10 @@ span[class*="icon-[lucide--"] {
 .markdown img:not(.noDarken) {
   border-radius: 0.5rem;
 }
+
+
+/* Theme toggle visibility: isolate from the global Lucide display rule above. */
+.ina-theme-toggle .ina-theme-icon-moon { display: inline-block; }
+.ina-theme-toggle .ina-theme-icon-sun { display: none; }
+.dark .ina-theme-toggle .ina-theme-icon-moon { display: none; }
+.dark .ina-theme-toggle .ina-theme-icon-sun { display: inline-block; }
