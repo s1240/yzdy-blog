@@ -159,7 +159,7 @@ Component guidance:
 The **Day** label and its live numeric count mark an emotionally significant shared date. Treat this as a small **gilded date plaque**, not a generic pill badge or dashboard chip.
 
 - Use a compact, softly squared plaque with a fine champagne-gold outline, a barely tinted warm-gold surface and a restrained inset hairline. Avoid fully rounded capsule geometry.
-- Build a deliberate three-part hierarchy: a tiny rotated diamond ornament, a small uppercase “DAY” label with generous tracking, then a fine vertical gold divider and a larger, confident serif numeral. The number is the focal point; the ornament is only a quiet accent.
+- Begin with a refined commemorative icon: a delicate heart outline paired with a tiny star accent, rendered as a restrained gold line icon. Follow it with a small uppercase “DAY” label and a larger, confident serif numeral. Keep “DAY” and the number close together with a compact natural gap; do not insert a vertical divider or other separator. The number is the focal point; the icon is only a quiet accent.
 - Keep the plaque inline before the Photos subtitle and optically aligned with its baseline. Maintain compact dimensions so it reads as a refined date insignia rather than a button or card.
 - Use existing INA semantic gold tokens with controlled transparency. No unrelated colors, heavy gradients, metallic gloss, glow or oversized padding.
 - Preserve the existing start date, Beijing-date calculation and counting meaning. Keep `data-days-since` on the wrapper and update only the dedicated `[data-days-value]` element; never replace the wrapper's `textContent`, because that would destroy its internal ornament and typography.
