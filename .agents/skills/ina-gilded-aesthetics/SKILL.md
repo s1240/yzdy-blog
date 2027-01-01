@@ -160,7 +160,7 @@ Component guidance:
 ### Story chapter headings
 
 - In the Story page, each chapter index (for example, “01”) must sit inline immediately before its chapter title (for example, “初秋相遇”); never render the index as a separate line above the title.
-- Give the chapter index a clearly readable, deliberately sized type scale (at least a medium emphasis, not tiny metadata text) while keeping it visually subordinate to the chapter title. Align both on a shared baseline and preserve natural wrapping on narrow screens.
+- Set the chapter index to exactly the same font size as its chapter title. It may use a different weight or the primary brand color for distinction, but must not be smaller or larger. Align both on a shared baseline and preserve natural wrapping on narrow screens.
 - Keep the chapter title as the primary typographic focus. Do not change chapter content, sequence, spacing or animation when fixing this label treatment.
 
 ### Photos subtitle Day counter
