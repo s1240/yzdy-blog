@@ -74,12 +74,6 @@ const { path } = Astro.props
     const scan = () => {
       root.querySelectorAll<HTMLImageElement>('img.tk-avatar-img, .tk-avatar img').forEach(useCartoonAvatar)
 
-      // 保留原有的操作系统图标筛选；不隐藏系统名称文字。
-      root.querySelectorAll<HTMLElement>('.tk-extras > .tk-extra').forEach((extra) => {
-        const label = extra.querySelector('.tk-extra-text')?.textContent?.trim() || ''
-        const isOperatingSystem = /^(Windows|Windows NT|macOS|Mac OS|iOS|Android|HarmonyOS|Ubuntu|Linux)/i.test(label)
-        extra.style.display = isOperatingSystem ? 'inline-flex' : 'none'
-      })
     }
     avatarObserver?.disconnect()
     avatarObserver = new MutationObserver(scan)
