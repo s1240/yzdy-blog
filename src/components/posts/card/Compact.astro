@@ -12,7 +12,7 @@ const { post, class: className, style }: Props = Astro.props
   <article class="relative z-1 flex flex-col gap-2 transform transition-transform duration-300 group-hover:translate-x-4">
     <div class="flex sm:items-center gap-2 sm:gap-3 text-sm text-muted-foreground">
       <span class="inline-flex items-center gap-1.5">
-        <span class="meta-chip"><span class="icon-[ph--calendar-blank] size-4"></span></span>
+        <span class="meta-chip"><span class="icon-[lucide--calendar-days] size-4"></span></span>
         <time datetime={post.data.pubDate.toISOString()} class="text-xs sm:text-sm">
           {formatDate(post.data.pubDate)}
         </time>
@@ -20,7 +20,7 @@ const { post, class: className, style }: Props = Astro.props
       {
         post.data.updatedDate && (
           <span class="inline-flex items-center gap-1.5">
-            <span class="meta-chip"><span class="icon-[ph--clock-clockwise] size-4" /></span>
+            <span class="meta-chip"><span class="icon-[lucide--clock-3] size-4" /></span>
             <time datetime={post.data.updatedDate.toISOString()} class="text-xs sm:text-sm">
               {formatDate(post.data.updatedDate)}
             </time>
