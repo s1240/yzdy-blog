@@ -3,8 +3,8 @@ title: 在信息流之外，保留一个自己的网络角落
 description: 独立博客的意义，不只是发布文章，更是拥有自己的地址、内容和表达节奏。
 pubDate: 2026-12-31T09:20
 tags:
-  - 独立博客
-  - 互联网
+  - 博客
+  - 网络
 cover: ../../../assets/uploads/923c5fc38997bdd0c13e9307.jpeg
 pinned: false
 recommend: false
