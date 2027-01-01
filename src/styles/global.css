@@ -657,14 +657,3 @@ span[class*="icon-[lucide--"] {
 
 
 
-/* 访客留言设备图标：保留操作系统图标尺寸，不改变 Twikoo 原生评论顺序与文字 */
-.twikoo .tk-extras .tk-icon.__comment {
-  width: 1.05rem;
-  height: 1.05rem;
-  color: var(--color-primary, #c69b52);
-  opacity: 0.9;
-}
-.twikoo .tk-extras .tk-icon.__comment svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}

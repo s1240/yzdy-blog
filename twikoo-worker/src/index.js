@@ -622,16 +622,6 @@ async function commentGet (event) {
         }
       }
     }
-    // 访客端只展示操作系统图标：不返回系统名称、浏览器及 IP 地区文字/图标。
-    // 原始 UA 与地区仍保留在数据库中，不影响后续管理和数据记录。
-    for (const comment of parsedComments) {
-      comment.browser = ''
-      comment.ipRegion = ''
-      for (const reply of comment.replies || []) {
-        reply.browser = ''
-        reply.ipRegion = ''
-      }
-    }
     res.data = parsedComments
     res.more = more
     res.count = count
