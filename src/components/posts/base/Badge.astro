@@ -29,44 +29,8 @@ const variantClasses = {
 const defaultVariant = type === 'recommend' ? 'gradient' : 'default'
 const finalVariant = variant === 'default' ? defaultVariant : variant
 
-// 图标配置
-const iconConfig = {
-  tag: 'icon-[lucide--book-open]',
-  recommend: 'icon-[lucide--sparkles]',
-}
-
-// 每个标签自己的图标；没写在这里的新标签用书本图标
-const tagIcons: Record<string, string> = {
-  'AI': 'icon-[lucide--brain]',
-  'AI Tech': 'icon-[lucide--bot]',
-  'Digital': 'icon-[lucide--smartphone]',
-  'Sports': 'icon-[lucide--basketball]',
-  'Writing': 'icon-[lucide--pen-line]',
-  '互联网': 'icon-[lucide--globe]',
-  '健康': 'icon-[lucide--heart-pulse]',
-  '博客': 'icon-[lucide--notebook-pen]',
-  '厨艺': 'icon-[lucide--cooking-pot]',
-  '地铁': 'icon-[lucide--train-front]',
-  '宠物': 'icon-[lucide--paw-print]',
-  '家居': 'icon-[lucide--house]',
-  '徒步': 'icon-[lucide--mountain]',
-  '思考': 'icon-[lucide--lightbulb]',
-  '摄影': 'icon-[lucide--camera]',
-  '数字生活': 'icon-[lucide--cpu]',
-  '旅游': 'icon-[lucide--plane]',
-  '独立博客': 'icon-[lucide--rss]',
-  '生活': 'icon-[lucide--coffee]',
-  '生活方式': 'icon-[lucide--leaf]',
-  '花草': 'icon-[lucide--flower-2]',
-  '记录': 'icon-[lucide--notebook-pen]',
-  '访寺': 'icon-[lucide--flower-2]',
-  '读书': 'icon-[lucide--book-open]',
-  '通信': 'icon-[lucide--radio-tower]',
-  '闲逛': 'icon-[lucide--footprints]',
-  '阅读': 'icon-[lucide--library]',
-}
-
-const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
+// 所有内容标签统一使用同一枚标签图标；REC 推荐标识保留独立图标。
+const iconClass = type === 'tag' ? 'icon-[lucide--tag]' : 'icon-[lucide--sparkles]'
 ---
 
 {
