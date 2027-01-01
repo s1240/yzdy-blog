@@ -1,6 +1,6 @@
 ---
 name: ina-gilded-aesthetics
-description: Apply and maintain the INA 美学 visual design system across INA 隐雅博客 pages and components. Use for visual audits, styling, master-color palettes, typography, navigation, cards, article pages, the Guestbook outer page, responsive behavior, and light/dark theme consistency; exclude third-party component internals from first-phase palette changes.
+description: Apply and maintain the INA 美学 visual design system across all user-facing INA 隐雅博客 pages and components, including third-party widgets and comment systems; preserve third-party structure and behavior while integrating their visual skin with INA semantic tokens.
 ---
 
 # INA 美学 Skill
@@ -91,32 +91,34 @@ When the user names a new master color (for example, “全站主色改为翡翠
 
 This is a source-controlled palette workflow, not a browser-side arbitrary color picker. The user may name a color in natural language; the coding agent must resolve it to explicit HSL channel values, update the master definitions and verify the derived palette.
 
-### Twikoo legacy color reference (out of first-phase scope)
+### Third-party components: visual integration is mandatory
 
-The following values document the existing Twikoo skin only. They are not part of the master-color token system and must remain untouched during first-phase palette changes. The current color-only Twikoo styling in `src/styles/global.css` uses these established values:
+Third-party origin does not exempt a user-facing component from INA visual governance. Any third-party widget or service rendered as part of the blog's ordinary interface—including Twikoo comment systems in the Guestbook and article pages—must visually belong to the active INA design system.
 
-- Light text: `#332719`; secondary text: `#8B765B`
-- Light comment surface: `#FFFCF6`; reply surface: `#F5EDE0`
-- Light input border: `#D8C29D`
-- Button background: `#8B642F`; hover: `#A77D43`
-- Button text: `#FFF9EF`; border: `#C6A46A`
-- Dark text: `#E9DDC8`; secondary text: `#BBA98C`
-- Dark comment surface: `#28221A`; reply surface: `#332A1F`
-- Dark button background: `#D0AE70`; hover: `#E1C18A`
+- Apply INA semantic color tokens to all user-facing visual layers that can be styled safely: text, secondary metadata, surfaces, input fields, borders, links, icons, buttons, hover/focus/disabled states and theme-dependent details.
+- Support both light and dark themes. Do not retain a separate fixed-color skin that becomes visually disconnected when the INA master color changes.
+- Prefer mapping third-party selectors to existing INA tokens (`--page`, `--background`, `--foreground`, `--gold`, `--primary`, `--primary-foreground`, `--accent`, `--muted`, `--muted-foreground`, `--border`, `--line`, `--ring`, `--shadow-color`, and relevant tag tokens). If a required semantic role has no suitable token, add a clearly named derived token to the canonical palette rather than scattering hard-coded colors.
+- Third-party components may retain their own DOM, data model, API, content, and functional behavior. Visual integration must use supported theming APIs or narrowly scoped CSS selectors; do not fork, rewrite, or alter vendor JavaScript/DOM behavior merely to apply the INA skin.
+- Preserve established geometry and behavior during color-only work: avatar shape, dimensions, padding, margin, border radius, gaps, layout, positioning, transforms, animation and interaction behavior must not change unless explicitly authorized.
+- Preserve semantic status colors only where color conveys a meaningful state (for example error, success or warning); verify that they remain accessible and harmonize with INA surfaces.
+- A third-party component may keep an independent visual system only when it is clearly an intentionally embedded application or experience (for example a standalone slide player or game) rather than an ordinary site interface, or when technical limitations make styling impossible. Document the exact limitation and keep its surrounding INA-owned container integrated. Do not use third-party origin alone as the reason for exclusion.
 
-For a separately authorized **Twikoo color-only** request outside the first-phase palette scope, modify color-related declarations only (for example `color`, `background-color`, `border-color`, `fill`). Do not change avatar shape, width/height, padding, margin, border radius, gap, display, position, flex/grid rules, transforms, animation or DOM structure.
+### Twikoo integration requirements
 
-### First-phase scope boundary
+Twikoo is part of the INA comment experience, not an exception to the site theme. The Guestbook and article comment sections must use the same INA visual language and active semantic palette.
 
-The first phase of the master-color system covers **INA-owned code and components only**:
+- Map Twikoo text, metadata, comment/reply surfaces, editor fields, borders, links, icons, tags and action buttons to INA semantic tokens in both themes.
+- The Send action is the primary filled INA action; Preview is secondary and visibly quieter. Preserve the existing button dimensions and behavior.
+- Keep Guestbook and article comments visually consistent while respecting an explicit request that scopes a change to only one location.
+- Existing hard-coded Twikoo colors in `src/styles/global.css` are legacy implementation details, not canonical design tokens. Do not copy or extend that fixed palette. When Twikoo styling is next modified, migrate the relevant color declarations to semantic tokens and verify the effective cascade in light and dark themes.
 
-- Include the homepage, navigation, Dashboard, article lists and article details, Photos and its timeline, and the Guestbook page's own outer layout and visual surfaces.
-- The Guestbook page is included. Its page background, title, wrappers and INA-owned elements must follow the active semantic palette.
-- Exclude Twikoo internals, including its comment cards, editor, avatars, buttons and internal metadata. Do not change Twikoo selectors or hard-coded Twikoo colors as part of this phase.
-- Also exclude third-party plugins, embedded applications and externally hosted website components.
+### Palette scope
+
+The master-color system covers the complete user-facing site interface, not only code authored by INA. This includes the homepage, navigation, Dashboard, article lists and details, Photos and timeline, Guestbook, article comment sections, and ordinary third-party widgets embedded in those pages.
+
+- INA-owned components and safely styleable third-party interface components both follow the active semantic palette.
+- Keep third-party implementation structure and functional behavior intact unless the user explicitly authorizes a functional change.
 - Do not change layout, avatar shape, component dimensions, spacing, radii, imagery or interaction behavior as a side effect of palette work.
-
-If a third-party component is visually embedded inside an included page, theme only the INA-owned container around it; leave the third-party component's own internals untouched.
 
 ### Color ownership: interface versus illustration
 
@@ -154,7 +156,7 @@ Apply the same design logic across:
 - Homepage modules, dashboard tiles, cards and photo frames.
 - Article list, article detail, title, metadata, tags, cover images and reading controls.
 - Guestbook page-owned surfaces and layout, including its page title, spacing container and surrounding background.
-- Article pages and other INA-owned comment-section wrappers, but not third-party comment-engine internals.
+- Article pages and comment sections, including the user-facing visual layer of third-party comment engines such as Twikoo.
 - Theme toggle, search, icons, focus states, dividers and scrollbars.
 
 Component guidance:
@@ -165,7 +167,7 @@ Component guidance:
 - Buttons should have clear hierarchy and accessible contrast, without changing established geometry unless explicitly requested.
 - Buttons with different action priority must be visually distinguishable. In Twikoo comment actions, **Send** is the primary filled INA action; **Preview** is secondary and must use a visibly softer surface. Preserve button dimensions and interaction behavior.
 - Preserve visitor-uploaded avatar geometry unless explicitly requested otherwise. On the Guestbook, generated fallback/cartoon avatars must use a square silhouette to match the established square comment-avatar treatment; mark and style only the generated fallback avatar, not user-uploaded avatars or unrelated profile images.
-- Guestbook and article comments are both part of the site-wide visual identity. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
+- Guestbook and article comments are both part of the site-wide visual identity, including their third-party-rendered controls and content surfaces. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle edge and palette-derived shadow, but photographs themselves should retain their natural colors.
 
 ### Article tags and REC recommendation marker
@@ -258,7 +260,7 @@ After editing:
 
 - “使用 INA 美学 Skill，审查首页视觉并提出问题清单，先不要修改。”
 - “使用 INA 美学 Skill，将全站主色切换为翡翠绿，保持浅色/深色主题协调。”
-- “使用 INA 美学 Skill，统一 Guestbook 页面外层配色；不要修改 Twikoo 内部样式。”
+- “使用 INA 美学 Skill，统一 Guestbook 与文章评论区的视觉主题；保留 Twikoo 结构和功能，使用 INA 语义色彩变量。”
 - “使用 INA 美学 Skill，只调整评论按钮颜色，不改变头像、尺寸、圆角和布局。”
 - “使用 INA 美学 Skill，检查文章标题提前换行的原因并修复。”
 - “使用 INA 美学 Skill，检查深浅主题的一致性，先报告，不要上线。”
