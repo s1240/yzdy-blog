@@ -74,7 +74,7 @@ const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
     <a
       href={`/tags/${content}`}
       aria-label={`View posts tagged with ${content}`}
-      class={cn('inline-flex items-center gap-1.5 mr-1.5 font-medium text-muted-foreground/80 hover:text-primary transition-colors duration-200 select-none', size === 'md' ? 'text-sm' : 'text-xs', className)}
+      class={cn('inline-flex items-center gap-1.5 mr-1.5 rounded-full border border-gold/25 bg-tag-bg/65 px-2.5 py-1 font-medium text-tag-text hover:border-gold/55 hover:bg-tag-bg-hover hover:text-primary transition-all duration-200 select-none', size === 'md' ? 'text-sm' : 'text-xs', className)}
     >
       {showIcon && (
         <span class="tag-chip">
@@ -101,5 +101,6 @@ const iconClass = (type === 'tag' && tagIcons[content]) || iconConfig[type]
 
 <style>
   /* 标签图标：金色图标 + 一层半透明金色圆角底 */
-  .tag-chip { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border-radius: 0.4rem; background: hsl(var(--primary) / 0.12); color: hsl(var(--primary) / 0.85); font-size: 0.9rem; }
+  .tag-chip { display: inline-flex; align-items: center; justify-content: center; color: hsl(var(--primary) / 0.9); font-size: 0.9rem; line-height: 1; }
+  .tag-chip :global(span[class*='icon-']) { display: block; width: 0.95rem; height: 0.95rem; }
 </style>
