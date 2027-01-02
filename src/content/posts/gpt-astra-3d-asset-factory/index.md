@@ -6,7 +6,6 @@ tags:
   - AI
   - 数位资产
   - 超级个体
-cover: ../../../assets/uploads/cover-gpt-astra-3d.jpg
 draft: false
 recommend: false
 ---
