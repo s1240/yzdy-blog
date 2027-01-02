@@ -19,11 +19,13 @@ const showBanner = Astro.url.pathname !== '/'
     <div class="pb-8">
       {
         showBanner && (
-          <div class="px-6 sm:px-8 pt-0 pb-5">
-            <picture>
-              <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto" />
-              <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto" />
-            </picture>
+          // 独立成一个栏目：间距、左右对齐与首页底部横幅栏目一致；细金边圆角同其他大图
+          <div class="py-8 px-6 sm:px-8">
+            <div class="ina-cover-frame overflow-hidden">
+              {/* 手机上只裁掉左右空白底色（图案在中间 18%–84%），让字更清楚 */}
+              <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto max-sm:aspect-[2/1] max-sm:object-cover" />
+              <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto max-sm:aspect-[2/1] max-sm:object-cover" />
+            </div>
           </div>
         )
       }
