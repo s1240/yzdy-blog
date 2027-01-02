@@ -5,7 +5,7 @@ pubDate: 2027-01-02T09:00
 tags:
   - "AI Tech"
   - "数字生活"
-cover: ../../../assets/uploads/ina-ai-decisions-cover.svg
+cover: https://blog.186023.xyz/images/ina-ai-decisions-cover.svg
 draft: false
 recommend: false
 ---
