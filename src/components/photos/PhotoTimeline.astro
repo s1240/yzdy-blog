@@ -39,7 +39,7 @@ const previews = await Promise.all(photoData.map((timeline) => withThumbs(timeli
               )}
               <span class="inline-flex items-center gap-1.5">
                 <span class="icon-[lucide--images] size-3.5 text-gold/80" />
-                {timeline.photos.length} 张
+                <span class="font-numeric" data-numeric="true">{timeline.photos.length}</span> 张
               </span>
               <ShareButton compact title={timeline.title} path={`/album/${timeline.id}/`} />
               {timeline.description && <span class="text-sm">{timeline.description}</span>}
