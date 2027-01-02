@@ -58,12 +58,13 @@ showPosts = [...pinnedPosts, ...recentPosts].slice(0, Math.max(size, pinnedPosts
         <h2 class="text-2xl sm:text-3xl tracking-tight"><span class="text-[hsl(var(--gold))]">I</span>nterests & Games</h2>
         <p class="text-muted-foreground mb-6 mt-1">Small joys, thoughtfully collected.</p>
       </div>
-      {/* 首页：游戏图标平时用副标题颜色、点按变金色；相片边框用副标题颜色 */}
-      <div class="home-games-scroll px-2 max-md:px-0 mb-4">
-        <GameCards />
-      </div>
+      {/* 主推相遇 2048：大图在上，游戏图标在下 */}
       <div class="home-photos">
         <PhotoHighlights />
+      </div>
+      {/* 首页：游戏图标平时用副标题颜色、点按变金色 */}
+      <div class="home-games-scroll px-2 max-md:px-0 mt-4">
+        <GameCards />
       </div>
     </div>
     <SectionDivider />
