@@ -867,6 +867,9 @@ const { manual = false, countdown = false, sunriseOnly = false } = Astro.props
 </script>
 
 <style is:global>
+  /* 首页固定播日出：其他场景在脚本运行前也不显示，打开网页时不再闪出相遇等旧画面 */
+  .story-stage[data-sunrise-only] [data-scene] { display: none; }
+
   /* 日出背景画：深色模式压暗一些 */
   .story-stage .ny-dim { opacity: 0; pointer-events: none; }
   .dark .story-stage .ny-dim { opacity: 0.24; }
