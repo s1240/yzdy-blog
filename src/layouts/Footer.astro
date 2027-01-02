@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import avatar from '~/assets/avatar.jpg'
-import qbanner from '~/assets/uploads/qbanner.jpeg'
-import sbanner from '~/assets/uploads/sbanner .jpeg'
+import Banner from '~/components/base/Banner.astro'
 import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
@@ -14,13 +13,9 @@ import FooterLink from '~/components/base/FooterLink.astro'
 <footer class="relative">
   <div class="pt-0 pb-4 flex-none border-x border-line global-layout-width mx-auto">
     <div class="pb-8">
-      <!-- 全站统一底部横幅：紧接分割线，保留左右留白与 INA 细金边画框 -->
+      <!-- 全站复用首页底部横幅组件，保持主题切换与移动端素材一致 -->
       <div class="px-6 sm:px-8 pt-0 pb-8">
-        <div class="ina-cover-frame overflow-hidden">
-          <!-- 保留原图完整比例，不在手机端裁切图案 -->
-          <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto" />
-          <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto" />
-        </div>
+        <Banner />
       </div>
       <div
         class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-line"
