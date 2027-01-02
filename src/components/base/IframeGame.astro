@@ -62,64 +62,64 @@ const {
   </div>
 </section>
 
-<script>
-  function initIframeGames() {
-    document.querySelectorAll<HTMLElement>('[data-ig-root]').forEach((root) => {
-      if (root.dataset.ready) return
-      root.dataset.ready = '1'
-      const stage = root.querySelector<HTMLElement>('[data-ig-stage]')
-      const fsBtn = root.querySelector<HTMLButtonElement>('[data-ig-fullscreen]')
-      const fsLabel = root.querySelector<HTMLElement>('[data-ig-fs-label]')
-      const exitBtn = root.querySelector<HTMLButtonElement>('[data-ig-exit-overlay]')
-      if (!stage || !fsBtn || !fsLabel || !exitBtn) return
+<script is:inline>
+  (function () {
+    function initIframeGames() {
+      document.querySelectorAll('[data-ig-root]').forEach(function (root) {
+        if (root.dataset.ready) return;
+        root.dataset.ready = '1';
+        var stage = root.querySelector('[data-ig-stage]');
+        var fsBtn = root.querySelector('[data-ig-fullscreen]');
+        var fsLabel = root.querySelector('[data-ig-fs-label]');
+        var exitBtn = root.querySelector('[data-ig-exit-overlay]');
+        if (!stage || !fsBtn || !fsLabel || !exitBtn) return;
 
-      const setPseudoFs = (active: boolean) => {
-        stage.classList.toggle('is-fullscreen', active)
-        fsBtn.classList.toggle('is-active', active)
-        document.documentElement.classList.toggle('overflow-hidden', active)
-        fsLabel.textContent = active ? '退出全屏' : '全屏体验'
-      }
+        function setPseudoFs(active) {
+          stage.classList.toggle('is-fullscreen', active);
+          fsBtn.classList.toggle('is-active', active);
+          document.documentElement.classList.toggle('overflow-hidden', active);
+          fsLabel.textContent = active ? '退出全屏' : '全屏体验';
+        }
 
-      const toggleFullscreen = async () => {
-        const isNative = document.fullscreenElement === stage
-        const isPseudo = stage.classList.contains('is-fullscreen')
-        if (isNative) {
-          await document.exitFullscreen().catch(() => {})
-          return
-        }
-        if (isPseudo) {
-          setPseudoFs(false)
-          return
-        }
-        if (stage.requestFullscreen) {
-          try {
-            await stage.requestFullscreen()
-            return
-          } catch {
-            // 回退到页面内全屏层
+        function toggleFullscreen() {
+          var isNative = document.fullscreenElement === stage;
+          var isPseudo = stage.classList.contains('is-fullscreen');
+          if (isNative) {
+            if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+            return;
           }
+          if (isPseudo) {
+            setPseudoFs(false);
+            return;
+          }
+          if (stage.requestFullscreen) {
+            stage.requestFullscreen().catch(function () {
+              setPseudoFs(true);
+            });
+            return;
+          }
+          setPseudoFs(true);
         }
-        setPseudoFs(true)
-      }
 
-      fsBtn.addEventListener('click', toggleFullscreen)
-      exitBtn.addEventListener('click', toggleFullscreen)
-      document.addEventListener('fullscreenchange', () => {
-        const active = document.fullscreenElement === stage
-        stage.classList.toggle('is-fullscreen', active)
-        fsBtn.classList.toggle('is-active', active)
-        fsLabel.textContent = active ? '退出全屏' : '全屏体验'
-      })
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && stage.classList.contains('is-fullscreen') && !document.fullscreenElement) {
-          setPseudoFs(false)
-        }
-      })
-    })
-  }
+        fsBtn.addEventListener('click', toggleFullscreen);
+        exitBtn.addEventListener('click', toggleFullscreen);
+        document.addEventListener('fullscreenchange', function () {
+          var active = document.fullscreenElement === stage;
+          stage.classList.toggle('is-fullscreen', active);
+          fsBtn.classList.toggle('is-active', active);
+          fsLabel.textContent = active ? '退出全屏' : '全屏体验';
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && stage.classList.contains('is-fullscreen') && !document.fullscreenElement) {
+            setPseudoFs(false);
+          }
+        });
+      });
+    }
 
-  document.addEventListener('astro:page-load', initIframeGames)
-  initIframeGames()
+    document.addEventListener('astro:page-load', initIframeGames);
+    initIframeGames();
+  })();
 </script>
 
 <style is:global>
@@ -129,6 +129,16 @@ const {
   }
   .iframe-game [data-ig-fullscreen].is-active .ig-icon-exit {
     display: inline-block;
+  }
+  .iframe-game .ig-stage:not(.is-fullscreen) iframe {
+    max-height: calc(100dvh - 8rem);
+  }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .iframe-game .ig-stage:not(.is-fullscreen) iframe {
+      height: calc(100dvh - 6rem);
+      min-height: 320px;
+      max-height: none;
+    }
   }
   .iframe-game .ig-stage.is-fullscreen {
     position: fixed;
