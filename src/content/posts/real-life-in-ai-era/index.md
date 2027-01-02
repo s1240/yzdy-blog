@@ -5,7 +5,7 @@ pubDate: 2027-01-03T09:00
 tags:
   - "生活随笔"
   - "数字记忆"
-cover: https://blog.186023.xyz/images/ina-real-life-memory-cover.svg
+cover: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Vintage_canon_camera_on_wooden_table_%28Unsplash%29.jpg/1280px-Vintage_canon_camera_on_wooden_table_%28Unsplash%29.jpg
 draft: false
 recommend: false
 ---
@@ -21,6 +21,8 @@ recommend: false
 ![一台复古胶片相机放在木桌上，镜头成为画面的中心。](https://upload.wikimedia.org/wikipedia/commons/7/7c/Vintage_canon_camera_on_wooden_table_%28Unsplash%29.jpg)
 
 *配图：Chris Lawton · CC0 1.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Vintage_canon_camera_on_wooden_table_(Unsplash).jpg)*
+
+*封面：Chris Lawton · CC0 1.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Vintage_canon_camera_on_wooden_table_(Unsplash).jpg)*
 
 
 ## 一张照片，为什么值得留下
