@@ -9,10 +9,8 @@ interface Props extends CardProps {}
 const { post, class: className, style }: Props = Astro.props
 const recommendText = POSTS_CONFIG.recommendText
 const isRecommended = post.data.recommend
-// 首页文章栏目：月份不补 0（2027.1）；标签页等其他页面保持 2027.01
-const { pubDate } = post.data
-const yearMonth =
-  Astro.url.pathname === '/' ? `${pubDate.getFullYear()}.${pubDate.getMonth() + 1}` : formatDate(pubDate, 'dot').slice(0, 7)
+// 日不足两位补 0（02）；下方月份用 dot 格式，本来就是两位
+const day = String(post.data.pubDate.getDate()).padStart(2, '0')
 ---
 
 <article class:list={['group relative flex gap-4 pb-8 last:pb-0', isRecommended && 'has-rec', className]} {style}>
@@ -20,13 +18,13 @@ const yearMonth =
     {
       isRecommended ? (
         <>
-          <span class="post-day block text-[1.625rem] leading-none font-semibold text-primary">{post.data.pubDate.getDate()}</span>
-          <span class="post-month mt-1.5 block text-[0.6875rem] text-primary/85 dark:text-primary/70">{yearMonth}</span>
+          <span class="post-day block text-[1.625rem] leading-none font-semibold text-primary">{day}</span>
+          <span class="post-month mt-1.5 block text-[0.6875rem] text-primary/85 dark:text-primary/70">{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
         </>
       ) : (
         <>
-          <span class="post-day block text-[1.625rem] leading-none font-semibold transition-colors text-foreground group-hover:text-primary group-active:text-primary">{post.data.pubDate.getDate()}</span>
-          <span class="post-month mt-1.5 block text-[0.6875rem] transition-colors text-foreground/80 group-hover:text-primary group-active:text-primary">{yearMonth}</span>
+          <span class="post-day block text-[1.625rem] leading-none font-semibold transition-colors text-foreground group-hover:text-primary group-active:text-primary">{day}</span>
+          <span class="post-month mt-1.5 block text-[0.6875rem] transition-colors text-foreground/80 group-hover:text-primary group-active:text-primary">{formatDate(post.data.pubDate, 'dot').slice(0, 7)}</span>
         </>
       )
     }

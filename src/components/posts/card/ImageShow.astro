@@ -51,14 +51,14 @@ const recommendText = POSTS_CONFIG.recommendText
     <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground/90 mb-2">
       <time class="flex items-center gap-2">
         <span class="icon-[lucide--calendar-days] size-4"></span>
-        {formatDate(post.data.pubDate)}
+        {formatDate(post.data.pubDate, 'padded')}
       </time>
 
       {
         post.data.updatedDate && (
           <time class="flex items-center gap-2">
             <span class="icon-[lucide--clock-3] size-4" />
-            {formatDate(post.data.updatedDate)}
+            {formatDate(post.data.updatedDate, 'padded')}
           </time>
         )
       }
