@@ -5,7 +5,7 @@ pubDate: 2027-01-03T09:00
 tags:
   - "生活随笔"
   - "数字记忆"
-cover: ../../../assets/uploads/b08f62e744123c6e6ba5d5fe.jpeg
+cover: ../../../assets/uploads/ina-real-life-memory-cover.svg
 draft: false
 recommend: false
 ---
@@ -17,6 +17,11 @@ recommend: false
 这当然是一件有趣的事。
 
 只是，当漂亮的画面越来越容易得到，我反而开始重新在意那些不够完美、却真实发生过的瞬间。
+
+![一台复古胶片相机放在木桌上，镜头成为画面的中心。](https://upload.wikimedia.org/wikipedia/commons/7/7c/Vintage_canon_camera_on_wooden_table_%28Unsplash%29.jpg)
+
+*配图：Chris Lawton · CC0 1.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Vintage_canon_camera_on_wooden_table_(Unsplash).jpg)*
+
 
 ## 一张照片，为什么值得留下
 
