@@ -5,7 +5,7 @@ pubDate: 2027-01-02T09:00
 tags:
   - "AI Tech"
   - "数字生活"
-cover: https://blog.186023.xyz/images/ina-ai-decisions-cover.svg
+cover: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Computer_mouse_laptop_and_phone_on_a_desk.jpg/1280px-Computer_mouse_laptop_and_phone_on_a_desk.jpg
 draft: false
 recommend: false
 ---
@@ -19,6 +19,8 @@ recommend: false
 ![暖光下，一位创作者在笔记本电脑前工作，桌上放着手机与笔记本。](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg/960px-Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg)
 
 *配图：Nenad Stojković · CC BY 2.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg)*
+
+*封面：Enoch Leung · CC BY-SA 2.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Computer_mouse_laptop_and_phone_on_a_desk.jpg)*
 
 
 ## 把重复的事情交出去
