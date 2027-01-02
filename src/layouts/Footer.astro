@@ -15,11 +15,11 @@ const showBanner = Astro.url.pathname !== '/'
 <SectionDivider className="border-t-border dark:border-t-border/50" />
 <!-- relative：避免被页头固定的白色装饰图形（HeaderGradient）盖住 -->
 <footer class="relative">
-  <div class="py-4 flex-none border-x border-line global-layout-width mx-auto">
+  <div class="pt-0 pb-4 flex-none border-x border-line global-layout-width mx-auto">
     <div class="pb-8">
       {
         showBanner && (
-          <div class="px-6 sm:px-8 pt-2 pb-5">
+          <div class="px-6 sm:px-8 pt-0 pb-5">
             <picture>
               <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto" />
               <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto" />
