@@ -1,5 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 
+// 仅将发布日期已经到达的文章视为已发布；未来文章不进入任何公开列表或静态路由
+function isPublished(post: CollectionEntry<'posts'>): boolean {
+  return post.data.pubDate.getTime() <= Date.now()
+}
+
 // 文章按时间排序
 export function postsSort(posts: CollectionEntry<'posts'>[]) {
   return posts.slice().sort((a, b) => {
@@ -9,23 +14,23 @@ export function postsSort(posts: CollectionEntry<'posts'>[]) {
   })
 }
 
-// 获取所有非草稿文章，按时间排序
+// 获取所有已到发布日期且非草稿的文章，按时间排序
 export async function getAllPosts(): Promise<CollectionEntry<'posts'>[]> {
   const allPosts = await getCollection('posts')
-  return postsSort(allPosts.filter((post) => !post.data.draft))
+  return postsSort(allPosts.filter((post) => !post.data.draft && isPublished(post)))
 }
 
-// 获取所有置顶文章
+// 获取所有已发布的置顶文章
 export async function getPinnedPosts(): Promise<CollectionEntry<'posts'>[]> {
   const allPosts = await getCollection('posts')
-  const pinnedPosts = allPosts.filter((post) => post.data.pinned && !post.data.draft)
+  const pinnedPosts = allPosts.filter((post) => post.data.pinned && !post.data.draft && isPublished(post))
   return postsSort(pinnedPosts)
 }
 
-// 获取最新的固定数量的文章
+// 获取最新的固定数量的已发布文章
 export async function getNumPosts(size: number): Promise<CollectionEntry<'posts'>[]> {
   const allPosts = await getCollection('posts')
-  return postsSort(allPosts.filter((post) => !post.data.draft)).slice(0, size)
+  return postsSort(allPosts.filter((post) => !post.data.draft && isPublished(post))).slice(0, size)
 }
 
 // 获取标签
