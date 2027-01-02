@@ -1,0 +1,17 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+import IframeGame from '~/components/base/IframeGame.astro'
+---
+
+<GamePage title="掌机俄罗斯方块">
+  <IframeGame
+    title="掌机俄罗斯方块"
+    description="经典怀旧掌机手感与音效，随时来一局轻松解压。进度自动保存在本地。"
+    src="/tetris/index.html"
+    hintDesktop="方向键移动/旋转 · 空格键直落 · P 键暂停 · S 键静音"
+    hintMobile="使用下方掌机按键操作 · 竖屏或全屏体验最佳"
+    bg="bg-[#efcc19]"
+    heightClass="h-[74dvh] min-h-[580px] max-h-[860px]"
+    credit="基于开源项目 chvin/react-tetris 构建产物本地托管运行。"
+  />
+</GamePage>

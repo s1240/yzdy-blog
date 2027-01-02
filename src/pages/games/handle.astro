@@ -1,0 +1,369 @@
+---
+import GamePage from '~/components/base/GamePage.astro'
+---
+
+<GamePage title="汉兜">
+  <section class="handle-page px-6 sm:px-8 pt-4">
+    <h1 class="text-2xl text-foreground">汉兜</h1>
+    <p class="mt-1 text-sm text-muted-foreground">
+      汉字版 Wordle，10 次机会猜出一个四字成语。<span class="text-[#1d9a7a] font-medium">青色</span>位置正确，<span class="text-[#d48b1c] font-medium">琥珀色</span>存在但位置不同，灰色未出现。
+    </p>
+
+    <div class="hd-wrap mt-4" data-hd-root>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-muted-foreground" data-hd-mode>每日成语</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-hd-hint
+            class="rounded-lg border border-border px-2.5 py-1 text-xs text-foreground cursor-pointer hover:border-primary hover:text-primary"
+          >
+            提示
+          </button>
+          <button
+            type="button"
+            data-hd-daily
+            class="rounded-lg border border-border px-2.5 py-1 text-xs text-foreground cursor-pointer hover:border-primary hover:text-primary"
+          >
+            今日题
+          </button>
+          <button
+            type="button"
+            data-hd-random
+            class="rounded-lg border border-border px-2.5 py-1 text-xs text-foreground cursor-pointer hover:border-primary hover:text-primary"
+          >
+            随机一局
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-2 min-h-5 text-center text-xs text-primary" data-hd-notice></p>
+
+      <div class="hd-board mt-2 space-y-2" data-hd-board aria-live="polite"></div>
+
+      <form class="mt-4 flex gap-2" data-hd-form>
+        <input
+          type="text"
+          data-hd-input
+          autocomplete="off"
+          placeholder="输入四字成语…"
+          class="flex-1 min-w-0 rounded-xl border border-border bg-transparent px-4 py-2.5 text-center text-base tracking-[0.25em] text-foreground placeholder:tracking-normal placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+        />
+        <button
+          type="submit"
+          data-hd-submit
+          class="shrink-0 rounded-xl border border-primary bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary cursor-pointer hover:bg-primary/20 transition-colors"
+        >
+          确定
+        </button>
+      </form>
+
+      <div class="mt-4 flex items-center justify-center gap-4 text-xs text-muted-foreground">
+        <span class="inline-flex items-center gap-1"><i class="hd-dot hd-exact"></i>位置正确</span>
+        <span class="inline-flex items-center gap-1"><i class="hd-dot hd-misplaced"></i>他处存在</span>
+        <span class="inline-flex items-center gap-1"><i class="hd-dot hd-none"></i>未出现</span>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-muted-foreground">玩法与词库基于开源项目 antfu/handle（MIT License）。</p>
+  </section>
+</GamePage>
+
+<script>
+  const INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'r', 'x', 'w', 'y', 'z', 'c', 's']
+  const TONE_MARKS: Record<string, string[]> = {
+    a: ['a', 'ā', 'á', 'ǎ', 'à', 'a'],
+    e: ['e', 'ē', 'é', 'ě', 'è', 'e'],
+    i: ['i', 'ī', 'í', 'ǐ', 'ì', 'i'],
+    o: ['o', 'ō', 'ó', 'ǒ', 'ò', 'o'],
+    u: ['u', 'ū', 'ú', 'ǔ', 'ù', 'u'],
+    v: ['ü', 'ǖ', 'ǘ', 'ǚ', 'ǜ', 'ü'],
+  }
+  const TRIES = 10
+
+  type HandleData = {
+    answers: [string, string][]
+    idioms: Record<string, string>
+    chars: Record<string, string>
+  }
+  type Match = 'exact' | 'misplaced' | 'none'
+  type ParsedChar = { char: string; init: string; final: string; tone: number; parts: string[] }
+
+  function parsePy(char: string, raw = ''): ParsedChar {
+    const clean = raw.trim().toLowerCase()
+    const toneMatch = clean.match(/([0-5])$/)
+    const tone = toneMatch ? Number(toneMatch[1]) : 0
+    const body = toneMatch ? clean.slice(0, -1) : clean
+    const init = body ? INITIALS.find((i) => body.startsWith(i)) || '' : ''
+    let final = init ? body.slice(init.length) : body
+    if (!final && init) {
+      return { char, init: '', final: init, tone, parts: [init] }
+    }
+    return { char, init, final, tone, parts: [init, final].filter(Boolean) }
+  }
+
+  function displayFinal(final: string, tone: number) {
+    if (!final) return ''
+    if (!tone || tone === 5) return final.replace(/v/g, 'ü')
+    let idx = -1
+    if (final.includes('a')) idx = final.indexOf('a')
+    else if (final.includes('o')) idx = final.indexOf('o')
+    else if (final.includes('e')) idx = final.indexOf('e')
+    else if (final.includes('iu')) idx = final.indexOf('u')
+    else if (final.includes('ui')) idx = final.indexOf('i')
+    else {
+      for (let i = final.length - 1; i >= 0; i--) {
+        if ('iuv'.includes(final[i])) {
+          idx = i
+          break
+        }
+      }
+    }
+    if (idx < 0) return final.replace(/v/g, 'ü')
+    const ch = final[idx]
+    const marked = TONE_MARKS[ch]?.[tone] ?? ch
+    return (final.slice(0, idx) + marked + final.slice(idx + 1)).replace(/v/g, 'ü')
+  }
+
+  function testGuess(input: ParsedChar[], answer: ParsedChar[]) {
+    const unmatched = {
+      char: answer.map((a, i) => (input[i].char === a.char ? null : a.char)).filter(Boolean) as string[],
+      tone: answer.map((a, i) => (input[i].tone === a.tone ? null : a.tone)).filter((v): v is number => v !== null),
+      parts: answer.flatMap((a, i) => a.parts.filter((p) => !input[i].parts.includes(p))),
+    }
+    const take = <T,>(arr: T[], v: T) => {
+      const idx = arr.indexOf(v)
+      if (idx >= 0) {
+        arr.splice(idx, 1)
+        return true
+      }
+      return false
+    }
+    return input.map((a, i) => {
+      const ans = answer[i]
+      return {
+        char: (ans.char === a.char ? 'exact' : take(unmatched.char, a.char) ? 'misplaced' : 'none') as Match,
+        tone: (ans.tone === a.tone ? 'exact' : take(unmatched.tone, a.tone) ? 'misplaced' : 'none') as Match,
+        init: (!a.init || ans.parts.includes(a.init) ? 'exact' : take(unmatched.parts, a.init) ? 'misplaced' : 'none') as Match,
+        final: (!a.final || ans.parts.includes(a.final) ? 'exact' : take(unmatched.parts, a.final) ? 'misplaced' : 'none') as Match,
+      }
+    })
+  }
+
+  function dayIndex() {
+    const now = new Date()
+    const start = new Date(2026, 0, 1)
+    return Math.max(0, Math.floor((now.getTime() - start.getTime()) / 86400000))
+  }
+
+  async function initHandle() {
+    const root = document.querySelector<HTMLElement>('[data-hd-root]')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = '1'
+
+    const board = root.querySelector<HTMLElement>('[data-hd-board]')!
+    const modeEl = root.querySelector<HTMLElement>('[data-hd-mode]')!
+    const notice = root.querySelector<HTMLElement>('[data-hd-notice]')!
+    const form = root.querySelector<HTMLFormElement>('[data-hd-form]')!
+    const input = root.querySelector<HTMLInputElement>('[data-hd-input]')!
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-hd-submit]')!
+    const hintBtn = root.querySelector<HTMLButtonElement>('[data-hd-hint]')!
+    const dailyBtn = root.querySelector<HTMLButtonElement>('[data-hd-daily]')!
+    const randomBtn = root.querySelector<HTMLButtonElement>('[data-hd-random]')!
+
+    notice.textContent = '词库加载中…'
+    const loadedData = await fetch('/handle/data.json')
+      .then((res) => (res.ok ? (res.json() as Promise<HandleData>) : null))
+      .catch(() => null)
+    if (!loadedData || !loadedData.answers?.length) {
+      notice.textContent = '词库加载失败，请刷新重试。'
+      return
+    }
+    const data: HandleData = loadedData
+
+    const parseWord = (word: string, ansWord?: string): ParsedChar[] => {
+      const own = data.idioms[word]?.split(' ')
+      const ans = ansWord ? data.idioms[ansWord]?.split(' ') : undefined
+      return Array.from(word).map((ch, i) => {
+        let py = own?.[i] || data.chars[ch] || ''
+        if (ans && ansWord && ansWord.includes(ch)) {
+          py = ans[ansWord.indexOf(ch)] || py
+        }
+        return parsePy(ch, py)
+      })
+    }
+
+    let answer = ''
+    let hintChar = ''
+    let isDaily = true
+    let guesses: string[] = []
+    let finished = false
+    let hinted = false
+
+    const dailyKey = () => `yzdy-handle-${dayIndex()}`
+
+    const saveDaily = () => {
+      if (!isDaily) return
+      try {
+        localStorage.setItem(dailyKey(), JSON.stringify({ guesses, hinted }))
+      } catch {}
+    }
+
+    const startGame = (daily: boolean, idx?: number) => {
+      isDaily = daily
+      const targetIdx = daily ? dayIndex() % data.answers.length : (idx ?? Math.floor(Math.random() * data.answers.length))
+      ;[answer, hintChar] = data.answers[targetIdx]
+      guesses = []
+      hinted = false
+      finished = false
+      notice.textContent = ''
+      input.value = ''
+      input.disabled = false
+      submitBtn.disabled = false
+      modeEl.textContent = daily ? `每日成语 #${dayIndex() + 1}` : '随机成语练习'
+
+      if (daily) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(dailyKey()) || 'null')
+          if (saved && Array.isArray(saved.guesses)) {
+            guesses = saved.guesses.slice(0, TRIES)
+            hinted = !!saved.hinted
+          }
+        } catch {}
+      }
+      render()
+    }
+
+    const render = () => {
+      const ansParsed = parseWord(answer)
+      board.innerHTML = ''
+      let won = false
+
+      guesses.forEach((word) => {
+        const parsed = parseWord(word, answer)
+        const res = testGuess(parsed, ansParsed)
+        if (res.every((r) => r.char === 'exact')) won = true
+        const row = document.createElement('div')
+        row.className = 'hd-row'
+        parsed.forEach((pc, i) => {
+          const r = res[i]
+          const tile = document.createElement('div')
+          tile.className = `hd-tile hd-bg-${r.char}`
+          const pyEl = document.createElement('div')
+          pyEl.className = 'hd-py'
+          const initSpan = document.createElement('span')
+          initSpan.className = pc.init ? `hd-t-${r.init}` : ''
+          initSpan.textContent = pc.init
+          const finSpan = document.createElement('span')
+          finSpan.className = pc.final ? `hd-t-${r.final}` : ''
+          finSpan.textContent = displayFinal(pc.final, pc.tone)
+          if (r.tone === 'exact' && r.final === 'exact') {
+            finSpan.classList.add('hd-tone-ok')
+          } else if (r.tone === 'misplaced') {
+            finSpan.classList.add('hd-tone-mid')
+          }
+          pyEl.append(initSpan, finSpan)
+          const chEl = document.createElement('div')
+          chEl.className = 'hd-ch'
+          chEl.textContent = pc.char
+          tile.append(pyEl, chEl)
+          row.appendChild(tile)
+        })
+        board.appendChild(row)
+      })
+
+      if (won) {
+        finished = true
+        input.disabled = true
+        submitBtn.disabled = true
+        notice.textContent = `猜中啦！「${answer}」共用了 ${guesses.length} 次。`
+      } else if (guesses.length >= TRIES) {
+        finished = true
+        input.disabled = true
+        submitBtn.disabled = true
+        notice.textContent = `次数用完啦，答案是「${answer}」。`
+      } else if (hinted) {
+        notice.textContent = `提示：成语中包含「${hintChar}」字`
+      }
+
+      if (!finished) {
+        const left = TRIES - guesses.length
+        for (let r = 0; r < Math.min(left, 1); r++) {
+          const row = document.createElement('div')
+          row.className = 'hd-row'
+          for (let c = 0; c < 4; c++) {
+            const tile = document.createElement('div')
+            tile.className = 'hd-tile hd-empty'
+            row.appendChild(tile)
+          }
+          board.appendChild(row)
+        }
+      }
+      if (!finished && !hinted) {
+        notice.textContent = `剩余 ${TRIES - guesses.length} 次机会`
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (finished) return
+      const clean = Array.from(input.value).filter((c) => /\p{Script=Han}/u.test(c)).join('')
+      if (clean.length !== 4) {
+        notice.textContent = '请输入恰好 4 个汉字的四字成语'
+        return
+      }
+      guesses.push(clean)
+      input.value = ''
+      saveDaily()
+      render()
+    })
+
+    hintBtn.addEventListener('click', () => {
+      if (finished) return
+      hinted = true
+      saveDaily()
+      render()
+    })
+    dailyBtn.addEventListener('click', () => startGame(true))
+    randomBtn.addEventListener('click', () => startGame(false))
+
+    startGame(true)
+  }
+
+  document.addEventListener('astro:page-load', initHandle)
+  initHandle()
+</script>
+
+<style is:global>
+  .handle-page .hd-wrap { max-width: 22rem; margin-inline: auto; }
+  .handle-page .hd-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  .handle-page .hd-tile {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--muted) / 0.35);
+    line-height: 1.1;
+  }
+  .handle-page .hd-empty { background: transparent; border-style: dashed; opacity: 0.55; }
+  .handle-page .hd-py { font-size: 0.72rem; letter-spacing: 0.02em; min-height: 0.95rem; color: hsl(var(--muted-foreground)); }
+  .handle-page .hd-ch { margin-top: 0.15rem; font-size: 1.55rem; font-family: 'Songti SC', 'Noto Serif CJK SC', STSong, serif; }
+  .handle-page .hd-bg-exact { background: rgba(29, 154, 122, 0.16); border-color: rgba(29, 154, 122, 0.55); color: #167a60; }
+  .dark .handle-page .hd-bg-exact { color: #5fd6b5; }
+  .handle-page .hd-bg-misplaced { background: rgba(212, 139, 28, 0.16); border-color: rgba(212, 139, 28, 0.55); color: #b5730e; }
+  .dark .handle-page .hd-bg-misplaced { color: #f0b857; }
+  .handle-page .hd-bg-none { background: hsl(var(--muted) / 0.4); }
+  .handle-page .hd-t-exact { color: #1d9a7a; font-weight: 600; }
+  .dark .handle-page .hd-t-exact { color: #5fd6b5; }
+  .handle-page .hd-t-misplaced { color: #d48b1c; font-weight: 600; }
+  .dark .handle-page .hd-t-misplaced { color: #f0b857; }
+  .handle-page .hd-t-none { opacity: 0.55; }
+  .handle-page .hd-tone-mid { text-decoration: underline wavy #d48b1c; text-underline-offset: 2px; }
+  .handle-page .hd-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 9999px; }
+  .handle-page .hd-exact { background: #1d9a7a; }
+  .handle-page .hd-misplaced { background: #d48b1c; }
+  .handle-page .hd-none { background: hsl(var(--muted-foreground) / 0.35); }
+</style>
