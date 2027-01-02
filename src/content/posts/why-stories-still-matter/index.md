@@ -5,7 +5,7 @@ pubDate: 2027-01-04T09:00
 tags:
   - "影像故事"
   - "数字创作"
-cover: ../../../assets/uploads/2f0ac321e644ff51148b1211.jpeg
+cover: ../../../assets/uploads/ina-storytelling-cover.svg
 draft: false
 recommend: false
 ---
@@ -17,6 +17,11 @@ recommend: false
 短视频让表达变得轻巧，也让影像创作变得更加普及。
 
 但有时候，看完一段画面，我仍然会问自己：刚才的内容讲了一个什么故事？
+
+![拍摄现场的摄影师正在调整摄像机，另一台摄影机从旁记录。](https://upload.wikimedia.org/wikipedia/commons/2/26/Camera_Operators.jpg)
+
+*配图：Rui Brettes · CC BY 4.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Camera_Operators.jpg)*
+
 
 ## 画面吸引人，故事才能让人留下来
 
