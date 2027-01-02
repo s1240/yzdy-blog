@@ -7,9 +7,6 @@ import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
 import FooterLink from '~/components/base/FooterLink.astro'
-
-// 首页顶部已经有横幅，底部不再重复
-const showBanner = Astro.url.pathname !== '/'
 ---
 
 <SectionDivider className="border-t-border dark:border-t-border/50" />
@@ -17,18 +14,14 @@ const showBanner = Astro.url.pathname !== '/'
 <footer class="relative">
   <div class="pt-0 pb-4 flex-none border-x border-line global-layout-width mx-auto">
     <div class="pb-8">
-      {
-        showBanner && (
-          // 独立成一个栏目：间距、左右对齐与首页底部横幅栏目一致；细金边圆角同其他大图
-          <div class="py-8 px-6 sm:px-8">
-            <div class="ina-cover-frame overflow-hidden">
-              {/* 手机上只裁掉左右空白底色（图案在中间 18%–84%），让字更清楚 */}
-              <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto max-sm:aspect-[2/1] max-sm:object-cover" />
-              <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto max-sm:aspect-[2/1] max-sm:object-cover" />
-            </div>
-          </div>
-        )
-      }
+      <!-- 全站统一底部横幅：紧接分割线，保留左右留白与 INA 细金边画框 -->
+      <div class="px-6 sm:px-8 pt-0 pb-8">
+        <div class="ina-cover-frame overflow-hidden">
+          <!-- 保留原图完整比例，不在手机端裁切图案 -->
+          <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto" />
+          <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto" />
+        </div>
+      </div>
       <div
         class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-line"
       >
