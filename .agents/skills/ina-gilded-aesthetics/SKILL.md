@@ -37,7 +37,7 @@ This Skill is mandatory for every task that changes the visual presentation of t
 2. **Elegant restraint.** Use the currently selected brand accent for emphasis, active states, fine borders and small details. Avoid excessive gradients, glow, bevels and ornamental clutter.
 3. **Cohesive, readable surfaces.** Use the active INA palette with clear hierarchy and readable contrast. Do not introduce unrelated color families or washed-out low-contrast backgrounds.
 4. **Content first.** Typography, line length, contrast and spacing must support comfortable reading.
-5. **Real assets stay real.** Do not recolor, distort, crop destructively or add filters to photographs unless explicitly requested. Preserve the original character of user-provided images.
+5. **Real assets stay real.** Article covers and inline illustrations should prioritize authentic visual material: real photographs, documentary images, original photographs and properly sourced/licensed assets. Preserve the subject and original character of user-provided images. Do not recolor, distort, crop destructively or apply conspicuous filters. When needed, make restrained adjustments to color tone, light, framing and composition so the image sits naturally within the INA visual language without falsifying the scene.
 
 6. **Responsive by default.** Check mobile and desktop layouts; do not solve wrapping issues by shrinking text without evidence.
 7. **Light and dark themes are a matched pair.** Every meaningful component state must remain legible and branded in both themes.
@@ -257,6 +257,18 @@ Component guidance:
 - Preserve visitor-uploaded avatar geometry unless explicitly requested otherwise. On the Guestbook, generated fallback/cartoon avatars must use a square silhouette to match the established square comment-avatar treatment; mark and style only the generated fallback avatar, not user-uploaded avatars or unrelated profile images.
 - Guestbook and article comments are both part of the site-wide visual identity, including their third-party-rendered controls and content surfaces. Do not leave one visually unrelated to the other; also respect a request that explicitly scopes a change to only one of them.
 - Photo framing may use a subtle edge and palette-derived shadow, but photographs themselves should retain their natural colors.
+
+### Article covers and inline illustrations
+
+Images are part of the article's editorial meaning, not decorative filler. Apply these rules whenever selecting, creating, editing or publishing an article cover or an in-article image:
+
+- **Authentic material first.** Prefer real photographs, real-world scenes, documentary/editorial imagery, original photographs and other genuine visual sources. Use a generated or self-created illustration only when authentic material is unavailable, unsuitable or cannot communicate the article's subject clearly.
+- **Keep image treatment restrained.** If an image needs adaptation, adjust its color tone, exposure, light, framing or composition only as much as necessary to harmonize with INA. Preserve recognizable details, subject identity and the truth of the depicted scene. Never imply that a staged, edited or illustrative image is documentary evidence.
+- **Text on images is the exception.** For a cover or illustration created in-house, do not routinely place titles, captions, slogans, dates, logos or decorative typography inside the image. Let the visual subject and composition communicate the idea. Add text only when it is genuinely necessary for comprehension, context or a specific editorial purpose; if used, keep it minimal, legible and integrated rather than turning the image into a poster or text card.
+- **Give every article its own visual.** Choose a distinct cover image for each article, and select in-article images individually according to that article's actual subject and narrative. Do not reuse one generic image across different articles merely to maintain a uniform look. A consistent INA treatment should come from restrained color, light and compositional judgment—not repeated imagery.
+- **Relevance before decoration.** Every image must support the article's subject, argument, atmosphere or a specific passage. Avoid unrelated stock imagery, generic AI visuals and ornamental pictures that add no editorial meaning. Do not invent details that could misrepresent a real person, place, event or experience.
+- **Respect provenance.** For externally sourced material, verify the source and usage license, and provide attribution or license information where required. Do not present an image as the user's own photograph when it is not.
+- **Keep covers and body images distinct in purpose.** A cover should establish the article's overall subject and atmosphere; an inline image should support the passage where it appears. Do not use a cover merely as a repeated filler image throughout the article.
 
 ### Article tags and REC recommendation marker
 
