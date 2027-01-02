@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets'
 import avatar from '~/assets/avatar.jpg'
-import Banner from '~/components/base/Banner.astro'
+import qbanner from '~/assets/uploads/qbanner.jpeg'
+import sbanner from '~/assets/uploads/sbanner .jpeg'
 import { FOOTER_LINKS } from '~/config'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
@@ -19,7 +20,10 @@ const showBanner = Astro.url.pathname !== '/'
       {
         showBanner && (
           <div class="px-6 sm:px-8 pt-2 pb-5">
-            <Banner />
+            <picture>
+              <Image src={qbanner} alt="INA 隐雅博客" class="block dark:hidden w-full h-auto" />
+              <Image src={sbanner} alt="INA 隐雅博客" class="hidden dark:block w-full h-auto" />
+            </picture>
           </div>
         )
       }
