@@ -5,7 +5,7 @@ pubDate: 2027-01-03T09:00
 tags:
   - "生活随笔"
   - "数字记忆"
-cover: ../../../assets/uploads/ina-real-life-memory-cover.svg
+cover: https://blog.186023.xyz/images/ina-real-life-memory-cover.svg
 draft: false
 recommend: false
 ---
