@@ -5,7 +5,7 @@ pubDate: 2027-01-02T09:00
 tags:
   - "AI Tech"
   - "数字生活"
-cover: ../../../assets/uploads/923c5fc38997bdd0c13e9307.jpeg
+cover: ../../../assets/uploads/ina-ai-decisions-cover.svg
 draft: false
 recommend: false
 ---
@@ -15,6 +15,11 @@ recommend: false
 以前，我们让它解释一个概念、润色一段文字；现在，我们开始期待它帮忙整理资料、归纳邮件、安排日程，甚至把一件复杂的事情从头推进到尾。
 
 这种变化很方便，也值得保持一点清醒。
+
+![暖光下，一位创作者在笔记本电脑前工作，桌上放着手机与笔记本。](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg/960px-Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg)
+
+*配图：Nenad Stojković · CC BY 2.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Focused_individual_working_on_a_laptop_at_a_desk_with_a_planner_and_smartphone_in_a_cozy_indoor_setting.jpg)*
+
 
 ## 把重复的事情交出去
 
