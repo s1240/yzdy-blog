@@ -94,7 +94,7 @@ function Board() {
           <div
             key={i}
             style={{ aspectRatio: '1 / 1' }}
-            className={cn('rounded-[2px]', column[y] === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--muted))]')}
+            className={cn('rounded-[1px]', column[y] === '1' ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--muted)/0.78)]')}
           />
         )
       })}
