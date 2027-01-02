@@ -5,7 +5,7 @@ pubDate: 2027-01-04T09:00
 tags:
   - "影像故事"
   - "数字创作"
-cover: https://blog.186023.xyz/images/ina-storytelling-cover.svg
+cover: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Film_production.jpg/1280px-Film_production.jpg
 draft: false
 recommend: false
 ---
@@ -21,6 +21,8 @@ recommend: false
 ![拍摄现场的摄影师正在调整摄像机，另一台摄影机从旁记录。](https://upload.wikimedia.org/wikipedia/commons/2/26/Camera_Operators.jpg)
 
 *配图：Rui Brettes · CC BY 4.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Camera_Operators.jpg)*
+
+*封面：Yemi festus · CC BY-SA 4.0 · [Wikimedia Commons 原图与许可](https://commons.wikimedia.org/wiki/File:Film_production.jpg)*
 
 
 ## 画面吸引人，故事才能让人留下来
