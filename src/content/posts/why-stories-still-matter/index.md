@@ -5,7 +5,7 @@ pubDate: 2027-01-04T09:00
 tags:
   - "影像故事"
   - "数字创作"
-cover: ../../../assets/uploads/ina-storytelling-cover.svg
+cover: https://blog.186023.xyz/images/ina-storytelling-cover.svg
 draft: false
 recommend: false
 ---
