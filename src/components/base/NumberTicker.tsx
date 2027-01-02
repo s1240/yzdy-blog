@@ -89,5 +89,5 @@ export default function NumberTicker({
     return () => unsubscribe()
   }, [springValue, label])
 
-  return <motion.span className={cn('inline-block tabular-nums', className)} ref={ref} />
+  return <motion.span className={cn('inline-block font-numeric tabular-nums', className)} ref={ref} />
 }
