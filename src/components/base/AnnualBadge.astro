@@ -1,0 +1,13 @@
+---
+// 2027 年度徽章：放在页面标题右侧；浅色、深色各一张（透明底）
+import { Image } from 'astro:assets'
+import badgeLight from '~/assets/badge-2027-light.png'
+import badgeDark from '~/assets/badge-2027-dark.png'
+
+const alt = 'INA 2027 年度徽章：隐雅 · 珍藏此刻'
+---
+
+<div class="-mt-3 w-24 shrink-0 sm:-mt-4 sm:w-28 drop-shadow-[0_3px_8px_hsl(var(--shadow-color)/0.18)]">
+  <Image src={badgeLight} alt={alt} class="block h-auto w-full dark:hidden" />
+  <Image src={badgeDark} alt={alt} class="hidden h-auto w-full dark:block" />
+</div>
